@@ -35,7 +35,22 @@ def show_team_overview(entries, users):
 
 def show_overtime_summary(entries, absences, users):
     """US6 - required, approved, balance per worker for a month; flag > +30 h."""
-    print("US6 - Monthly overtime summary: not implemented yet (Ahmed)")
+    month = input("Enter month (YYYY-MM): ")
+    while not time_logic.is_valid_month(month):
+        month = input("Wrong format. Enter month (YYYY-MM): ")
+
+    print("Good Month")
+    # getting calculator balance with approved hrs .
+    team_total = 0.0
+    for user in users:
+        if user["role"] != "WORKER":
+            continue
+        result = time_logic.calculate_balance(entries, absences, user["user_id"], month)
+        team_total = team_total + result["balance"]
+        print(user["user_id"], result["required"], result["approved"], time_logic.format_balance(result["balance"]))
+        if result["balance"] > time_logic.SURPLUS_WARNING:
+            print("  surplus above +30 h")
+    print("Team:", time_logic.format_balance(team_total))
 
 
 def record_absence(absences, entries, users):
