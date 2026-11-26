@@ -91,6 +91,32 @@ def print_entries(entries):
         print(f"{date}  {start}-{end}  break {break_minutes} min  {hours:.2f} h  {status}")
 
 
+def ask_month():
+    """Ask until the month has the form YYYY-MM, e.g. 2026-10."""
+    while True:
+        month = input("Month (YYYY-MM): ").strip()
+        if len(month) == 7 and time_logic.is_valid_month(month):
+            return month
+        print("use YYYY-MM")
+
+
+def pending_hours(entries, user_id, month):
+    """Add up the hours of the user's PENDING entries in the month."""
+    # the month goes from day 01 to day 31 (as text, like in US4)
+    first_day = month + "-01"
+    last_day = month + "-31"
+
+    # reuse the US4 filter: only my PENDING entries in this month
+    pending = filter_entries(entries, user_id, first_day, last_day, "PENDING")
+
+    # add up the hours
+    total = 0.0
+    for entry in pending:
+        hours = float(entry["total_hours"])
+        total = total + hours
+    return total
+
+
 def show_monthly_balance(entries, absences, current_user):
     """US2 - required, approved and balance for a month, warning above +30 h."""
     print("US2 - My monthly balance: not implemented yet (Robert)")
@@ -112,10 +138,9 @@ def filter_timesheet(entries, current_user):
 
     if len(found) == 0:
         print("no entries found")
-        return
-
-    sorted_entries = sort_by_date(found)
-    print_entries(sorted_entries)
+    else:
+        sorted_entries = sort_by_date(found)
+        print_entries(sorted_entries)
 
 
 def fix_rejected_entries(entries, current_user):
