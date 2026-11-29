@@ -243,6 +243,25 @@ def edit_pending_entry(entries, current_user):
         
         else: print("Please input either y or n.")
 
-def delete_pending_entry(entries, current_user):
-    """US9 - remove one of the user's PENDING entries after a confirmation."""
-    print("US9 - Delete a pending entry: not implemented yet (Matteo)")
+def delete_pending_entry(entries, current_user):  
+    while True:
+        single_user_entries = show_entries(entries,current_user)
+        chosen_entry = choose_single_user_entries(single_user_entries)
+        if chosen_entry == 0:
+            return
+        if chosen_entry["status"] != "PENDING":
+            print(f"{LINE_TIMESHEET}\nPlease choose a PENDING entry.")
+            continue
+        break
+    show_single_entry(chosen_entry)
+    while True:
+        deletion_confirmed = input(f"{LINE_TIMESHEET} \nWould like to delete this entry? (y/n)").strip().lower()
+        if deletion_confirmed == "y":
+            entries.remove(chosen_entry)
+            print("Deleted")
+            return
+        elif deletion_confirmed == "n":
+            print("Nothing has been deleted.")
+            return
+        else:
+            print("Please input either y or n.")
