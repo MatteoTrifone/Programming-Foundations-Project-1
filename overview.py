@@ -6,6 +6,7 @@ See README for the acceptance criteria and Given-When-Then examples.
 """
 
 import time_logic
+import timesheet
 
 
 def ask_optional_date(prompt):
@@ -169,9 +170,87 @@ def filter_timesheet(entries, current_user):
         print_entries(sorted_entries)
 
 
+def print_rejected_entries(rejected):
+    """Print the rejected entries with a number and the manager's reason."""
+    number = 1
+    for entry in rejected:
+        date = entry["date"]
+        start = entry["start_time"]
+        end = entry["end_time"]
+        break_minutes = entry["break_minutes"]
+        reason = entry["reason"]
+        print(f"{number}  {date}  {start}-{end}  break {break_minutes} min  reason: {reason}")
+        number = number + 1
+
+
+def ask_entry_number(count):
+    """Ask until the answer is 0 (cancel) or a number from 1 to count."""
+    # all allowed answers as text: "0", "1", "2", ...
+    allowed = ["0"]
+    for number in range(1, count + 1):
+        allowed.append(str(number))
+
+    while True:
+        answer = input(f"Which entry do you want to fix? (1-{count}, 0 = cancel): ").strip()
+        if answer in allowed:
+            return int(answer)
+        print(f"please type a number from 0 to {count}")
+
+
+def resubmit_entry(entry, new_date, new_start, new_end, new_break):
+    """Write the corrected values into the entry and send it back as PENDING."""
+    new_hours = time_logic.calculate_total_hours(new_start, new_end, new_break)
+
+    # store everything as text, like the values that come from the CSV
+    entry["date"] = new_date
+    entry["start_time"] = new_start
+    entry["end_time"] = new_end
+    entry["break_minutes"] = str(new_break)
+    entry["total_hours"] = str(new_hours)
+    entry["status"] = "PENDING"
+    entry["reason"] = ""
+
+
+def correct_entry(entries, entry, user_id):
+    """Ask for the corrected values, check them, resubmit if they are fine."""
+    # Matteo's questions from US1/US5: Enter keeps the old value
+    new_date = timesheet.ask_date(entry["date"])
+    new_start = timesheet.ask_start_time(entry["start_time"])
+    new_end = timesheet.ask_end_time(entry["end_time"])
+    new_break = timesheet.ask_break(entry["break_minutes"])
+
+    # Matteo's entry checks, the same as for a new entry
+    # (entry_id is given so the entry doesn't count as its own duplicate)
+    entry_id = entry["entry_id"]
+    message = time_logic.check_full_entry(new_date, new_start, new_end, new_break,
+                                          entries, user_id, entry_id)
+
+    if message != "":
+        print(message)
+        print("the entry stays REJECTED")
+    else:
+        resubmit_entry(entry, new_date, new_start, new_end, new_break)
+        print("entry corrected and sent again, status: PENDING")
+
+
 def fix_rejected_entries(entries, current_user):
     """US8 - show REJECTED entries with the reason, correct and resubmit."""
-    print("US8 - Fix rejected entries: not implemented yet (Robert)")
+    user_id = current_user["user_id"]
+
+    # reuse the US4 functions: only my REJECTED entries, sorted by date
+    found = filter_entries(entries, user_id, "", "", "REJECTED")
+    rejected = sort_by_date(found)
+
+    if len(rejected) == 0:
+        print("no rejected entries")
+    else:
+        print_rejected_entries(rejected)
+        number = ask_entry_number(len(rejected))
+        if number == 0:
+            print("nothing changed")
+        else:
+            entry = rejected[number - 1]
+            correct_entry(entries, entry, user_id)
 
 
 if __name__ == "__main__":
@@ -252,3 +331,48 @@ if __name__ == "__main__":
     assert result["balance"] == -result["required"]
 
     print("all US2 checks passed")
+
+    # Quick checks for US8
+    # README example: rejected because of "break too short"
+    rejected_entry = {"entry_id": "3", "user_id": "anna", "date": "2026-10-13",
+                      "start_time": "09:00", "end_time": "17:00", "break_minutes": "15",
+                      "total_hours": "7.75", "comment": "", "status": "REJECTED",
+                      "reason": "break too short"}
+    other_entry = {"entry_id": "4", "user_id": "anna", "date": "2026-10-14",
+                   "start_time": "08:00", "end_time": "16:30", "break_minutes": "30",
+                   "total_hours": "8.0", "comment": "", "status": "APPROVED",
+                   "reason": ""}
+    us8_entries = [rejected_entry, other_entry]
+
+    # Test 12 - only the REJECTED entry is in the list
+    found = filter_entries(us8_entries, "anna", "", "", "REJECTED")
+    assert len(found) == 1
+    assert found[0]["reason"] == "break too short"
+
+    # Test 13 - still a 15 min break: the check finds a problem
+    message = time_logic.check_full_entry("2026-10-13", "09:00", "17:00", 15,
+                                          us8_entries, "anna", "3")
+    assert message != ""
+
+    # Test 14 - moved to a date that already has an entry: the check finds a problem
+    message = time_logic.check_full_entry("2026-10-14", "09:00", "17:00", 30,
+                                          us8_entries, "anna", "3")
+    assert message != ""
+
+    # Test 15 - README example: break 30 -> no problem (not its own duplicate)
+    message = time_logic.check_full_entry("2026-10-13", "09:00", "17:00", 30,
+                                          us8_entries, "anna", "3")
+    assert message == ""
+
+    # Test 16 - resubmit: PENDING, reason cleared, hours recalculated
+    resubmit_entry(rejected_entry, "2026-10-13", "09:00", "17:00", 30)
+    assert rejected_entry["status"] == "PENDING"
+    assert rejected_entry["reason"] == ""
+    assert rejected_entry["break_minutes"] == "30"
+    assert rejected_entry["total_hours"] == "7.5"
+
+    # Test 17 - no rejected entries left
+    found = filter_entries(us8_entries, "anna", "", "", "REJECTED")
+    assert found == []
+
+    print("all US8 checks passed")
