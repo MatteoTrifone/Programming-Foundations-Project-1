@@ -119,7 +119,33 @@ def pending_hours(entries, user_id, month):
 
 def show_monthly_balance(entries, absences, current_user):
     """US2 - required, approved and balance for a month, warning above +30 h."""
-    print("US2 - My monthly balance: not implemented yet (Robert)")
+    month = ask_month()
+    user_id = current_user["user_id"]
+
+    # Matteo's function does the maths: required, approved and balance
+    result = time_logic.calculate_balance(entries, absences, user_id, month)
+    required = result["required"]
+    approved = result["approved"]
+    balance = result["balance"]
+
+    # pending hours are not counted yet, so I add them up myself
+    pending = pending_hours(entries, user_id, month)
+
+    # turn the numbers into text like "176.00 h" and "-6.00 h"
+    required_text = time_logic.format_hours(required)
+    approved_text = time_logic.format_hours(approved)
+    balance_text = time_logic.format_balance(balance)
+    pending_text = time_logic.format_hours(pending)
+
+    print(f"Balance for {month}")
+    print(f"Required: {required_text}")
+    print(f"Approved: {approved_text}")
+    print(f"Balance:  {balance_text}")
+    print(f"Pending:  {pending_text} (not yet counted)")
+
+    # more than +30 h -> one warning line
+    if balance > time_logic.SURPLUS_WARNING:
+        print("Warning: surplus above +30 h")
 
 
 def filter_timesheet(entries, current_user):
@@ -187,3 +213,42 @@ if __name__ == "__main__":
     assert sorted_entries[2]["date"] == "2026-10-15"
 
     print("all US4 checks passed")
+
+    # Quick checks for US2
+    # one big approved entry instead of 22 small ones: only the sum matters
+    balance_entries = [
+        {"user_id": "anna", "date": "2026-10-01", "status": "APPROVED", "total_hours": "170.0"},
+        {"user_id": "anna", "date": "2026-10-08", "status": "PENDING", "total_hours": "8.0"},
+        {"user_id": "anna", "date": "2026-10-15", "status": "PENDING", "total_hours": "7.5"},
+        {"user_id": "anna", "date": "2026-10-20", "status": "REJECTED", "total_hours": "7.75"},
+        {"user_id": "anna", "date": "2026-11-02", "status": "PENDING", "total_hours": "8.0"},
+        {"user_id": "ben", "date": "2026-10-08", "status": "PENDING", "total_hours": "7.5"},
+    ]
+    two_absences = [
+        {"user_id": "anna", "date": "2026-10-12", "type": "VACATION"},
+        {"user_id": "anna", "date": "2026-10-13", "type": "VACATION"},
+    ]
+
+    # Test 7 - pending: only Anna's PENDING entries in October (8.0 + 7.5)
+    assert pending_hours(balance_entries, "anna", "2026-10") == 15.5
+
+    # Test 8 - nothing pending: Anna has no entries in December
+    assert pending_hours(balance_entries, "anna", "2026-12") == 0.0
+
+    # Test 9 - README example: 22 working days, 170 approved -> -6.00
+    result = time_logic.calculate_balance(balance_entries, [], "anna", "2026-10")
+    assert result["required"] == 176.0
+    assert result["approved"] == 170.0
+    assert result["balance"] == -6.0
+
+    # Test 10 - README example: 2 absence days -> required 160, balance +10
+    result = time_logic.calculate_balance(balance_entries, two_absences, "anna", "2026-10")
+    assert result["required"] == 160.0
+    assert result["balance"] == 10.0
+
+    # Test 11 - no approved entries: approved 0.00, balance = -required
+    result = time_logic.calculate_balance(balance_entries, [], "anna", "2026-12")
+    assert result["approved"] == 0.0
+    assert result["balance"] == -result["required"]
+
+    print("all US2 checks passed")
