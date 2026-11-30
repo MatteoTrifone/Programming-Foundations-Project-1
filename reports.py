@@ -11,7 +11,7 @@ import time_logic
 def show_team_overview(entries, users):
     """US3 - approved hours per worker and team total for a month."""
     month = input("Month (YYYY-MM): ")
-    if len(month) != 7 or month[4] != "-":
+    if len(month) != 7 or not time_logic.is_valid_month(month):
         print("use YYYY-MM")
         return
 
@@ -36,10 +36,9 @@ def show_team_overview(entries, users):
 def show_overtime_summary(entries, absences, users):
     """US6 - required, approved, balance per worker for a month; flag > +30 h."""
     month = input("Enter month (YYYY-MM): ")
-    while not time_logic.is_valid_month(month):
+    while len(month) != 7 or not time_logic.is_valid_month(month):
         month = input("Wrong format. Enter month (YYYY-MM): ")
 
-    print("Good Month")
     # getting calculator balance with approved hrs .
     team_total = 0.0
     for user in users:
@@ -47,7 +46,11 @@ def show_overtime_summary(entries, absences, users):
             continue
         result = time_logic.calculate_balance(entries, absences, user["user_id"], month)
         team_total = team_total + result["balance"]
-        print(user["user_id"], result["required"], result["approved"], time_logic.format_balance(result["balance"]))
+        required = time_logic.format_hours(result["required"])
+        approved = time_logic.format_hours(result["approved"])
+        balance = time_logic.format_balance(result["balance"])
+        print(f"{user['name']:<12} required {required}  "
+              f"approved {approved}  balance {balance}")
         if result["balance"] > time_logic.SURPLUS_WARNING:
             print("  surplus above +30 h")
     print("Team:", time_logic.format_balance(team_total))

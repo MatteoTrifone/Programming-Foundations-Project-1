@@ -105,7 +105,29 @@ def approve_or_reject(entries):
     for number, entry in enumerate(pending, start=1):
         print(number, entry["user_id"], entry["date"])
 
-    choice = int(input("Select entry number: "))
-    selected_entry = pending[choice - 1]
+    choice = input("Select entry number: ").strip()
+    while (not choice.isdecimal() or int(choice) < 1
+            or int(choice) > len(pending)):
+        print("no such entry")
+        choice = input("Select entry number: ").strip()
+    selected_entry = pending[int(choice) - 1]
+
+    if selected_entry["status"] != "PENDING":
+        print("entry is not pending")
+        return
+
+    answer = ""
+    while answer != "a" and answer != "r":
+        answer = input("Approve or reject (a/r): ")
+
+    if answer == "a":
+        selected_entry["status"] = "APPROVED"
+
+    if answer == "r":
+        reason = ""
+        while reason == "":
+            reason = input("Reason: ").strip()
+        selected_entry["status"] = "REJECTED"
+        selected_entry["reason"] = reason
 
     
