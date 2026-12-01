@@ -1,36 +1,52 @@
-"""Worker overview - Robert: US2 monthly balance, US4 filter, US8 fix rejected.
+"""Worker overview (Robert): US4, US2 and US8.
 
-The three menu functions get the shared lists and the logged-in user. Only
-the user's own entries are ever shown. US2 uses time_logic.calculate_balance().
-See README for the acceptance criteria and Given-When-Then examples.
+main.py calls one function per user story, always with the shared
+lists and the logged-in user:
+
+    US4 filter my timesheet   -> filter_timesheet()      (menu 4)
+    US2 my monthly balance    -> show_monthly_balance()  (menu 5)
+    US8 fix rejected entries  -> fix_rejected_entries()  (menu 6)
+
+Only the logged-in user's own entries are ever shown.
+Run "python overview.py" to run the tests at the bottom.
 """
 
-from datetime import date
+import datetime
 
 import time_logic
 import timesheet
 
 
-def is_written_correctly(text, length):
-    """True if: right length, "-" at places 4 and 7, only 0-9 elsewhere.
+# ---------- Shared check (used by US4, US2 and US8) ----------
 
-    Use 10 for a date (2026-10-08) and 7 for a month (2026-10).
+def is_written_correctly(text, length):
+    """True if the text is written like 2026-10-08 or 2026-10.
+
+    Use length 10 for a date and length 7 for a month.
+    Matteo's checks also accept e.g. "2026-10- 8", which then
+    sorts in the wrong place, so this checks every character.
     """
     if len(text) != length:
         return False
     position = 0
     for character in text:
+        # in 2026-10-08 the "-" are at places 4 and 7 (from 0)
         if position == 4 or position == 7:
             if character != "-":
                 return False
-        elif character not in "0123456789":
-            return False
+        else:
+            if character not in "0123456789":
+                return False
         position = position + 1
     return True
 
 
+# ---------- US4 - Filter my timesheet (worker menu 4) ----------
+# Flow: ask dates -> ask status -> filter -> sort -> print
+# filter_entries() and sort_by_date() are also used by US2 and US8.
+
 def ask_optional_date(prompt):
-    """Ask until the input is "" (no limit) or a valid YYYY-MM-DD date."""
+    """Ask until the input is "" (no limit) or a valid date."""
     while True:
         text = input(prompt).strip()
         if text == "":
@@ -38,6 +54,18 @@ def ask_optional_date(prompt):
         if is_written_correctly(text, 10) and time_logic.is_valid_date(text):
             return text
         print("wrong format, use YYYY-MM-DD")
+
+
+def ask_date_range():
+    """Ask for a from and a to date until from is not after to."""
+    print("Dates as YYYY-MM-DD, press Enter for no limit.")
+    while True:
+        from_date = ask_optional_date("From date: ")
+        to_date = ask_optional_date("To date: ")
+        if from_date != "" and to_date != "" and from_date > to_date:
+            print("from date must not be after to date")
+        else:
+            return from_date, to_date
 
 
 def ask_status():
@@ -52,7 +80,7 @@ def ask_status():
 
 
 def filter_entries(entries, user_id, from_date, to_date, status):
-    """Return a new list with only the entries that match all filters.
+    """Return a new list with the entries that pass all four rules.
 
     from_date and to_date can be "" (no limit), status can be "ALL".
     """
@@ -60,19 +88,19 @@ def filter_entries(entries, user_id, from_date, to_date, status):
     for entry in entries:
         keep = True
 
-        # not my entry -> throw it out
+        # rule 1: only the user's own entries
         if entry["user_id"] != user_id:
             keep = False
 
-        # a from date was given and the entry is before it -> throw it out
+        # rule 2: not before the from date
         if from_date != "" and entry["date"] < from_date:
             keep = False
 
-        # a to date was given and the entry is after it -> throw it out
+        # rule 3: not after the to date
         if to_date != "" and entry["date"] > to_date:
             keep = False
 
-        # a status was chosen and the entry has another status -> throw it out
+        # rule 4: only the chosen status
         if status != "ALL" and entry["status"] != status:
             keep = False
 
@@ -82,17 +110,16 @@ def filter_entries(entries, user_id, from_date, to_date, status):
 
 
 def sort_by_date(entries):
-    """Return a new list with the entries sorted by date (oldest first)."""
-    # 1. collect every date once
+    """Return the entries in a new list, oldest date first."""
+    # sorted() can sort the date texts, but not the dictionaries.
+    # So: 1. collect the dates, 2. sort them, 3. pick the entries.
     dates = []
     for entry in entries:
         if entry["date"] not in dates:
             dates.append(entry["date"])
 
-    # 2. sort the dates (YYYY-MM-DD text sorts in the right order)
     dates = sorted(dates)
 
-    # 3. go through the dates in order and pick the entries of each date
     sorted_entries = []
     for date in dates:
         for entry in entries:
@@ -102,94 +129,23 @@ def sort_by_date(entries):
 
 
 def print_entries(entries):
-    """Print one row per entry: date, start, end, break, hours, status."""
+    """Print one row per entry: date, times, break, hours, status."""
     for entry in entries:
         date = entry["date"]
         start = entry["start_time"]
         end = entry["end_time"]
         break_minutes = entry["break_minutes"]
+        # the CSV gives text; :.2f needs a number
         hours = float(entry["total_hours"])
         status = entry["status"]
-        line = f"{date}  {start}-{end}  break {break_minutes} min"
-        print(f"{line}  {hours:.2f} h  {status}")
-
-
-def current_month():
-    """Today's month as text, e.g. "2026-11"."""
-    today = date.today()
-    return today.strftime(time_logic.MONTH_FORMAT)
-
-
-def ask_month():
-    """Ask until the input is empty (= this month) or a month like 2026-10."""
-    while True:
-        month = input("Month (YYYY-MM, Enter = this month): ").strip()
-        if month == "":
-            return current_month()
-        if is_written_correctly(month, 7) and time_logic.is_valid_month(month):
-            return month
-        print("use YYYY-MM")
-
-
-def pending_hours(entries, user_id, month):
-    """Add up the hours of the user's PENDING entries in the month."""
-    # the month goes from day 01 to day 31 (as text, like in US4)
-    first_day = month + "-01"
-    last_day = month + "-31"
-
-    # reuse the US4 filter: only my PENDING entries in this month
-    pending = filter_entries(entries, user_id, first_day, last_day, "PENDING")
-
-    # add up the hours
-    total = 0.0
-    for entry in pending:
-        hours = float(entry["total_hours"])
-        total = total + hours
-    return total
-
-
-def show_monthly_balance(entries, absences, current_user):
-    """US2 - required, approved, balance of a month; warning above +30 h."""
-    month = ask_month()
-    user_id = current_user["user_id"]
-
-    # Matteo's function does the maths: required, approved and balance
-    result = time_logic.calculate_balance(entries, absences, user_id, month)
-    required = result["required"]
-    approved = result["approved"]
-    balance = result["balance"]
-
-    # pending hours are not counted yet, so I add them up myself
-    pending = pending_hours(entries, user_id, month)
-
-    # turn the numbers into text like "176.00 h" and "-6.00 h"
-    required_text = time_logic.format_hours(required)
-    approved_text = time_logic.format_hours(approved)
-    balance_text = time_logic.format_balance(balance)
-    pending_text = time_logic.format_hours(pending)
-
-    print(f"Balance for {month}")
-    print(f"Required: {required_text}")
-    print(f"Approved: {approved_text}")
-    print(f"Balance:  {balance_text}")
-    print(f"Pending:  {pending_text} (not yet counted)")
-
-    # more than +30 h -> one warning line
-    if balance > time_logic.SURPLUS_WARNING:
-        print("Warning: surplus above +30 h")
+        row = f"{date}  {start}-{end}  break {break_minutes} min"
+        row = row + f"  {hours:.2f} h  {status}"
+        print(row)
 
 
 def filter_timesheet(entries, current_user):
-    """US4 - list the user's entries filtered by date range and status."""
-    from_prompt = "From date (YYYY-MM-DD, Enter = no limit): "
-    to_prompt = "To date (YYYY-MM-DD, Enter = no limit): "
-    while True:
-        from_date = ask_optional_date(from_prompt)
-        to_date = ask_optional_date(to_prompt)
-        if from_date != "" and to_date != "" and from_date > to_date:
-            print("from date must not be after to date")
-        else:
-            break
+    """US4 - list my entries, filtered by date range and status."""
+    from_date, to_date = ask_date_range()
     status = ask_status()
 
     user_id = current_user["user_id"]
@@ -202,8 +158,75 @@ def filter_timesheet(entries, current_user):
         print_entries(sorted_entries)
 
 
+# ---------- US2 - My monthly balance (worker menu 5) ----------
+# Flow: ask month -> calculate (Matteo) + pending hours -> print
+
+def current_month():
+    """Return this month as text, e.g. "2026-12"."""
+    today = datetime.date.today()
+    return today.strftime(time_logic.MONTH_FORMAT)
+
+
+def ask_month():
+    """Ask until the input is "" (this month) or a valid month."""
+    while True:
+        month = input("Month (YYYY-MM, Enter = this month): ").strip()
+        if month == "":
+            return current_month()
+        if is_written_correctly(month, 7) and time_logic.is_valid_month(month):
+            return month
+        print("use YYYY-MM")
+
+
+def pending_hours(entries, user_id, month):
+    """Add up the hours of the user's PENDING entries in the month."""
+    # the US4 filter with the month as a date range: compared as
+    # text, every day of a month is between day 01 and day 31
+    first_day = month + "-01"
+    last_day = month + "-31"
+    found = filter_entries(entries, user_id, first_day, last_day, "PENDING")
+
+    total = 0.0
+    for entry in found:
+        hours = float(entry["total_hours"])
+        total = total + hours
+    return total
+
+
+def print_balance(month, result, pending):
+    """Print the hours of one month and a warning above +30 h."""
+    required_text = time_logic.format_hours(result["required"])
+    approved_text = time_logic.format_hours(result["approved"])
+    balance_text = time_logic.format_balance(result["balance"])
+    pending_text = time_logic.format_hours(pending)
+
+    print(f"Balance for {month}")
+    print(f"Required: {required_text}")
+    print(f"Approved: {approved_text}")
+    print(f"Balance:  {balance_text}")
+    print(f"Pending:  {pending_text} (not yet counted)")
+    if result["balance"] > time_logic.SURPLUS_WARNING:
+        print("Warning: surplus above +30 h")
+
+
+def show_monthly_balance(entries, absences, current_user):
+    """US2 - show required, approved and balance hours of a month."""
+    month = ask_month()
+    user_id = current_user["user_id"]
+
+    # the same calculation as the manager's overtime summary (US6)
+    result = time_logic.calculate_balance(entries, absences, user_id, month)
+    pending = pending_hours(entries, user_id, month)
+
+    print_balance(month, result, pending)
+
+
+# ---------- US8 - Fix rejected entries (worker menu 6) ----------
+# Flow: list my rejected entries -> choose one -> ask new values
+#       -> check (Matteo) -> PENDING again, or it stays REJECTED
+
 def print_rejected_entries(rejected):
-    """Print the rejected entries with a number and the manager's reason."""
+    """Print the rejected entries with a number and the reason."""
     number = 1
     for entry in rejected:
         date = entry["date"]
@@ -211,14 +234,15 @@ def print_rejected_entries(rejected):
         end = entry["end_time"]
         break_minutes = entry["break_minutes"]
         reason = entry["reason"]
-        line = f"{number}  {date}  {start}-{end}  break {break_minutes} min"
-        print(f"{line}  reason: {reason}")
+        row = f"{number}  {date}  {start}-{end}  break {break_minutes} min"
+        row = row + f"  reason: {reason}"
+        print(row)
         number = number + 1
 
 
 def ask_entry_number(count):
-    """Ask until the answer is 0 (cancel) or a number from 1 to count."""
-    # all allowed answers as text: "0", "1", "2", ...
+    """Ask until the answer is 0 (cancel) or a number 1 to count."""
+    # input() gives text, so the allowed answers are texts too
     allowed = ["0"]
     for number in range(1, count + 1):
         allowed.append(str(number))
@@ -232,10 +256,10 @@ def ask_entry_number(count):
 
 
 def resubmit_entry(entry, new_date, new_start, new_end, new_break):
-    """Write the corrected values into the entry, send it back as PENDING."""
+    """Write the new values into the entry and set it to PENDING."""
     new_hours = time_logic.calculate_total_hours(new_start, new_end, new_break)
 
-    # store everything as text, like the values that come from the CSV
+    # as text, like the values that come from the CSV file
     entry["date"] = new_date
     entry["start_time"] = new_start
     entry["end_time"] = new_end
@@ -246,26 +270,26 @@ def resubmit_entry(entry, new_date, new_start, new_end, new_break):
 
 
 def correct_entry(entries, entry, user_id):
-    """Ask for the corrected values, check them, resubmit if they are fine."""
+    """Ask for the new values; resubmit the entry if they pass."""
     # Matteo's questions from US1/US5: Enter keeps the old value
     new_date = timesheet.ask_date(entry["date"])
     new_start = timesheet.ask_start_time(entry["start_time"])
     new_end = timesheet.ask_end_time(entry["end_time"])
     new_break = timesheet.ask_break(entry["break_minutes"])
 
-    # Matteo's date question also accepts e.g. "2026-10- 8", so check it myself
-    if is_written_correctly(new_date, 10) == False:
-        message = "wrong format, use YYYY-MM-DD"
-    else:
-        # Matteo's entry checks, the same as for a new entry
-        # (entry_id is given so the entry doesn't count as its own duplicate)
-        entry_id = entry["entry_id"]
-        message = time_logic.check_full_entry(new_date, new_start, new_end,
-                                              new_break, entries, user_id,
-                                              entry_id)
+    # Matteo's rule checks. With the entry_id, the entry does not
+    # count as its own duplicate date.
+    entry_id = entry["entry_id"]
+    problem = time_logic.check_full_entry(new_date, new_start, new_end,
+                                          new_break, entries, user_id,
+                                          entry_id)
 
-    if message != "":
-        print(message)
+    # ask_date also accepts e.g. "2026-10- 8", so check the writing
+    if is_written_correctly(new_date, 10) == False:
+        print("wrong format, use YYYY-MM-DD")
+        print("the entry stays REJECTED")
+    elif problem != "":
+        print(problem)
         print("the entry stays REJECTED")
     else:
         resubmit_entry(entry, new_date, new_start, new_end, new_break)
@@ -273,28 +297,29 @@ def correct_entry(entries, entry, user_id):
 
 
 def fix_rejected_entries(entries, current_user):
-    """US8 - show REJECTED entries with the reason, correct and resubmit."""
+    """US8 - show my REJECTED entries, correct one, resubmit it."""
     user_id = current_user["user_id"]
-
-    # reuse the US4 functions: only my REJECTED entries, sorted by date
     found = filter_entries(entries, user_id, "", "", "REJECTED")
     rejected = sort_by_date(found)
+    count = len(rejected)
 
-    if len(rejected) == 0:
+    if count == 0:
         print("no rejected entries")
     else:
         print_rejected_entries(rejected)
-        count = len(rejected)
         number = ask_entry_number(count)
         if number == 0:
             print("nothing changed")
         else:
+            # the list on screen starts at 1, list indexes at 0
             entry = rejected[number - 1]
             correct_entry(entries, entry, user_id)
 
 
+# ---------- Tests: run "python overview.py" ----------
+
 if __name__ == "__main__":
-    # Quick checks for US4: run `python overview.py`
+    # US4 checks
     test_entries = [
         {"user_id": "anna", "date": "2026-10-15", "status": "REJECTED"},
         {"user_id": "anna", "date": "2026-10-01", "status": "APPROVED"},
@@ -302,9 +327,9 @@ if __name__ == "__main__":
         {"user_id": "ben", "date": "2026-10-08", "status": "APPROVED"},
     ]
 
-    # Test 1 - README example: from 10-05 to 10-10 -> only Anna's 10-08
-    found = filter_entries(test_entries, "anna", "2026-10-05", "2026-10-10",
-                           "ALL")
+    # Test 1 - README example: 10-05 to 10-10 -> only Anna's 10-08
+    found = filter_entries(test_entries, "anna", "2026-10-05",
+                           "2026-10-10", "ALL")
     assert len(found) == 1
     assert found[0]["date"] == "2026-10-08"
 
@@ -314,8 +339,8 @@ if __name__ == "__main__":
     assert found[0]["date"] == "2026-10-01"
 
     # Test 3 - from and to on the same day: that day is included
-    found = filter_entries(test_entries, "anna", "2026-10-08", "2026-10-08",
-                           "ALL")
+    found = filter_entries(test_entries, "anna", "2026-10-08",
+                           "2026-10-08", "ALL")
     assert len(found) == 1
 
     # Test 4 - no limits: all three of Anna's entries
@@ -335,8 +360,8 @@ if __name__ == "__main__":
 
     print("all US4 checks passed")
 
-    # Quick checks for US2
-    # one big approved entry instead of 22 small ones: only the sum matters
+    # US2 checks
+    # one big approved entry instead of 22: only the sum matters
     balance_entries = [
         {"user_id": "anna", "date": "2026-10-01", "status": "APPROVED",
          "total_hours": "170.0"},
@@ -356,26 +381,26 @@ if __name__ == "__main__":
         {"user_id": "anna", "date": "2026-10-13", "type": "VACATION"},
     ]
 
-    # Test 7 - pending: only Anna's PENDING entries in October (8.0 + 7.5)
+    # Test 7 - only Anna's PENDING entries in October: 8.0 + 7.5
     assert pending_hours(balance_entries, "anna", "2026-10") == 15.5
 
     # Test 8 - nothing pending: Anna has no entries in December
     assert pending_hours(balance_entries, "anna", "2026-12") == 0.0
 
-    # Test 9 - README example: 22 working days, 170 approved -> -6.00
+    # Test 9 - README: 22 working days, 170 approved -> -6.00
     result = time_logic.calculate_balance(balance_entries, [], "anna",
                                           "2026-10")
     assert result["required"] == 176.0
     assert result["approved"] == 170.0
     assert result["balance"] == -6.0
 
-    # Test 10 - README example: 2 absence days -> required 160, balance +10
+    # Test 10 - README: 2 absence days -> required 160, balance +10
     result = time_logic.calculate_balance(balance_entries, two_absences,
                                           "anna", "2026-10")
     assert result["required"] == 160.0
     assert result["balance"] == 10.0
 
-    # Test 11 - no approved entries: approved 0.00, balance = -required
+    # Test 11 - no approved entries: approved 0.00, balance -required
     result = time_logic.calculate_balance(balance_entries, [], "anna",
                                           "2026-12")
     assert result["approved"] == 0.0
@@ -383,7 +408,7 @@ if __name__ == "__main__":
 
     print("all US2 checks passed")
 
-    # Quick checks for US8
+    # US8 checks
     # README example: rejected because of "break too short"
     rejected_entry = {"entry_id": "3", "user_id": "anna",
                       "date": "2026-10-13", "start_time": "09:00",
@@ -403,19 +428,19 @@ if __name__ == "__main__":
     assert found[0]["reason"] == "break too short"
 
     # Test 13 - still a 15 min break: the check finds a problem
-    message = time_logic.check_full_entry("2026-10-13", "09:00", "17:00", 15,
-                                          us8_entries, "anna", "3")
-    assert message != ""
+    problem = time_logic.check_full_entry("2026-10-13", "09:00", "17:00",
+                                          15, us8_entries, "anna", "3")
+    assert problem != ""
 
     # Test 14 - moved to a date that already has an entry: a problem
-    message = time_logic.check_full_entry("2026-10-14", "09:00", "17:00", 30,
-                                          us8_entries, "anna", "3")
-    assert message != ""
+    problem = time_logic.check_full_entry("2026-10-14", "09:00", "17:00",
+                                          30, us8_entries, "anna", "3")
+    assert problem != ""
 
-    # Test 15 - README example: break 30 -> no problem (not its own duplicate)
-    message = time_logic.check_full_entry("2026-10-13", "09:00", "17:00", 30,
-                                          us8_entries, "anna", "3")
-    assert message == ""
+    # Test 15 - README: break 30 -> OK (not its own duplicate)
+    problem = time_logic.check_full_entry("2026-10-13", "09:00", "17:00",
+                                          30, us8_entries, "anna", "3")
+    assert problem == ""
 
     # Test 16 - resubmit: PENDING, reason cleared, hours recalculated
     resubmit_entry(rejected_entry, "2026-10-13", "09:00", "17:00", 30)
@@ -430,7 +455,7 @@ if __name__ == "__main__":
 
     print("all US8 checks passed")
 
-    # Quick checks for the format fixes (after the review of 29 Nov)
+    # format checks (shared check at the top)
     # Test 18 - correctly written date and month
     assert is_written_correctly("2026-10-08", 10) == True
     assert is_written_correctly("2026-10", 7) == True
