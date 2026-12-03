@@ -6,6 +6,7 @@ See README for the acceptance criteria and Given-When-Then examples.
 """
 
 import time_logic
+from datetime import datetime
 
 
 def show_team_overview(entries, users):
@@ -57,5 +58,39 @@ def show_overtime_summary(entries, absences, users):
 
 
 def record_absence(absences, entries, users):
-    """US12 - add VACATION / SICK / HOLIDAY for a worker on a working day."""
-    print("US12 - Record absences: not implemented yet (Ahmed)")
+
+    print("US12 - Record an absence")
+
+    # 1. Find worker
+    while True:
+        user_id = input("Worker user ID: ").strip().lower()
+
+        worker_found = False
+
+        for user in users:
+            if user["user_id"].lower() == user_id and user["role"] == "WORKER":
+                worker_found = True
+                break
+
+        if worker_found:
+            break
+
+        print("unknown user")
+
+    # 2. Validate date
+    while True:
+        absence_date = input("Date (YYYY-MM-DD): ").strip()
+
+        if not time_logic.is_valid_date(absence_date):
+            print("wrong date format. Use YYYY-MM-DD")
+            continue
+
+        absence_day = datetime.strptime(
+            absence_date, time_logic.DATE_FORMAT
+        ).date()
+
+        if not time_logic.is_working_day(absence_day):
+            print("absences only on working days")
+            continue
+
+        break
