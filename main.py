@@ -12,7 +12,7 @@ import overview    # Robert  US2 US4 US8
 import review      # Leroy   US7 US10 US11
 import reports     # Ahmed   US3 US6 US12
 
-LINE = "=" * 34  # separator line (same "=" line in every file)
+LINE = "=" * 34  # separator line (timesheet.py, time_logic.py use the same)
 
 
 def print_menu(title, options):

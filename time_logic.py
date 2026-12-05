@@ -23,7 +23,7 @@ ABSENCE_TYPES = ["VACATION", "SICK", "HOLIDAY"]
 ROLES = ["WORKER", "MANAGER"]
 
 # Formatting
-# separator line printed between screens (same "=" line in every file)
+# separator line printed between screens (same as in main.py)
 LINE_TIMELOGIC = "=" * 34
 
 

@@ -22,7 +22,7 @@ Each student implements their three user stories in their own file. The shared f
 | Console application only | `main.py` is a text menu; the tkinter window was removed. |
 | All documentation in one README, Markdown fixed | This file. `ideas.md` and `User Stories.md` were merged into it and deleted. |
 | One responsible student per story | [Team](#team), the story headings and [Responsibilities](#responsibilities). |
-| US4, US6, US12 were supporting functionality | Replaced: US4 filter the timesheet, US6 monthly overtime summary, US12 absences. Validation (`time_logic.py`) and saving and loading (`storage.py`) are shared files: Matteo maintains them and everyone uses them. |
+| US4, US6, US12 were supporting functionality | Replaced: US4 filter the timesheet, US6 monthly overtime summary, US12 absences. Validation (`time_logic.py`) and saving and loading (`storage.py`) are shared files: Matteo maintains them, and `main.py` loads and saves the data for every story. |
 | Given-When-Then with invalid inputs, benefit of US7 | Every story in [User stories](#user-stories). |
 | Required hours, balance period, maximum hours, no duplicated warnings | [Working-time rules](#working-time-rules), calculated once in `time_logic.py`. |
 | Scope: simple rules, no Excel/PDF export | Excel and PDF export dropped, CSV only. The password login (US7) is kept deliberately small: a user file with a plain-text password, no password change, three attempts. |
@@ -52,7 +52,7 @@ Anna works for a small company. On Tuesday evening she starts the Time Tracker, 
 | Requirement | How the app meets it |
 |---|---|
 | Interactive app (user input via the console) | Text menus in `main.py`. After the login a worker menu or a manager menu is shown; every action asks for its values with `input()` and prints the result. |
-| Data validation | The date, time and month formats and the entry rules are checked in `time_logic.py`: end after start, worked hours above 0 (break not longer than the elapsed time), daily maximum, one entry per date, minimum break. US1, US5 and US8 use the same checks. That the break is a whole number is checked in `timesheet.py`. The other checks are in the feature files: login and review checks in `review.py`, absence checks in `reports.py`, the status filter in `overview.py`. Invalid input is never saved. In US1 and US5 a wrong format is asked again with a message; a broken rule is shown and nothing is saved. |
+| Data validation | The date, time and month formats and the entry rules are checked in `time_logic.py`: end after start, worked hours above 0 (the break must be shorter than the elapsed time), daily maximum, one entry per date, minimum break. US1, US5 and US8 use the same checks. That the break is a whole number is checked in `timesheet.py`. The other checks are in the feature files: login and review checks in `review.py`, absence checks in `reports.py`, the status filter in `overview.py`. Invalid input is never saved. In US1 and US5 a wrong format is asked again with a message; a broken rule is shown and nothing is saved. |
 | File processing | `data/users.csv` is read at start. `data/timesheet.csv` and `data/absences.csv` are read at start and written after every change. A missing timesheet or absence file means an empty start, not an error. |
 
 ## Data model and files
@@ -106,7 +106,7 @@ Given-When-Then
 - Given Anna enters 2026-10-14, 08:00, 17:00 and break 60, when she has answered all questions, then "Saved as PENDING: 8.00 h" and "Thank you and have a nice day" are shown and the entry is written to `timesheet.csv` with status PENDING.
 - Given start 17:00 and end 08:00, then nothing is saved and "Start time must be before end time" is shown.
 - Given 08:00 to 16:00 and break 15, then nothing is saved and "7.75 h worked needs at least 30 min break" is shown.
-- Edge cases: date `14.10.2026` or `2026-10- 8` → "Please input a valid date format.", time `8am` → "Please input a valid time format.", asked again. A break that is not a whole number → "e.g. 30", asked again. Break longer than the elapsed time → "Error. Worked hours can't be 0 or less than 0.", not saved. More than 10.00 h worked → "Error. Worked hours can't be more than 10.", not saved. A second entry for the same date → "Please input one entry per date.", not saved (the existing entry can be changed with US5).
+- Edge cases: date `14.10.2026` or `2026-10- 8` → "Please input a valid date format.", time `8am` → "Please input a valid time format.", asked again. A break that is not a whole number → "e.g. 30", asked again. Break as long as or longer than the elapsed time → "Error. Worked hours can't be 0 or less than 0.", not saved. More than 10.00 h worked → "Error. Worked hours can't be more than 10.", not saved. A second entry for the same date → "Please input one entry per date.", not saved (the existing entry can be changed with US5).
 
 #### US5 – Edit a pending entry
 

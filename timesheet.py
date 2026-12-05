@@ -2,14 +2,15 @@
 
 Every function gets the shared lists and the logged-in user and changes the
 lists in place. main.py saves the lists to the CSV files afterwards.
-The ask_... functions are shared: overview.py (US8) uses them too.
+ask_date, ask_start_time, ask_end_time and ask_break are shared:
+overview.py (US8) uses them too.
 See README for the acceptance criteria and Given-When-Then examples.
 """
 
 import time_logic
 import storage
 
-# separator line printed between screens (same "=" line in every file)
+# separator line printed between screens (same as in main.py)
 LINE_TIMESHEET = "=" * 34
 
 
