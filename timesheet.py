@@ -186,38 +186,49 @@ def show_single_entry(entry):
     status = entry["status"]
     print(f"{date}  {start}-{end}  break {break_minutes} min  {hours:.2f} h  comment  {comment}  {status}")
 
-def edit_pending_entry(entries, current_user):
-    """US5 - change one of the user's PENDING entries, re-check, keep PENDING."""
-    while True:    
+def choose_pending_entry(entries, current_user):
+    """US5 - show the user's entries until a PENDING one is chosen.
+
+    Returns the chosen entry, or 0 if there are none or the user cancels.
+    """
+    while True:
         single_user_entries = show_entries(entries,current_user)
 
         if len(single_user_entries) == 0:
-            return
+            return 0
 
-        chosen_entry = choose_single_user_entries(single_user_entries)    
+        chosen_entry = choose_single_user_entries(single_user_entries)
 
         if chosen_entry == 0:
-            return
+            return 0
         if chosen_entry["status"] == "APPROVED":
             print("Error, approved entries cannot be changed.")
             continue
         if chosen_entry["status"] == "REJECTED":
             print("Error, rejected entries can be changed under option 6 in the main menu.")
             continue
-        break    
+        return chosen_entry
 
+
+def ask_new_values(chosen_entry):
+    """US5 - ask every field again (Enter keeps the old value).
+
+    Returns a new dictionary with date, times, break and comment.
+    """
     new_date = ask_date(chosen_entry["date"])
-
     new_start_time = ask_start_time(chosen_entry["start_time"])
-
     new_end_time = ask_end_time(chosen_entry["end_time"])
-
     new_break = ask_break(chosen_entry["break_minutes"])
 
-    print(f"Current comment: {chosen_entry["comment"]}")
+    print(f"Current comment: {chosen_entry['comment']}")
     new_comment = ask_comment(chosen_entry["comment"])
 
-    message = time_logic.check_full_entry(new_date,new_start_time,new_end_time,new_break,entries,current_user["user_id"],chosen_entry["entry_id"])
+    return {"date":new_date,"start_time":new_start_time,"end_time":new_end_time,"break_minutes":new_break,"comment":new_comment}
+
+
+def check_and_save_entry(entries, current_user, chosen_entry, temporary_entry):
+    """US5 - check the new values; if they pass, show old and new entry."""
+    message = time_logic.check_full_entry(temporary_entry["date"],temporary_entry["start_time"],temporary_entry["end_time"],temporary_entry["break_minutes"],entries,current_user["user_id"],chosen_entry["entry_id"])
 
     if message != "":
         print(message)
@@ -226,10 +237,16 @@ def edit_pending_entry(entries, current_user):
     show_single_entry(chosen_entry)
 
     print("New entry:")
-    worked_hours = time_logic.calculate_total_hours(new_start_time,new_end_time,new_break)
-    temporary_entry = {"date":new_date,"start_time":new_start_time,"end_time":new_end_time,"break_minutes":new_break,"total_hours":worked_hours,"comment":new_comment,"status":"PENDING"}
+    worked_hours = time_logic.calculate_total_hours(temporary_entry["start_time"],temporary_entry["end_time"],temporary_entry["break_minutes"])
+    temporary_entry["total_hours"] = worked_hours
+    temporary_entry["status"] = "PENDING"
     show_single_entry(temporary_entry)
 
+    confirm_changes(chosen_entry, temporary_entry)
+
+
+def confirm_changes(chosen_entry, temporary_entry):
+    """US5 - ask y/n; on y copy the new values into the chosen entry."""
     while True:
         entry_change_confirmed = input("Would you like to save changes? (y/n) ").strip().lower()  
 
@@ -245,7 +262,17 @@ def edit_pending_entry(entries, current_user):
         
         else: print("Please input either y or n.")
 
-def delete_pending_entry(entries, current_user):  
+
+def edit_pending_entry(entries, current_user):
+    """US5 - change one of the user's PENDING entries, re-check, keep PENDING."""
+    chosen_entry = choose_pending_entry(entries, current_user)
+    if chosen_entry == 0:
+        return
+    temporary_entry = ask_new_values(chosen_entry)
+    check_and_save_entry(entries, current_user, chosen_entry, temporary_entry)
+
+
+def delete_pending_entry(entries, current_user):
     while True:
         single_user_entries = show_entries(entries,current_user)
         chosen_entry = choose_single_user_entries(single_user_entries)
