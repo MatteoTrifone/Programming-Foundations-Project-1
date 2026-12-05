@@ -2,15 +2,18 @@
 
 Every function gets the shared lists and the logged-in user and changes the
 lists in place. main.py saves the lists to the CSV files afterwards.
+The ask_... functions are shared: overview.py (US8) uses them too.
 See README for the acceptance criteria and Given-When-Then examples.
 """
 
 import time_logic
 import storage
 
+# separator line printed between screens (same "=" line in every file)
 LINE_TIMESHEET = "=" * 34
 
 def ask_date(old_date=""):
+    """Ask until the date is valid; with an old_date, Enter keeps it."""
     while True:
         print(LINE_TIMESHEET)
         print("Please use format: YYYY-MM-DD")
@@ -28,6 +31,7 @@ def ask_date(old_date=""):
             print("Please input a valid date format.")
 
 def ask_start_time(old_start_time=""):
+    """Ask until the start time is valid; Enter keeps an old value."""
     while True:
         print(LINE_TIMESHEET)
         print("Please use format: HH:MM")
@@ -45,6 +49,7 @@ def ask_start_time(old_start_time=""):
             print("Please input a valid time format.")
 
 def ask_end_time(old_end_time=""):
+    """Ask until the end time is valid; Enter keeps an old value."""
     while True:
         print(LINE_TIMESHEET)
         if old_end_time != "":
@@ -60,6 +65,7 @@ def ask_end_time(old_end_time=""):
             print("Please input a valid time format.")
 
 def ask_break(old_break=""):
+    """Ask until the break is whole minutes; returns it as an int."""
     while True:
         print(LINE_TIMESHEET)
         print("Please write how many whole minutes.")
@@ -77,9 +83,10 @@ def ask_break(old_break=""):
             print("e.g. 30")
 
 def ask_comment(old_comment=""):
-
+    """Ask y/n for a new or changed comment; returns the comment text."""
     if old_comment == "":
         while True:
+            # is_there_a_comment holds the y/n answer, not True/False
             is_there_a_comment = input("Would you like to add a comment? (y/n) ").strip().lower()        
             if is_there_a_comment == "y": 
                 comment = input("Comment: ").strip()
@@ -105,7 +112,7 @@ def log_working_day(entries, current_user):
     date = ask_date()
     start_time = ask_start_time()
     end_time = ask_end_time()
-    break_length = ask_break()
+    break_length = ask_break()  # break in whole minutes
     comment = ask_comment()
     status = "PENDING"
     reason = ""
@@ -134,6 +141,7 @@ def log_working_day(entries, current_user):
 
 def show_entries(entries,current_user):
     """Creates a list with all the entries for one user, shows them and returns it."""
+    # entries of the logged-in user only, in the order of the file
     single_user_entries = []
     
     for entry in entries: 
@@ -155,10 +163,11 @@ def show_entries(entries,current_user):
                 print(f"{entry_number}  {date}  {start}-{end}  break {break_minutes} min  {hours:.2f} h  comment  {comment}  {status}")
     return(single_user_entries)
 
+# returns ONE entry (a dictionary) or 0, although the name is plural
 def choose_single_user_entries(single_user_entries):
     """Requests input from user and validates that input as a selection of the chosen entry and returns either the selection or 0 if cancelled."""
     while True:
-
+        # chosen_entry is first the typed text, then that text as an int
         chosen_entry = input(f"{LINE_TIMESHEET}\nInput 0 to cancel\nWhich entry do you choose? ").strip()
 
         if chosen_entry.isdecimal() == False:
@@ -227,7 +236,7 @@ def ask_new_values(chosen_entry):
 
 
 def check_and_save_entry(entries, current_user, chosen_entry, temporary_entry):
-    """US5 - check the new values; if they pass, show old and new entry."""
+    """US5 - check the new values; if they pass, show both and ask to save."""
     message = time_logic.check_full_entry(temporary_entry["date"],temporary_entry["start_time"],temporary_entry["end_time"],temporary_entry["break_minutes"],entries,current_user["user_id"],chosen_entry["entry_id"])
 
     if message != "":
@@ -248,6 +257,7 @@ def check_and_save_entry(entries, current_user, chosen_entry, temporary_entry):
 def confirm_changes(chosen_entry, temporary_entry):
     """US5 - ask y/n; on y copy the new values into the chosen entry."""
     while True:
+        # the y/n answer, not True/False
         entry_change_confirmed = input("Would you like to save changes? (y/n) ").strip().lower()  
 
         if entry_change_confirmed == "y":
@@ -265,6 +275,7 @@ def confirm_changes(chosen_entry, temporary_entry):
 
 def edit_pending_entry(entries, current_user):
     """US5 - change one of the user's PENDING entries, re-check, keep PENDING."""
+    # chosen_entry is the entry dictionary, or 0 when nothing was chosen
     chosen_entry = choose_pending_entry(entries, current_user)
     if chosen_entry == 0:
         return
@@ -273,10 +284,12 @@ def edit_pending_entry(entries, current_user):
 
 
 def delete_pending_entry(entries, current_user):
+    """US9 - choose one of the user's PENDING entries and delete it after y."""
     while True:
         single_user_entries = show_entries(entries,current_user)
         if len(single_user_entries) == 0:
             return
+        # the entry dictionary, or 0 when the user cancels
         chosen_entry = choose_single_user_entries(single_user_entries)
         if chosen_entry == 0:
             return
@@ -286,6 +299,7 @@ def delete_pending_entry(entries, current_user):
         break
     show_single_entry(chosen_entry)
     while True:
+        # the y/n answer, not True/False
         deletion_confirmed = input(f"{LINE_TIMESHEET} \nWould like to delete this entry? (y/n)").strip().lower()
         if deletion_confirmed == "y":
             entries.remove(chosen_entry)

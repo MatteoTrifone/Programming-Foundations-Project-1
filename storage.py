@@ -1,4 +1,4 @@
-"""Reading and writing the CSV files (maintainer: Ahmed).
+"""Reading and writing the CSV files (maintainer: Matteo).
 
 Shared by everyone. Each list holds one dictionary per row, with the
 field names of the header row as keys (see README, "Data model and files").
@@ -37,22 +37,27 @@ def write_rows(file_name, fields, rows):
 
 
 def load_users():
+    """All users from users.csv."""
     return read_rows(USERS_FILE)
 
 
 def load_entries():
+    """All time entries from timesheet.csv."""
     return read_rows(TIMESHEET_FILE)
 
 
 def save_entries(entries):
+    """Write all time entries to timesheet.csv."""
     write_rows(TIMESHEET_FILE, ENTRY_FIELDS, entries)
 
 
 def load_absences():
+    """All absences from absences.csv."""
     return read_rows(ABSENCES_FILE)
 
 
 def save_absences(absences):
+    """Write all absences to absences.csv."""
     write_rows(ABSENCES_FILE, ABSENCE_FIELDS, absences)
 
 

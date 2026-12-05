@@ -23,6 +23,7 @@ ABSENCE_TYPES = ["VACATION", "SICK", "HOLIDAY"]
 ROLES = ["WORKER", "MANAGER"]
 
 #Formatting
+# separator line printed between screens (same "=" line in every file)
 LINE_TIMELOGIC = "=" * 34
 
 def is_valid_date(text):
@@ -149,6 +150,10 @@ def format_balance(balance):
     """-6.0 -> '-6.00 h', 3.5 -> '+3.50 h'"""
     return f"{balance:+.2f} h"
 
+# check_full_entry returns "" if the entry is valid, otherwise the message.
+# date: the date text YYYY-MM-DD (inside this function it hides datetime.date)
+# skip_entry_id: id of the entry being edited, so it is not its own
+# duplicate; 0 for a new entry
 def check_full_entry(date,start_time,end_time,break_length,entries,user_id,skip_entry_id): 
     """Checks if the entry is valid and returns individual error message or empty text if nothing is wrong."""
     if end_time <= start_time:
