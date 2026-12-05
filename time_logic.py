@@ -30,8 +30,10 @@ def is_valid_date(text):
     if len(text) != 10:
         return False
     try:
-        datetime.strptime(text, DATE_FORMAT)
-        return True
+        # strptime also accepts "2026-10- 8", so we turn the date back
+        # into text and compare: only "2026-10-08" gives the same text
+        parsed_day = datetime.strptime(text, DATE_FORMAT)
+        return parsed_day.strftime(DATE_FORMAT) == text
     except ValueError:
         return False
 
@@ -41,17 +43,19 @@ def is_valid_time(text):
     if len(text) != 5:
         return False
     try:
-        datetime.strptime(text, TIME_FORMAT)
-        return True
+        # same round trip as in is_valid_date: " 8:00" is refused
+        parsed_time = datetime.strptime(text, TIME_FORMAT)
+        return parsed_time.strftime(TIME_FORMAT) == text
     except ValueError:
-        return False    
+        return False
 
 
 def is_valid_month(text):
     """True if text has the form YYYY-MM."""
     try:
-        datetime.strptime(text, MONTH_FORMAT)
-        return True
+        # same round trip as in is_valid_date: "2026-9" is refused
+        parsed_month = datetime.strptime(text, MONTH_FORMAT)
+        return parsed_month.strftime(MONTH_FORMAT) == text
     except ValueError:
         return False
 
