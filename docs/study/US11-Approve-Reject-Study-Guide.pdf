@@ -1,942 +1,0 @@
-%PDF-1.4
-%âãÏÓ
-1 0 obj
-<<
-/Producer (pypdf)
->>
-endobj
-2 0 obj
-<<
-/Type /Pages
-/Count 4
-/Kids [ 4 0 R 15 0 R 17 0 R 19 0 R ]
->>
-endobj
-3 0 obj
-<<
-/Type /Catalog
-/Pages 2 0 R
->>
-endobj
-4 0 obj
-<<
-/Contents 5 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Resources <<
-/Font <<
-/F1 6 0 R
-/F1-0 7 0 R
-/F2 8 0 R
-/F3+0 9 0 R
-/F4 13 0 R
-/F5 14 0 R
->>
-/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Annots [ ]
-/Parent 2 0 R
->>
-endobj
-5 0 obj
-<<
-/Length 5618
->>
-stream
-q
-0.0 0.0 595.2756 841.8898 re
-W
-n
-1 0 0 1 0 0 cm
-BT
-/F1-0 12 Tf
-14.4 TL
-ET
-1 1 1 rg
-n
-0 0 595.2756 841.8898 re
-f*
-Q
-q
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-.839216 .878431 .898039 RG
-n 51.02362 39.68504 m 544.252 39.68504 l S
-BT /F1 7 Tf 8.4 TL ET
-.380392 .466667 .52549 rg
-BT 1 0 0 1 51.02362 25.51181 Tm (Time Tracker | Self-study pack | English + Arabic) Tj T* ET
-BT 1 0 0 1 522.069 25.51181 Tm (Page 1) Tj T* ET
-Q
-q
-1 0 0 1 57.02362 784.8661 cm
-Q
-q
-1 0 0 1 57.02362 754.8661 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 5 Tm /F2 25 Tf 30 TL 91.23917 0 Td (US11 | Approve or Reject) Tj T* -91.23917 0 Td ET
-Q
-Q
-q
-1 0 0 1 57.02362 733.8661 cm
-q
-.282353 .380392 .454902 rg
-BT 1 0 0 1 0 4 Tm /F1 10 Tf 14 TL (Time Tracker \177 Code, lecture links, alternative, presentation plan and quiz) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 723.8661 cm
-q
-1 w
-1 J
-.090196 .419608 .529412 RG
-n 0 0 m 481.2283 0 l S
-Q
-Q
-q
-1 0 0 1 57.02362 700.8661 cm
-q
-.090196 .419608 .529412 rg
-BT 1 0 0 1 0 5.5 Tm 232.9356 0 Td /F3+0 10.5 Tf 16 TL (.\001\002\003 \004\005 \006\007\010\011\012 \013\014 \015\016\007\012\017\020\011\012 \021\022 \023\024\025\005 \026\027\003 \030\031\032\033\034\012 \035\010\036\037 \026\032\011\200\011\012 \012\201\202) Tj T* -232.9356 0 Td ET
-Q
-Q
-q
-1 0 0 1 57.02362 681.6661 cm
-q
-BT 1 0 0 1 0 3.4 Tm 12.2 TL /F2 8.8 Tf .141176 .215686 .27451 rg (Study independently:) Tj /F1 8.8 Tf ( distinguish an in-memory update from saving data permanently.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 655.6661 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 12.4 Tm /F1 7.6 Tf 10 TL (Source: local project Stories.md, reports.py / review.py and Programming lecture summaries. Revision questions below are newly written) Tj T* (practice, not official exam questions.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 626.6661 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (1. User story) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 604.6661 cm
-q
-.090196 .419608 .529412 rg
-BT 1 0 0 1 0 5.5 Tm 239.491 0 Td /F3+0 10.5 Tf 16 TL (.\006\007\010\024\011 \001\002\003 \004\005 \203\006\007\010\037 \013\014 \023\007\012\017\037\013 \015\016\024\025\020\011\012 \204\205\027\206\011\012 \004\207\012\010\037 \010\037\200\020\011\012) Tj T* -239.491 0 Td ET
-Q
-Q
-q
-1 0 0 1 57.02362 573.2661 cm
-q
-BT 1 0 0 1 0 15.6 Tm 12.2 TL /F2 8.8 Tf .141176 .215686 .27451 rg (As a manager) Tj /F1 8.8 Tf (, I want to approve or reject a pending entry, with a reason when rejecting, so that only reviewed time is) Tj T* (counted and the worker knows what to fix.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 542.8661 cm
-q
-BT 1 0 0 1 0 15.6 Tm 12.2 TL /F2 8.8 Tf .141176 .215686 .27451 rg (Criteria:) Tj /F1 8.8 Tf ( select a pending record; accept a or r; require non-empty rejection reason; update status/reason; reports count) Tj T* (approved entries only.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 526.8661 cm
-q
-.733333 .866667 .890196 RG
-.5 w
-.917647 .956863 .964706 rg
-n -7 -7 495.2283 26 re B*
-Q
-q
-BT 1 0 0 1 0 3.4 Tm 12 TL /F2 8.6 Tf .082353 .196078 .294118 rg (Flow: filter PENDING ) Tj /F4 8.6 Tf 12 TL (\256) Tj /F2 8.6 Tf 12 TL ( number and display ) Tj /F4 8.6 Tf 12 TL (\256) Tj /F2 8.6 Tf 12 TL ( validate selection ) Tj /F4 8.6 Tf 12 TL (\256) Tj /F2 8.6 Tf 12 TL ( validate action ) Tj /F4 8.6 Tf 12 TL (\256) Tj /F2 8.6 Tf 12 TL ( update dictionary.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 497.8661 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (2. Full code) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 475.8661 cm
-q
-.090196 .419608 .529412 rg
-BT 1 0 0 1 0 5.5 Tm 220.2711 0 Td /F3+0 10.5 Tf 16 TL (.\001\002\206\011\012\013 \015\011\031\210\011\012 \211\037\200\210\212 \000 \030\031\032\033\034\213\012 \214\005 \023\016\210\033\011\012 \000 \015\016\024\025\020\011\012 \204\205\027\206\011\012 \215\032\216\010\212) Tj T* -220.2711 0 Td ET
-Q
-Q
-q
-1 0 0 1 57.02362 120.3661 cm
-%PreformattedPara
-.090196 .129412 .168627 rg
-BT 1 0 0 1 5 341.6 Tm /F5 6.9 Tf 8.5 TL (def approve_or_reject\(entries\):) Tj T* (    pending = []) Tj T*  T* (    for entry in entries:) Tj T* (        if entry["status"] == "PENDING":) Tj T* (            pending.append\(entry\)) Tj T*  T* (    if len\(pending\) == 0:) Tj T* (        print\("nothing to review"\)) Tj T* (        return) Tj T*  T* (    pending.sort\(key=lambda entry: entry["date"]\)) Tj T*  T* (    for number, entry in enumerate\(pending, start=1\):) Tj T* (        print\(number, entry["user_id"], entry["date"]\)) Tj T*  T* (    choice = input\("Select entry number: "\).strip\(\)) Tj T* (    while \(not choice.isdecimal\(\) or int\(choice\) < 1) Tj T* (            or int\(choice\) > len\(pending\)\):) Tj T* (        print\("no such entry"\)) Tj T* (        choice = input\("Select entry number: "\).strip\(\)) Tj T*  T* (    selected_entry = pending[int\(choice\) - 1]) Tj T*  T* (    if selected_entry["status"] != "PENDING":) Tj T* (        print\("entry is not pending"\)) Tj T* (        return) Tj T*  T* (    answer = "") Tj T* (    while answer != "a" and answer != "r":) Tj T* (        answer = input\("Approve or reject \(a/r\): "\)) Tj T*  T* (    if answer == "a":) Tj T* (        selected_entry["status"] = "APPROVED") Tj T*  T* (    if answer == "r":) Tj T* (        reason = "") Tj T* (        while reason == "":) Tj T* (            reason = input\("Reason: "\).strip\(\)) Tj T* (        selected_entry["status"] = "REJECTED") Tj T* (        selected_entry["reason"] = reason) Tj T* ET
-Q
-q
-1 0 0 1 57.02362 104.3661 cm
-q
-BT 1 0 0 1 0 2.4 Tm 10 TL /F2 7.6 Tf .25098 .32549 .388235 rg (Current behavior:) Tj /F1 7.6 Tf ( only lowercase a and r are accepted; the action input is not normalized.) Tj T* ET
-Q
-Q
- 
-
-Q
-
-endstream
-endobj
-6 0 obj
-<<
-/BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
->>
-endobj
-7 0 obj
-<<
-/BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
->>
-endobj
-8 0 obj
-<<
-/BaseFont /Helvetica-Bold
-/Encoding /WinAnsiEncoding
-/Name /F2
-/Subtype /Type1
-/Type /Font
->>
-endobj
-9 0 obj
-<<
-/BaseFont /AAAAAA+GeezaPro-0
-/FirstChar 0
-/FontDescriptor 10 0 R
-/LastChar 157
-/Name /F3+0
-/Subtype /TrueType
-/ToUnicode 12 0 R
-/Type /Font
-/Widths [ 448.4629 640.5967 296.5642 738.698 469.7107 438.9693 1109.403 360.7595 407.7758 232.821 292.4955 392.4051 292.4955 322.3327 360.7595 390.5967 438.9693 406.8716 296.5642 548.3725 232.821 424.0506 475.1356 614.3761 407.7758 292.4955 296.5642 296.5642 614.3761 584.0868 736.4376 296.5642 311.9349 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 292.4955 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 407.7758 407.7758 520.3436 292.4955 639.6926 584.0868 736.4376 614.3761 614.3761 640.5967 296.5642 525.3165 533.4539 522.604 738.698 926.311 360.7595 296.5642 350.3617 599.0054 783.4539 666.3653 296.5642 596.745 614.3761 292.4955 443.4901 639.6926 912.7486 424.0506 ]
->>
-endobj
-10 0 obj
-<<
-/Ascent 725.1356
-/CapHeight 669.0778
-/Descent -325.0452
-/Flags 4
-/FontBBox [ -103.5262 -620.2532 6435.353 1195.298 ]
-/FontFile2 11 0 R
-/FontName /AAAAAA+GeezaPro-0
-/ItalicAngle 0
-/MissingWidth 448.4629
-/StemV 87
-/Type /FontDescriptor
->>
-endobj
-11 0 obj
-<<
-/Filter [ /FlateDecode ]
-/Length1 11408
-/Length 6794
->>
-stream
-xœÍZ	|SUº?ç®IÚ4I³uoÒlmÚ¦iÒ$M÷RZÚÒ…Ú†&Ò–Ò–¶`Ee“E¤ˆ¢lâˆ
-ˆ(ê  3££ƒ>G÷]AÇqÆçŒ
-ôö{rÓMÅñÍ{¿÷Â/áûÎ9÷lß÷ı¿å@ €¬$ĞÕ6d8~}‹µ<€¾-­‹}=ÔZº ¾õ;¯¹ªùÙ[Š  Z Ğ×ğùm-¯õ`œ…Æ»ÛPCá¾ÌÄoC¼±mqÿ€dƒh‘'Ğó_vv·ú²ß*Fó™÷¢şïûzÀ	º
- Ë.Äëº|‹Gn¹äBüc Põt÷õ_~øHëáûI™à6@@ï¦¨e{ğ"øIúP øY…¯
-’"ş§¬ıê.Pt\S6”	ÓØSÄ»¨™?; 
-èßãÙnÁm 0°SwáVİ…Vf ‹f£Cc¤ È€(@$PPĞ‚(b@,ˆñ $
-3ÿøG…¾ÿ/Ÿ$` F`f`É XA*HéÀ2€dp‚,ànàÙÀr@.Èù  ^([ÁÇd%“…nÀ£Ğ+Lz…~+qjè¸—kù˜®¿xd+åAC‡‡AWÇ¤·’â‡/pÕdñŸˆ/ò ‘™C¬A|	o¸üWê8É"¾4ÔO>E<‰ø2Ü/ç/†øIB¿ŸTÑ ¾ó¯qåT
-ÑŒøÉ¡~x	í€<;Ÿ 1?÷ïç–~âÄWâùCd0‡_Ü?š_Ï¸?ud½§é£ˆ¯Æ|;×MrÄ;ˆ¯	í—êÄû­ÅÏ'^>F%Ç?-ô<±‰™„ø:ÜÅ•Ğ>j/âëGúáı5„xªšÌF|#æßã^§ÄıÓ…ûl¡¿&Î#~æßå*Èõøü3ñyÓÑ~SñøYÂø"áşgœ'‹.AüœO×Ò6ÄÏÅûÓqMÔTâç	ıõ,Ag ~¾0_#±‰¸€ø&ÀÛUÓğ%Ø	ÅÈ¢€IeH2»²œìÜWu“·â†Sò6á{‚*…|=×<ÊÓ¿E|‹°NÕ@©ïÃó€¸“@–	 Ã°ŒZ£VExÜ©°ë³Ô«&wÊ÷D†Ì¦ózrê4Vƒj~Õñ§‚rş;}‰æ[€çyø}”>‹øÖÑsa=ôçB÷€ï50r/Á{¾*¨Ã˜4ŠçÊ•n@|îßŠ©9Œ	ñí!½¥‹ğy;‚üPL<†øE£v@÷!¾34Ÿè ñ9âÑ»ıˆï#7ŞNºñ|jAÜMW#¾gd¿/3Åˆ_‚û¥ “Ğ»ß‹ùÉ—)Fˆïİ?õâû1	=ëÍÒQ½Àç_†1àĞ/PçN&ğQ«4!‰ ¸=¤Jãt¸]YfC/ÜCv)uÕ¢j÷5_{­V/ÿ¥N¬Í%Š»•IÑ²mıŠ9—Ş	öxCç{¯õùñë„î“}ËëšQ;¡ùó,Çûpá±	i¢¡C’@{C[ÕjøÍyŒ®,‹G£V«X'd-&íûpîÕ¯WnûlßÌ­©Ÿd?tmù”´Î[DJ÷ÑLZJbjãµÓöoİœ}K*Kbœ¹×?¿útt˜tè…=7ìAë†ğùZWïÒ;\Y6ÂàÑh5j¼™uùäÑFKÄÜ’ŒŒû¹§ù©ÏÄªª*³_­Ú¶iÑĞ³x* CØˆ@‹`	~.SçqãíãKW£ÙNG°‰·–U9¸Ÿ™9£ğ‹İÛoxnGÆS±é°^'ßHaáRÑ°Ãûœ,Œ½•1T¼{Oú.+\µ«É=mR~öÊYb1Fæ$Ër‹\bš‰ÓF”•Díğ,ÉÓ¥S–š.ëÆU Û¦€ÙÈƒ £"ëT%h?Œ>xçn%Ëíq»]·†€“:Îÿ×®k?uó™~®ûî•…‡—OZ½¨ğ€4Â¶ºÎ:½$efª×óø`—ÿÇé‡¶ÏÚØäÌÿkíæÓKşô·ç“’Ø4Ã²şxG™eV§#*BŠï>è+Ç¶ÑÇbÆ·…îÊS@:hY/Œ$tcªÊé Ol¼vÍ´é;Ø¢´&x<y†fkúJƒ£ ^évì9ÙvÙ´o$§ºÎDÉÚ«±Gk¶°ºÊ"«ŞæPŠ£¢£"Ã‘'ü’U9ïILz/…$Æ Sğç Õr½ƒ¿^H6Â‚BÅ¨y©yÜüŞĞ?§)Ë‚,†G7$ai‹Ä{±îíÓI)DÜ¬ªI³4V½
-tœ[”h`d³3şNƒ)‰è´®}¦àî¶À}Ç•$õ÷Ô];‹ŸyNzî=Øõ)¯]îXCô.»ww Á·h¡™{¯¬02Fšä´ufDŸ4,ögP,ÑvgJÇÒåÍJwxF}MsKF®ê"ò³ØŞ“}DÚmáñm_É_-¿÷‚¥İJ^ÏUJvæP5Qöû®¦•9*E[A©KfKM¢`†¶n×„i,jŞÅŸwÚS°l¥Ñ)"‚Ë"™
-şE_ñ¼ÍÀl¶ğ×¥ÑhuÊ hPK¥Üwøş'×têf:å&³×5Ã Ë“¾0s§ı‘K÷şÓGÍ‰_¦ˆTÊ"Â!œ½që“ıÏq¹dĞÖpœ€â@ Y‹¦°x´ğR½“[®c2êÒ¡Ë¶Ä3äæ—½`( $ï!ÈÁA˜ó:­8‰ö,Ä{¨W>fËNGT€",vrT#‘Éşënùîáv[]RÜæÕ•5ƒ+ç«Dl~×tGãÜéÑ	ÛÚ´¦¬¹.FfÉ-×%Âxîûß|ÜhZ1Ë[^ìnZ]	azu›wŞŠuj?÷®$K¯Ò™JS¬c¢Ûäõ“—ú •µ¬9¸´IRáQñ×xn¡Óg¤Wú²£’ÈÒ8ozlf²L»‹ş¦Åb E…Ş,ûÌëS(uÖ(Yy±ˆªÚséh=*;¡èÙˆâÌ4^~IXaa]Ë£Ğxœ0ÁF²Q%ºuÚ£eIıc6}½$¿ëjóÌÃå‰½Dİ£Üö0ÿn˜5yjTJó+³^::ı3üÎ†CFå
-X1Õ£¯8œØ9”<€Ä{P´Èªq¤'’	ë·®HØ±~¯OT(~Cş’÷)AŒ6[ldH¼;0ª2ÚÏÓ—3ˆbÓlg¹5²£gR6û0÷yAq¶<-it!ãÙĞ™ØøH‹-Ç¸í®O}Ü¦İ•³|•Ñî@zM|1f/D(vDÑx7$F¬5«%j´§qzÂ=6ÿ–_·İºvMlÚÚuMÕƒ+æ+#¤‹ë2êfUûólÇ¹Ï‘EÆG&FËRò'Å'úÛNn¨íëİQW5Õİ´ªŠL©hñLß2øĞÚ5Qºb—^=FOB1,’_:ö‚Ó…Q6xIc¡”êü.¦ğı{ƒPªJw»óŒ³ |„{ušúå–Ê;*1;oöIh*jœ"Ÿ"ÄÍ(3áµ­¤cy{×hXk&9	êãĞZØuRÉ+æ4ªÍŠ©Hy¢¨Qd¢¢ël{oÊ×„ıê.î4º»7µ}é'(¢È^[vã‡³:7€y[š×š×Ù¢µjêÉŞÉI·>4%¨/|¼ıyÊ òÆyuìÓ‘‚˜¢›ìCƒ‚sŸ•ï¶sßÎıdæê†wf@÷‡5AÅƒA7ÿrìéû¨™¿Ú´—Ëºë†½±ën[‡u3” 3{Q¶UÌŸI^Í°”)äGµœvxŒd.İ©¬9~OHiißJîá^ç8ÿ¾¾Sjv	Lüü$”K¤ÅÜ'eÓšg7×Á¸G+&§‡G«Âv—<#j-É>jÛ=ûıMëoÎ]ñ÷±*¡ìÁ8KØ»]Ûï;1ØÆˆ3£,6µ?œXRmÊaøì·.„%NâĞP%L»ãoş3”öï¿B|ƒs›`„–day%syAAÀBÈ`vRÕÏ½»ğºÓKtÔî3¹rÕ“=Ó˜×ênkt¶˜áKş­ågM¼Sc3i£¬->Ë:i^¦óAùõ„Ü‰ÏÑ‘V³#ævò1”J°;~»Ô“ßG9òhË%ù®(S¸D*X·ÂÙã¯ÓìıŞÿ«®â¾½-7n(ô(§6T©»ÀZ6'ƒºx
-ŒådA}áo€wø¼_ôGk¼ŞĞ_Ï‘'RK’{Õ'«ŒË~•Òœ³«àØå·qT(ÍÌÏ×äWnI®ù£aŠ©eè-Á/ÂP4hìaÈ±ş0$×¿pdÿ‹¿QÄoœtƒöiŞÄÁapâ(•Êbõ!˜è»v#ògBÂ°,y¡kP9õdê9ßõ¹;Ë ÑŸî»–"O]*Œ‚y¤`?ŒtC°91Úı`L†¼ú1¸H†rÒ_<÷ç?67)‡¹B~‹ğ?ú'dƒS{qy"¥´1¥ÏLı×ÍÆR»F¤R1InâõP®ì ĞH½ïåäJóñi–ÇÆ¬5RÃÇ…Ô³Şì8Vù—+ßÇ«ÌvuaIb¬<ÆmÏ.MiïkÙ·ß–¨¹Ÿûâwí„~xYÏ<»¾}ê2ÔÀh©5N.ÕF„Iãª\%æˆHUd.‚¹ù~»›k
-ù<œ³ƒ\PJùºˆ‰GŠŸJ'Ø ‡áY5Ì$„Nu0Q
-¡K\`õ&½äécÛ×<·#û‘wQvQ/—l!(}ÍÌËmcÂdpO“6˜Jºm,ú†©æª¢ã Ümnî&‰˜jFIÆO³•Œ%$.”e¬|‹!7GK2TwéÈDT!àDD¾>¤"ãÀøò—ct†jcpÂ’´AÀ…<µ'Ré¤RÎ…?½·±'5WªÔ†S2û²”ïíeåq=yøccÔZÃUªšêX9UËŠÔ&ÇéçDŸsC\-ÖÇPİc$O½òj|JpÅ‡y½ÒªT<¯­d¨¾‚âj(àï+Ÿ/ññP0gÃIòÅfH3bhİA¿Êñ¨úml˜fÿİªÃr'à›qS'×-pY£§®ù ³¦ÎÂ@‘ˆIH+œGsß‹#ÕÒ¸Ò’”œ|•VEÏhÌÏÌÍ83Ë8½=`ª\ÙºŸûŠ{Ã=x)±{İ2÷<(×( äêØ’œäŠŠØˆµãC¨–ƒãXs0áÍMHµ&&ø!¸ ¯›»¾³ıé¹C×Y#êÆ%øœ~D-jËV•
-¬«¯‰é—èÚQ'Ô@Õš‘ĞxGÿP
-l4eÆ†‚k¤’
->÷ó¸#]YH–
-¹ù úè7K=P—/ŠÒ¦û­7rÛsá LPL¹­ ğ¡ˆ¨EÓ‘[KÓMNi’LIÑ·ÛT/nğ÷mW5™ì9¹O¤Şã}¾6wí‚çSª­RÛŒÑ¿»gÅtîOi“bJ®€i9J•+¹o†.q/B>×¹ü(ğK-ÿÙº€ÓÁúÛ§û~§‡Ş­«øÿü“Şù§=óœr0vêBV‘ş/ÖœBPz¥ÚÓå{ÆÁæŠPdñÄ˜’Õ%ÿgp’xe¬/Õ8‘¦ğù¤…`yÅ¡yè«ú-V-Éçx75gšÍpSÅrÎ'={½ú¶MÙK£õ‘Ÿ,êó\»&íŸ¶òkÎ³tØ0îsîğîghÅóËyc~ù¡õ±v“ú/5÷Î¾¸²gİ#—Ş*šÕ±H®b‚P_E;Iãı/®ülıÅÉºXŠ½r‘%Éhzüq’kşWŠ)ºÎ,’$2ymƒ¡:/ÎğôIh/|u,´•P*Wèdo|z:™£0Ü¾‹È3Lo^$ñÌC{—œ\U>¤·4,Í/ÔúÚ|ÚwÎ>Bhœ3Šáu~¨ÊT(ï»÷c. ‡)%Kj*v½¶ê`—ré£ÆR¹4û¼2Ñ`“â¸ ×œ…lcÒ¿Qe§Ë¿°âÈ-—$ı¢ú#qa¼Æ¡º9ÒI›PÔó‰« ](‘p:LF¤•”V3&oBgÑSFÑÁ‹ñÏçØ¸Øò¦írã§²ë¡ZêĞj“JÙSÜë÷tßu§’P
-ÃügâhÅõÁìüÖ‰}ªX¿ ¦Ô–ª.Hª«imÉ#ÍB<û4½_¨9ü\ÅÏ~®Ú 
-ªĞ@v±½'øõè÷&Ô£É–à\TèÊjRApF8\àUm­Õ°#É(ÀŒ`ÌİÉSüyËÎÊÎ±%Ş‘‘AF™RÌ±TóÆ57ÄK‰ZzÆMû$#¸ÓQÖ7=£ÈĞR°ş¦˜4Å¤›r˜¡26!^MVˆ]Üå*/W““G‰½ó 1|T€ÎÊ§s.¾Œ§e#EVõh‘U¥×Ñ/_Ôí6ÏªÈ´m’¶4„o~`ujòI«ıaî³-‹›³6mğÿ‰\%!Û_9|ÖwhÈ“Ğ¾VQå)~,jš'uZ}Š*ˆ?Âû„ü¼5ñø°_F=Ÿµ•ºF;¡Ğ„dÁ¾*ëİ±ïÀM‹ã‡>l¬ëÖÌô’k¾…îpÃì¬òE[ÏÜ@al=Âı3¯Ä#MO3R°ˆ”ñƒ+‰Xjİš«Wo<ÙS:5,\Äœî5vŞıÊì‡çÆï,\º&)Ó¡@âÇq`è=²p£}ëX
-KÍÉINm@…P¥‡rıHÆH¸Ï3¹s»VÄVæ·_}ÑúÀÊ)s«c )2$FÃùóy¥g	„a{aˆÉĞ¨ˆ¢hG2gí^—İº¹q÷ó÷‹¢ç÷ôÙ¹¬©¶t¥$Jo¾xnbîÆ¿£
-êò<º¿‰^l_eëÀHQ¨-¼ßBÑ…P´ğuÏ‰Ê2A[ø5è³»‹r_˜cİ knßÂkÌcV­ê1»±«9kV™~lCLYÿêı/µš·h­¢&+şúæ¨Úl¬5$ƒıCè½²­E~"Â™Ü„âşÎ[„ú<Ïf”UàøI²p º¯gãØ…—O7Üxé{³(\Ÿ\9ÉBVø†*^ë—pJ‹úëÙÖ°3JıùÏ$ŞH¯yJYyoœñ7îœÜ–p‚;}s"Æá½œ‹[>ã)®‘µs
-WŠÊ‰ã} ½äßØãİ’ÌüK©àË¡†õ¹ Å*.‰ƒ‘ø–Çc†/£!ğàyöñ¸ØiÙİG§ºÊc–¼ıŞùkO,õV5ƒ„ÒİóÊ’)5™ä4ÜY™ YÒ­o&`¹ŞU–,Ë>d†&I:!)ML¾?¸ÕX½¬~Ù½/:„ÈFRÍñtìäÌÖæ†“7o2ÅEùÍò-ªâ´@9M˜ˆegêö„şóï8ı*füeÿlÕŒËâ•õ
-¥3òzl4çÆàğwï+šeyÿ a¢ƒ¼YßsÿQÉ¹¿ŞüÖpìÅƒ;$ˆ£ø0øAÏ°§†Œ0-;r8öÒ;„¿Èı\K~¶Ò›@±EÑ†/P2` ÿ0|A¼ÈÉ„áäúá×äG‰°“ôï'6€Äó ÷µ·ócÉµ ‘zDñcÉÃˆ~®ÅÏ¿‹Mçûù/ßF‡3?ÈÇÑõn Mäzğ ÿ¥VòkzH¤Ã‡_æÇágø¯°Oj3ØNİ	äÔZ ç÷,BöÇï‡ï#Y ¦ÓÑY~¤ô3`2^3yøÿ<š÷òOˆGs³Ÿ óóÿâìcÏü¿qŞ‰gEòÖ ´0#ã Ô€ 	\ºÀ2°¬[ÁNp8€GÁSàYğx¼Îƒ¯À?¯0	Ee˜çÀ°öÂåpÜo…»á~x‡OÀgàğø6ü~¿†	‚p9D	QIÔ[‰¤ˆœJn&/RnªƒZCm£Ş¥Ut}¾À8˜eÌ¬œ5²óØmì3ì"Bd5‰n½).÷ˆ‰?–IÖHŞs„µ„m{=œ
-¯ßş©´FºKúºôrÄÔˆÍçey²²C²³rF>M~J~kıµÔn;EÖ1Ş(Ì§š‘vşšıŠ¤	À¢Ì=H“ÀJš
-Ğ.Ğ4åÍ zMF?J°Y !¿G 	4ÿ&‘g=)Ğ?4Æ¼-ĞˆŸ4‹è´È¤Å@
-µ-b_é0ÓÑÎ!E¡³00Ó¢#`1¦YD‡ÃZL‹qû\L‡!ZÛ1Ç\ƒi9n_‡i¢%ğ6LGâùïÆ´¹Ó*üì#˜Ö`úiLGãµ^Ät<nÓ:ŞŸÀÏšoÿV )@˜ö¢1*B/Ğh-Â%Ğ0“xZ„ÏK,âépşoEÄ&}@S ’Xi	¿±½¬ıj_—®¡ûªş«}½İÔ~¿M—éõ:Òv»WçëìÔõ¶/lëïÓõú½Ë~Ûä@`¹O7­·»>°pi§¯w„×	¹:‡İæğg2yÊ‘•n÷¦;\?æpØì~G w öÒ¥½}íËºÒî®®@k{wWŸ@üº©şş@o_M·®´Í×µ0PÜë[ĞŞª+´¶/öuê¦u·wõOô¶wûuhL÷âÅ¾©í}ıKÑ¶ëK–¶÷ò“„Zj{øéÑs#-Å­­®şQ¾qië"]{—®Ñ×Ş‰ôø”®BWİİèˆîÚ¹û5PzG‚^6İèw1ğNP`!XŠ(ß¸¾¯ıGFv#ö/íGìçì¶_~îºSQgOŒ™©QãWCS	T&UEM¦òÑ¯wls”9‹€Ç‚`y“ÉT ïYÔVÁ”!jBúL¯X+.Ç‰óÄ@'¶Š«ÅvqúNFíÕâq±Ø¸ƒ¨	£š²7ı¶¶Ic*Ñj)Œ—±0ˆx´ªĞ2ît‡ğçòş/ç~øù/,bA«
-endstream
-endobj
-12 0 obj
-<<
-/Filter [ /FlateDecode ]
-/Length 884
->>
-stream
-xœmÖ]kãFà{ÿ
-]¶”ÅÖœÑ@0È–\r±ÛÒôxíIjhl£8é¯_¿ç[h×ğz4ÏŒÌ‘–ÛÇáñ|º5Ëß§Ëá©ŞšçÓù8Õ·Ëût¨Í×úr:/ÚÔO‡Ûü-ş^÷×Åò>øéãíV_ÏÏ—ÅÃC³üã~ñí6}4?õñùå×ZÿÙßçş´úy±üm:Öét~ùñÕ§÷ëõïúZÏ·fµX¯›c}¾/ñyı²­ÍòCşíğçÇµ6)¾·T.Çúvİê´?¿ÔÅÃjµnÊ°^Ôóñ?×Zë8æëóá¯ı4÷]İ?ë{nïy7–È‰9!Kä käml‘Çhwö‘sä!Ú»È}´¶ïûÈİ€¼á<‘·l±Š<rl‡¼cÌÙ®˜Ñ§¥„¹ıdúG¦Ä[ú·[dú‡˜“ş>úÌ~ØZú»èCÿ.Ö¥¿ÀÖÒßgdúû™şMô¡‡=&ÂZ©eFÿ”˜±—$ÌÑ_™±n2fCvfì1efRÇŒuSa.È=3îcÚ0ã¬Ò–g’fì=ÌØ{Ú1ã>
-ı¿Ğ/ğı¿Ğ/ğı¿Ğ/ğı¿Ğ/ğı¿Ğ/ğı¿Ğ/ğı¿Ğ/ğı¿Ğ/ğ+ı
-¿Ò¯ğ+ı
-¿Ò¯ğ+ı
-¿Ò¯ğ+ı
-¿Ò¯ğ+ı
-¿Ò¯ğ+ı
-¿Ò¯ğ+ı
-¿Ò¯ğ+ı
-¿Ò¯ğı¿Ñoğı¿Ñoğı¿Ñoğı¿Ñoğı¿Ñoğı¿Ñoğı¿Ñoğı¿Ñoğ;ı¿Óïğ;ı¿Óïğ;ı¿Óïğ;ı¿Óïğ;ı¿Óïğ;ı¿Óïğ;ı¿Óïğ;ı¿Óïğgú3ü™ş¦?ÃŸéÏğgú3ü™ş¦?ÃŸéÏğgú3ü™ş¦?ÃŸéÏğgú3ü™ş¦?ÃŸéÏğw¬Ÿ=æéX?{ŒíX?GÌÙ…ßWÑÎúY`îX?wÑ>×ì«cı,1ÿ\?£õ³ÄZ¬Ÿ{ìX?w±ëçˆsèæú‰3ìæúıY?7X·Ğ?`ş2×œU™ë?Î¼°şo£ıæ,³?2ı#æ/ôoa(³?æ‰ó÷ÎBÿy®ÿ¸/…ş~…şaOâù‰‹g2Ş'¾?ëïÓtˆ—xÀãÑ~:×ïï%×Ë£ğ÷W‰ó
-endstream
-endobj
-13 0 obj
-<<
-/BaseFont /Symbol
-/Name /F4
-/Subtype /Type1
-/Type /Font
->>
-endobj
-14 0 obj
-<<
-/BaseFont /Courier
-/Encoding /WinAnsiEncoding
-/Name /F5
-/Subtype /Type1
-/Type /Font
->>
-endobj
-15 0 obj
-<<
-/Contents 16 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Resources <<
-/Font <<
-/F1 6 0 R
-/F1-0 7 0 R
-/F2 8 0 R
-/F3+0 9 0 R
-/F4 13 0 R
-/F5 14 0 R
->>
-/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Annots [ ]
-/Parent 2 0 R
->>
-endobj
-16 0 obj
-<<
-/Length 9845
->>
-stream
-q
-0.0 0.0 595.2756 841.8898 re
-W
-n
-1 0 0 1 0 0 cm
-BT
-/F1-0 12 Tf
-14.4 TL
-ET
-1 1 1 rg
-n
-0 0 595.2756 841.8898 re
-f*
-Q
-q
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-.839216 .878431 .898039 RG
-n 51.02362 39.68504 m 544.252 39.68504 l S
-BT /F1 7 Tf 8.4 TL ET
-.380392 .466667 .52549 rg
-BT 1 0 0 1 51.02362 25.51181 Tm (Time Tracker | Self-study pack | English + Arabic) Tj T* ET
-BT 1 0 0 1 522.069 25.51181 Tm (Page 2) Tj T* ET
-Q
-q
-1 0 0 1 57.02362 774.3701 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (3. Walkthrough and logic) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 606.3701 cm
-q
-.917647 .945098 .956863 rg
-n 0 162 464.8819 -18 re f*
-0 0 0 rg
-BT /F2 10 Tf 12 TL ET
-q
-1 0 0 1 5 148 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F2 7.6 Tf 10 TL (Part) Tj T* ET
-Q
-Q
-q
-1 0 0 1 132.5591 148 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F2 7.6 Tf 10 TL (What it does) Tj T* ET
-Q
-Q
-BT /F1 10 Tf 12 TL ET
-q
-1 0 0 1 5 130 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (pending list + for) Tj T* ET
-Q
-Q
-q
-1 0 0 1 132.5591 130 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Collect only PENDING entries using append.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 112 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (empty check + return) Tj T* ET
-Q
-Q
-q
-1 0 0 1 132.5591 112 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Print \223nothing to review\224 and leave the function.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 94 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (sort + enumerate) Tj T* ET
-Q
-Q
-q
-1 0 0 1 132.5591 94 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Sort by date; display user-friendly numbers starting at one.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 76 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (selection while) Tj T* ET
-Q
-Q
-q
-1 0 0 1 132.5591 76 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Reject non-digits or numbers outside 1..len\(pending\); ask again.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 58 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (int\(choice\)-1) Tj T* ET
-Q
-Q
-q
-1 0 0 1 132.5591 58 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Human numbering starts at 1; Python indexes start at 0.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 40 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (action while) Tj T* ET
-Q
-Q
-q
-1 0 0 1 132.5591 40 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Keep asking until answer equals lowercase a or r.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 22 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (reason while) Tj T* ET
-Q
-Q
-q
-1 0 0 1 132.5591 22 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (strip removes whitespace; blank reason is rejected.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 4 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (dictionary assignments) Tj T* ET
-Q
-Q
-q
-1 0 0 1 132.5591 4 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Mutate selected entry; rejection also stores a reason.) Tj T* ET
-Q
-Q
-q
-1 J
-1 j
-.839216 .878431 .898039 RG
-.3 w
-n 0 162 m 464.8819 162 l S
-n 0 0 m 464.8819 0 l S
-n 0 0 m 0 162 l S
-n 464.8819 0 m 464.8819 162 l S
-n 0 144 m 464.8819 144 l S
-n 0 126 m 464.8819 126 l S
-n 0 108 m 464.8819 108 l S
-n 0 90 m 464.8819 90 l S
-n 0 72 m 464.8819 72 l S
-n 0 54 m 464.8819 54 l S
-n 0 36 m 464.8819 36 l S
-n 0 18 m 464.8819 18 l S
-n 127.5591 0 m 127.5591 162 l S
-Q
-Q
-Q
-q
-1 0 0 1 57.02362 578.3701 cm
-q
-.733333 .866667 .890196 RG
-.5 w
-.917647 .956863 .964706 rg
-n -7 -7 495.2283 38 re B*
-Q
-q
-BT 1 0 0 1 0 15.4 Tm -0.02877 Tw 12 TL /F2 8.6 Tf .082353 .196078 .294118 rg (Persistence: this function changes the dictionary in memory. It does not write a file. The calling application must save) Tj T* 0 Tw (the updated entries for them to persist after exit.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 549.3701 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (4. Lecture connections) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 417.3701 cm
-q
-.917647 .945098 .956863 rg
-n 0 126 464.8819 -18 re f*
-0 0 0 rg
-BT /F2 10 Tf 12 TL ET
-q
-1 0 0 1 5 112 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F2 7.6 Tf 10 TL (Lecture) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 112 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F2 7.6 Tf 10 TL (Applied concept) Tj T* ET
-Q
-Q
-BT /F1 10 Tf 12 TL ET
-q
-1 0 0 1 5 94 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (02 Requirements) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 94 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Story and criteria make review behavior observable and testable.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 76 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (04 Conditions) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 76 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Status and a/r conditions select an outcome; OR detects any invalid number condition.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 58 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (05 Loops) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 58 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (for filters; while repeats until selection, action or reason is acceptable.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 40 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (06 Collections) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 40 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (List of dictionaries; list index selects record; dictionary assignments mutate fields.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 22 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (07 Functions/testing) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 22 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Single responsibility; test empty list, invalid choice, approve, reject and blank reason.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 4 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (08 Files) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 4 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Saving is separate: caller needs file write operation for persistence.) Tj T* ET
-Q
-Q
-q
-1 J
-1 j
-.839216 .878431 .898039 RG
-.3 w
-n 0 126 m 464.8819 126 l S
-n 0 0 m 464.8819 0 l S
-n 0 0 m 0 126 l S
-n 464.8819 0 m 464.8819 126 l S
-n 0 108 m 464.8819 108 l S
-n 0 90 m 464.8819 90 l S
-n 0 72 m 464.8819 72 l S
-n 0 54 m 464.8819 54 l S
-n 0 36 m 464.8819 36 l S
-n 0 18 m 464.8819 18 l S
-n 136.063 0 m 136.063 126 l S
-Q
-Q
-Q
-q
-1 0 0 1 57.02362 388.3701 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (5. Alternative: extract selection helper) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 370.1701 cm
-q
-.141176 .215686 .27451 rg
-BT 1 0 0 1 0 3.4 Tm /F1 8.8 Tf 12.2 TL (This helper preserves the displayed range and selected entry while separating selection from the decision.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 289.6701 cm
-%PreformattedPara
-.090196 .129412 .168627 rg
-BT 1 0 0 1 5 69.6 Tm /F5 6.9 Tf 8.5 TL (def select_pending_entry\(pending\):) Tj T* (    choice = input\("Select entry number: "\).strip\(\)) Tj T* (    while not choice.isdecimal\(\) or not 1 <= int\(choice\) <= len\(pending\):) Tj T* (        print\("no such entry"\)) Tj T* (        choice = input\("Select entry number: "\).strip\(\)) Tj T* (    return pending[int\(choice\) - 1]) Tj T*  T* (# In approve_or_reject:) Tj T* (selected_entry = select_pending_entry\(pending\)) Tj T* ET
-Q
-q
-1 0 0 1 57.02362 273.6701 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (The caller still owns persistence; selecting or mutating an object is not the same as saving it.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 244.6701 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (6. Presentation + self-test) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 226.4701 cm
-q
-BT 1 0 0 1 0 3.4 Tm 12.2 TL /F1 8.8 Tf .141176 .215686 .27451 rg (\177) Tj (  ) Tj /F2 8.8 Tf (0\2262 min:) Tj /F1 8.8 Tf ( Why managers review entries before hours count.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 208.2701 cm
-q
-BT 1 0 0 1 0 3.4 Tm 12.2 TL /F1 8.8 Tf .141176 .215686 .27451 rg (\177) Tj (  ) Tj /F2 8.8 Tf (2\2265:) Tj /F1 8.8 Tf ( Filter and sort pending records.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 190.0701 cm
-q
-BT 1 0 0 1 0 3.4 Tm 12.2 TL /F1 8.8 Tf .141176 .215686 .27451 rg (\177) Tj (  ) Tj /F2 8.8 Tf (5\2268:) Tj /F1 8.8 Tf ( Explain enumerate, one-based display and zero-based index.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 171.8701 cm
-q
-BT 1 0 0 1 0 3.4 Tm 12.2 TL /F1 8.8 Tf .141176 .215686 .27451 rg (\177) Tj (  ) Tj /F2 8.8 Tf (8\22611:) Tj /F1 8.8 Tf ( Trace choice validation and approve/reject paths.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 153.6701 cm
-q
-BT 1 0 0 1 0 3.4 Tm 12.2 TL /F1 8.8 Tf .141176 .215686 .27451 rg (\177) Tj (  ) Tj /F2 8.8 Tf (11\22613:) Tj /F1 8.8 Tf ( Explain non-empty reason and dictionary mutation.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 135.4701 cm
-q
-BT 1 0 0 1 0 3.4 Tm 12.2 TL /F1 8.8 Tf .141176 .215686 .27451 rg (\177) Tj (  ) Tj /F2 8.8 Tf (13\22615:) Tj /F1 8.8 Tf ( Clarify saving and connect US11 to US3/US6.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 92.87008 cm
-q
-BT 1 0 0 1 0 27.8 Tm 12.2 TL /F2 8.8 Tf .141176 .215686 .27451 rg (Speaker notes:) Tj /F1 8.8 Tf ( \223US11 filters pending entries, sorts them by date and asks the manager to choose one. It validates the) Tj T* (number and action. Approval changes status; rejection also requires a reason. This function updates memory; the) Tj T* (application caller must save it.\224) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 70.87008 cm
-q
-.090196 .419608 .529412 rg
-BT 1 0 0 1 0 5.5 Tm 213.3644 0 Td /F3+0 10.5 Tf 16 TL (.\015\024\217\220\221\005 \222\017\223\034 \224\024\020\011\012 \225\007 \204\031\226\031\032\002\011\012 \227\220\230 \231\222\010\232\012\201\011\012 \225\007 \233\200\210\037 \234\017\005\031\016\011\012 \010\032\032\235\212) Tj T* -213.3644 0 Td ET
-Q
-Q
- 
-
-Q
-
-endstream
-endobj
-17 0 obj
-<<
-/Contents 18 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Resources <<
-/Font <<
-/F1 6 0 R
-/F1-0 7 0 R
-/F2 8 0 R
-/F3+0 9 0 R
-/F4 13 0 R
-/F5 14 0 R
->>
-/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Annots [ ]
-/Parent 2 0 R
->>
-endobj
-18 0 obj
-<<
-/Length 741
->>
-stream
-q
-0.0 0.0 595.2756 841.8898 re
-W
-n
-1 0 0 1 0 0 cm
-BT
-/F1-0 12 Tf
-14.4 TL
-ET
-1 1 1 rg
-n
-0 0 595.2756 841.8898 re
-f*
-Q
-q
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-.839216 .878431 .898039 RG
-n 51.02362 39.68504 m 544.252 39.68504 l S
-BT /F1 7 Tf 8.4 TL ET
-.380392 .466667 .52549 rg
-BT 1 0 0 1 51.02362 25.51181 Tm (Time Tracker | Self-study pack | English + Arabic) Tj T* ET
-BT 1 0 0 1 522.069 25.51181 Tm (Page 3) Tj T* ET
-Q
-q
-1 0 0 1 57.02362 768.9701 cm
-q
-BT 1 0 0 1 0 15.6 Tm 12.2 TL /F2 8.8 Tf .141176 .215686 .27451 rg (Answer without looking:) Tj /F1 8.8 Tf ( \(1\) Why minus one? \(2\) What if no pending records? \(3\) Why strip reason? \(4\) Does this function) Tj T* (save CSV? \(5\) What happens for uppercase A?) Tj T* ET
-Q
-Q
- 
-
-Q
-
-endstream
-endobj
-19 0 obj
-<<
-/Contents 20 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Resources <<
-/Font <<
-/F1 6 0 R
-/F1-0 7 0 R
-/F2 8 0 R
-/F3+0 9 0 R
-/F4 13 0 R
-/F5 14 0 R
->>
-/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Annots [ ]
-/Parent 2 0 R
->>
-endobj
-20 0 obj
-<<
-/Length 1178
->>
-stream
-q
-0.0 0.0 595.2756 841.8898 re
-W
-n
-1 0 0 1 0 0 cm
-BT
-/F1-0 12 Tf
-14.4 TL
-ET
-1 1 1 rg
-n
-0 0 595.2756 841.8898 re
-f*
-Q
-q
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-.839216 .878431 .898039 RG
-n 51.02362 39.68504 m 544.252 39.68504 l S
-BT /F1 7 Tf 8.4 TL ET
-.380392 .466667 .52549 rg
-BT 1 0 0 1 51.02362 25.51181 Tm (Time Tracker | Self-study pack | English + Arabic) Tj T* ET
-BT 1 0 0 1 522.069 25.51181 Tm (Page 4) Tj T* ET
-Q
-q
-1 0 0 1 57.02362 774.3701 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (US11 \227 Answer key) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 743.9701 cm
-q
-.141176 .215686 .27451 rg
-BT 1 0 0 1 0 15.6 Tm /F1 8.8 Tf 12.2 TL (1. Display starts at one, indexes at zero. 2. Print message and return. 3. Whitespace-only reason becomes empty. 4. No,) Tj T* (caller must save. 5. It is not lowercase a/r, so the loop prompts again.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 727.9701 cm
-q
-.733333 .866667 .890196 RG
-.5 w
-.917647 .956863 .964706 rg
-n -7 -7 495.2283 26 re B*
-Q
-q
-BT 1 0 0 1 0 3.4 Tm 12 TL /F2 8.6 Tf .082353 .196078 .294118 rg (Exam transfer: Separate filtering, validation, mutation and persistence: they are different operations.) Tj T* ET
-Q
-Q
- 
-
-Q
-
-endstream
-endobj
-xref
-0 21
-0000000000 65535 f 
-0000000015 00000 n 
-0000000054 00000 n 
-0000000134 00000 n 
-0000000183 00000 n 
-0000000460 00000 n 
-0000006130 00000 n 
-0000006237 00000 n 
-0000006344 00000 n 
-0000006456 00000 n 
-0000008044 00000 n 
-0000008300 00000 n 
-0000015187 00000 n 
-0000016148 00000 n 
-0000016226 00000 n 
-0000016332 00000 n 
-0000016611 00000 n 
-0000026509 00000 n 
-0000026788 00000 n 
-0000027581 00000 n 
-0000027860 00000 n 
-trailer
-<<
-/Size 21
-/Root 3 0 R
-/Info 1 0 R
->>
-startxref
-29091
-%%EOF

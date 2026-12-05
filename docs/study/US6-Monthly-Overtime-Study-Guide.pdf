@@ -1,905 +1,0 @@
-%PDF-1.4
-%âãÏÓ
-1 0 obj
-<<
-/Producer (pypdf)
->>
-endobj
-2 0 obj
-<<
-/Type /Pages
-/Count 4
-/Kids [ 4 0 R 15 0 R 17 0 R 19 0 R ]
->>
-endobj
-3 0 obj
-<<
-/Type /Catalog
-/Pages 2 0 R
->>
-endobj
-4 0 obj
-<<
-/Contents 5 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Resources <<
-/Font <<
-/F1 6 0 R
-/F1-0 7 0 R
-/F2 8 0 R
-/F3+0 9 0 R
-/F4 13 0 R
-/F5 14 0 R
->>
-/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Annots [ ]
-/Parent 2 0 R
->>
-endobj
-5 0 obj
-<<
-/Length 5705
->>
-stream
-q
-0.0 0.0 595.2756 841.8898 re
-W
-n
-1 0 0 1 0 0 cm
-BT
-/F1-0 12 Tf
-14.4 TL
-ET
-1 1 1 rg
-n
-0 0 595.2756 841.8898 re
-f*
-Q
-q
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-.839216 .878431 .898039 RG
-n 51.02362 39.68504 m 544.252 39.68504 l S
-BT /F1 7 Tf 8.4 TL ET
-.380392 .466667 .52549 rg
-BT 1 0 0 1 51.02362 25.51181 Tm (Time Tracker | Self-study pack | English + Arabic) Tj T* ET
-BT 1 0 0 1 522.069 25.51181 Tm (Page 1) Tj T* ET
-Q
-q
-1 0 0 1 57.02362 784.8661 cm
-Q
-q
-1 0 0 1 57.02362 754.8661 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 5 Tm /F2 25 Tf 30 TL 39.83917 0 Td (US6 | Monthly Overtime Summary) Tj T* -39.83917 0 Td ET
-Q
-Q
-q
-1 0 0 1 57.02362 733.8661 cm
-q
-.282353 .380392 .454902 rg
-BT 1 0 0 1 0 4 Tm /F1 10 Tf 14 TL (Time Tracker \177 Reuse, code walkthrough, lecture links, presentation plan and quiz) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 723.8661 cm
-q
-1 w
-1 J
-.090196 .419608 .529412 RG
-n 0 0 m 481.2283 0 l S
-Q
-Q
-q
-1 0 0 1 57.02362 700.8661 cm
-q
-.090196 .419608 .529412 rg
-BT 1 0 0 1 0 5.5 Tm 208.6223 0 Td /F3+0 10.5 Tf 16 TL (.\001\002\003\004\005\006 \007\005\006\010 \011\006\012\013\014\015\006 \016\010\002\017\020\021 \007\022\023\002\024\025\006 \026\002\017\002\003\005\006 \027\013\030\031 \032\033\034\035 \036\022\005\012\005\006 \006\037\200) Tj T* -208.6223 0 Td ET
-Q
-Q
-q
-1 0 0 1 57.02362 669.4661 cm
-q
-BT 1 0 0 1 0 15.6 Tm 12.2 TL /F2 8.8 Tf .141176 .215686 .27451 rg (Study independently:) Tj /F1 8.8 Tf ( this report calls a shared calculation module. Its internal implementation is not present in the local) Tj T* (project folder inspected.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 643.4661 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 12.4 Tm /F1 7.6 Tf 10 TL (Source: local project Stories.md, reports.py / review.py and Programming lecture summaries. Revision questions below are newly written) Tj T* (practice, not official exam questions.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 614.4661 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (1. User story) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 592.4661 cm
-q
-.090196 .419608 .529412 rg
-BT 1 0 0 1 0 5.5 Tm 241.5939 0 Td /F3+0 10.5 Tf 16 TL (.\036\031\002\017 \036\201\005 \012\022\202\033\005\006 \203\033\035\021 \007\204\205\030\206\207\005\002\204 \016\012\207\014\210\207\005\006 \026\002\017\002\003\005\006 \211\212\002\213\035 \033\035\012\207\005\006) Tj T* -241.5939 0 Td ET
-Q
-Q
-q
-1 0 0 1 57.02362 561.0661 cm
-q
-BT 1 0 0 1 0 15.6 Tm -0.022784 Tw 12.2 TL /F2 8.8 Tf .141176 .215686 .27451 rg (As a manager) Tj /F1 8.8 Tf (, I want a monthly overtime summary per worker, so that I can see who is accumulating too much overtime or) Tj T* 0 Tw (too few hours.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 542.8661 cm
-q
-BT 1 0 0 1 0 3.4 Tm 12.2 TL /F2 8.8 Tf .141176 .215686 .27451 rg (Criteria:) Tj /F1 8.8 Tf ( show required, approved, balance per worker and team balance; warn above +30 h; reuse the balance function.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 514.8661 cm
-q
-.733333 .866667 .890196 RG
-.5 w
-.917647 .956863 .964706 rg
-n -7 -7 495.2283 38 re B*
-Q
-q
-BT 1 0 0 1 0 15.4 Tm 12 TL /F2 8.6 Tf .082353 .196078 .294118 rg (Rule: balance = approved ) Tj /F4 8.6 Tf 12 TL (-) Tj /F2 8.6 Tf 12 TL ( required. Absences reduce required hours. Example: Anna 190) Tj /F4 8.6 Tf 12 TL (-) Tj /F2 8.6 Tf 12 TL (176=+14; Ben) Tj T* (160) Tj /F4 8.6 Tf 12 TL (-) Tj /F2 8.6 Tf 12 TL (176=) Tj /F4 8.6 Tf 12 TL (-) Tj /F2 8.6 Tf 12 TL (16; team=) Tj /F4 8.6 Tf 12 TL (-) Tj /F2 8.6 Tf 12 TL (2.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 485.8661 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (2. Full code) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 463.8661 cm
-q
-.090196 .419608 .529412 rg
-BT 1 0 0 1 0 5.5 Tm 169.6745 0 Td /F3+0 10.5 Tf 16 TL (.\007\204\205\030\206\207\005\006 \026\002\017\002\003\005\006 \036\030\213\035 \001\002\022\214\005\006 .\007\204\205\030\206\207\005\006 \026\002\017\002\003\005\006 \027\215\002\216 \016\012\207\014\210\207\005\006 \026\002\017\002\003\005\006 \000 \012\022\202\033\005\006) Tj T* -169.6745 0 Td ET
-Q
-Q
-q
-1 0 0 1 57.02362 244.3661 cm
-%PreformattedPara
-.090196 .129412 .168627 rg
-BT 1 0 0 1 5 205.6 Tm /F5 6.9 Tf 8.5 TL (import time_logic) Tj T*  T*  T* (def show_overtime_summary\(entries, absences, users\):) Tj T* (    """US6 - required, approved, balance per worker for a month; flag > +30 h.""") Tj T* (    month = input\("Enter month \(YYYY-MM\): "\)) Tj T* (    while len\(month\) != 7 or not time_logic.is_valid_month\(month\):) Tj T* (        month = input\("Wrong format. Enter month \(YYYY-MM\): "\)) Tj T*  T* (    team_total = 0.0) Tj T* (    for user in users:) Tj T* (        if user["role"] != "WORKER":) Tj T* (            continue) Tj T* (        result = time_logic.calculate_balance\() Tj T* (            entries, absences, user["user_id"], month) Tj T* (        \)) Tj T* (        team_total = team_total + result["balance"]) Tj T* (        required = time_logic.format_hours\(result["required"]\)) Tj T* (        approved = time_logic.format_hours\(result["approved"]\)) Tj T* (        balance = time_logic.format_balance\(result["balance"]\)) Tj T* (        print\(f"{user['name']:<12} required {required}  ") Tj T* (              f"approved {approved}  balance {balance}"\)) Tj T* (        if result["balance"] > time_logic.SURPLUS_WARNING:) Tj T* (            print\("  surplus above +30 h"\)) Tj T* (    print\("Team:", time_logic.format_balance\(team_total\)\)) Tj T* ET
-Q
-q
-1 0 0 1 57.02362 218.3661 cm
-q
-BT 1 0 0 1 0 12.4 Tm 10 TL /F2 7.6 Tf .25098 .32549 .388235 rg (Dependency:) Tj /F1 7.6 Tf ( calculator, formatters and threshold come from time_logic) Tj (. The report orchestrates and displays values; it does not implement) Tj T* (the balance formula itself.) Tj T* ET
-Q
-Q
- 
-
-Q
-
-endstream
-endobj
-6 0 obj
-<<
-/BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
->>
-endobj
-7 0 obj
-<<
-/BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
->>
-endobj
-8 0 obj
-<<
-/BaseFont /Helvetica-Bold
-/Encoding /WinAnsiEncoding
-/Name /F2
-/Subtype /Type1
-/Type /Font
->>
-endobj
-9 0 obj
-<<
-/BaseFont /AAAAAA+GeezaPro-0
-/FirstChar 0
-/FontDescriptor 10 0 R
-/LastChar 148
-/Name /F3+0
-/Subtype /TrueType
-/ToUnicode 12 0 R
-/Type /Font
-/Widths [ 448.4629 639.6926 292.4955 736.4376 614.3761 232.821 292.4955 322.3327 407.7758 406.8716 407.7758 614.3761 296.5642 738.698 350.3617 467.4503 292.4955 392.4051 296.5642 360.7595 924.0506 525.3165 639.6926 1109.403 232.821 438.9693 584.0868 407.7758 736.4376 296.5642 475.1356 407.7758 311.9349 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 292.4955 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 448.4629 520.3436 448.0108 924.0506 640.5967 296.5642 390.5967 599.0054 438.9693 424.0506 533.4539 407.7758 360.7595 424.0506 360.7595 296.5642 407.7758 614.3761 296.5642 424.0506 599.0054 640.5967 ]
->>
-endobj
-10 0 obj
-<<
-/Ascent 725.1356
-/CapHeight 669.0778
-/Descent -325.0452
-/Flags 4
-/FontBBox [ -103.5262 -620.2532 6435.353 1195.298 ]
-/FontFile2 11 0 R
-/FontName /AAAAAA+GeezaPro-0
-/ItalicAngle 0
-/MissingWidth 448.4629
-/StemV 87
-/Type /FontDescriptor
->>
-endobj
-11 0 obj
-<<
-/Filter [ /FlateDecode ]
-/Length1 9992
-/Length 5872
->>
-stream
-xœÍZ	|“U¶¿ßŞ$M›¤YÚ¦KÒl´´iš4I[º·´¥´”‚,m‰4¥”Ù¬€,Ê°×AAE@DuFĞêødŸ3ãSGqÆeœ‡ñ9oXÚ¯s¾›/mAetæ÷~ïå×$çÜ{¿{Ï=÷œÿ9ç¦ˆ@IÑzD!Ãä©™ÎgµI å8¼ÛæuùRMt3BD$¼‹çw®¼uşÖW¿Bˆ¬E(á“ö€Ïoo{s1BÉïi‡†¢³
-oŞÜŞµdÅOÜŒO¾?ŞÙ3Ï÷ÙŠ/Z2æ@ÿ;]¾Ña¦¡ğ†n_WàÄÎknàa>ú™…=‹—>üY/
-ıˆ¢-ÄÄ Äìg\Ğ²;ôMf!?e€oD£Ğk=^"#„òàònTŒüb¶|(‹HçÎç¡YØ;¢™ŸãÙnÁm(±D6¦öâVôCÃÊ,â`F	hLcä(
-E#R"ŠAj¤AZ¤C±(Å#=J@‰(	%‹3óËx“¾ÿ/¯dBfdAVdCãP*JCãQ:Ê@v”‰(9‘e#7ò€–¶£¨j6´Å!äU•£Ò¸<3ôkâ¾í#¦ñê‰í´&FÉüLf5ù$É"¯ÀpŠãÙtàs~øjäH²ø\‘÷3_’ŸŸæ‰kxüü|'ò“æóñüñ0Ÿ‘õ _€ù“(ZI½|ahıÁ“ÔJò$ğE˜ÅÓ©¸¿xt=F|I˜§²™RàKE¾‰‰å+ÃÏkP&y?S|ùÈø¯¨bà'âş]|™„å«Àı‡øE”Ÿ|øÊĞx¾˜Ê&ÿøª‘çÕÌqà'…yn‰ ¾Ï·{è!z&k¾&´Ÿá¿2«iğµ˜Wği.ù,ğuáçÉ#xıú°üÔsäYà'ãñ¾…~›®~
-î“¯ SÉVàFÏƒÉ¾Q”·‰ÜB^~*æßçß¢Ïâù›FõÉ¼ü4$øPËğ5¢“€÷ ‹Ú”bug»œZ¢óÎüš»s«îØ<)KXÎz*­†çšÃrÓ}xŞé£z /?¯cåÌ*ò-àoåš&Ê5óA¾‡âÉ÷€Ÿ5r®o°%ÀÏëîÄz˜3²^•|‹¨Ç¹ôVz	ğ­¸ÿ<_EmÂzi9§˜Ç€÷>Ï˜Ÿ;æ…şy#ç°…¾¼t>úaà¢üm¢ß:Æî8àç‹ı- _;ğí7ì'(ê£„YEWßPı°(AÍ±,ü™Êl¯ÇËjÔ:­ÖåôxÍîl›WKp6/³ºR¿©3øÂ¬¡ÕiQã?Îyü¶Š‡|„tŞìCçg8èz&GcQ*‰†Æúøî­9?rËåi¼kÂšWN~yàja¤D8n«[éUª]Fjüßš	ûÊ	³?ÃwM¹V2IöwÁ›a|iJ±±ømrk]¯¨Õ¨9:‰t9V{áÔ.§Ø©á\y‰3ZŒÒNîî;·'çôy.ƒ˜œ¨n#icıÇgDì`eÑÄ6&/½<uÒÏ²lãÄ‚œÚ¬.N5÷+<ÖÖ’•JèÖÒØ=‹¼­i””º»Ó6¯û-‹D91Î#‹ÑmÌ¶“6«)…óx=.'(S§u¹˜/¯ğÔ©ñeSÇõê®1W-{ì‹ÔÖ¼{
-OúäYÚ‚êmãêešdi™SÀ2ˆ+ˆà”L«´yuÄµF¿Š0¹OFÓ×Ú“¨­¯Ÿ|t+bà¬0ŞKRııDŞ[ŒòiˆR"îA2^§cmÚÀÛ¼ú$u{•Z¯‹È¶±\årÆÀjŒWÇQÆæf´ {¹uúÑŠä^²á)~·Ì¿ŸÈ®¬MmıõŒß=6íWÍ~×Ô#æ˜µDU­×Xu4/6°ohÜ
-‚˜s8bAšÖ™‘L%mÚ¾6iÏ¦mxaì‰À÷£H‰Tç¨LP°@á­pŠ1*j¥ÜÑ6m{ïòTo¤J'#ÉhÇ²Ô¶Ü–W$,TÕÔîµÆÉ5qÆEÊšI^¢ºVªç"4çóç".2üü«¡5E|‡x:²ZMŸ–SsV8²°&œ:'B/µÒU¼o6¿Ğ*E²‰¬Wf›bãìÜ] •=òItuš]½ÛU±yˆe‹-‘“Ëïú`FçæSDş¶ÖÖö8†>Û[™ÒÑ±ã©¨˜t,‹[„xo1±c¶ãîU1.:õBä4-?A£‹¤Çì½#ÿ´_¯Ñ™nU××å]¿q~ˆŸ,ì›Ç-°Ï„o·Pìèßj¥ƒÁÏ¿fªTèÛT8Bî£û8¤4yav‹›Söà)âÌ¶¨Y¥™™Çø‹#ö3 W×Tçü¦fÇ–”t¬­„ãªõ´ú6ˆ"5x'¢ó¨†± ÷³3UÍEŸïß}Ç¹=™Ï}ĞhPHî")Y¤”RNİ“{.ZÆí¢"X:Š¸ÿ@Æ=iÄú{Z<SB8 *µYûUyã¢'»%› ‹*(ğ.Ê7dĞ¶z@‚õ‚œt8Şƒ–ÇC&ä¤Å 2,áS­Õ%1:-—-¨äÅGM‰º!ï7ÉŸ¿êğŒœ<{ò½™™T¬%Õª§[7÷İ‘(7'ë˜æ»”†ÕEt”/–Ylj+Ütw|ºrâİys­DŒ>)QCUŸÒwu»+Ê¢"%uTåˆ&‰pş¸öÏÀ	aÁ\Î$Rg§À8µ`ï.ê«:~ıĞ+ºåÃ¢ïÜÚlYT^euò#„==½LGäÿ$y`eÕÊ'éuJc|ôVSlµ˜qlsÀ¡”Å§ ,önNÜ:ìÃ”>q¥w'“ÑœQíËNM¡Êr3ôYã¢¥!üºbn³ÙV0E™¹Ùé¥6Î§Œ1¤ÅFÇSØ¶Åœ	üÈ	ë)Bdµ	†à,$ÁL)v2´M–/.ÄÊ¿zçå'ƒö†”„­·W×÷¯›£ˆâ
-º§9›fM‹KÚÑ®³d')ñÑ¶	†d"‘¿ò³š,kgäV”xZn¯†xV×;{íFŸßPšmT¬Ê‹^ò‡Pîö½ıá÷ßäCÆ1ş@…ó@¨1F"¸	æ·‰Ç£ÕÚDãOø5¥á¦Õ‘å?ïîXØ².O­l/,sGÛÇ§ĞD!+BxÒµ²¦âö@ÿAşÓÙÏ{—­3;²ÒÔŠ±>.ä›ùgAvÚ6Án!_ğzFÃ1°3¤rYB¶FÀĞf
-dá¯Ù^)0ñUéS,¹H"rË¥|"_I¤öveŠjÖò¤u‹=ä.>x_
-ÁQ„ì#AÀUüçUUiĞÉËR'MHÎNşğ“Ij‰¶u_JCı¼¶|è¥
-q©p.ú)²a@7’dcÀV¹°5‚ˆXp…Ó ÎÍ^Q‘#¦êry<”½zæ»éîªU¼OşÚjõŞ-9OÊãŒªùg‹{—ëûÒ÷&å7%§Íg$QÑÜ´ÊÒµ)qÉÒüÄ{¢§ÈÕi³W¬ü”cdÉø‹üÑı/2ÊWVÖ¿=§âÈ&½Ã¢ùcıÃ³†¯®[¸ñô•é-1VU¼OaLI`ssŠæ4EÎTRc­ÑrWñŒ
->“p-ÁúÏ³9Ñìn’ÑñÆˆ™|“´Ğ…M’×€Ï‚¥«O	‹EiF!œáˆ;€šÕ6²:—E4ˆkæ^mx÷ù?fD(#ø5ghÓŒjbEÇ…É&6Zku%Şg²¤i^,¼¿=ğã'b(ú§üs÷•¼xN~á}¢ÛÿÁ>†$‰Üeï$ùÌ·òï—©âå).{G 9îiS—?“æÈöûR;–®jñDf6Ö·¶¥32'…ºH¨X¿…,ÕEª&Òïı‹€Öıõêåp\ÅõTøi¡
-KˆJ“¼…6.Û(âĞ€8g7İ¶ÑnÙr™h3ªÒ’¼Ş|ÓÂÖ´Œu&gabŒÇiNräå8¢§üı¡qãİ+b£ƒ5BıcõÛ8CuqšÑîŒ‘ÄÆÅª"!k3¨·#¸M3ŠĞ2¨[rHè¼B²“B³¬pôÛ3Şé8YıÇ=ëŞ–$ª­MQi²^oŠsä”eÄã<ä%kñŸÿG4/[8Ûá Ş=3Hh‰8yZ‚B®‹’ÉjÜ¥Ö(•Z5 9ş}?ßÒ‰X#"=J2õ@|Í‚	‹ĞÑ©?>zìl_§aºKa±æº›MDù3ò_Lßç8}íéş±“3õsÊ•ª˜è¨HH$ãã6o?»ä?€Ÿ×PAµ]ùïTBæCSXlBş~ÕÂĞŞYO¿}ê{Í„çƒú¿Wí@m}dË|öÁ;ĞoÜ»13pı„Út]ÔÉ¶8†úÅ 1£ÀãX3â°ÊGCAãıó?üÓu9”X‹É7CaÑãR‡ó >ÁÔé³WbN<Õv`Q;Ö)•KVl\ëZèoĞ>pÅÿÈŠî’Å´İug‘7¦vjúåYsÓÊgfÒWÏ`§ Ã5>¬cù™­nšİiçÍ2\:ã}ø ìÎ.Üæ„3/Œ¡Ì†ÑFE	H5X…ÎcÁ.
-ÈƒM„nŒÒéeÚC÷«>ÅŸ"ŞI¨­l˜ëN‹«íû}g}ƒ%""Ø¤ô¢Ê†¿"Qiä	e¥©yê4¢&®¹© +3ºy`†yZ0`©^7ïÿÿ¶§ÿ %uäz¢=³	…VIH—ëKóÆUUé£â5ò‘ZO¸ÏÀ:qŒ…à5Xp³…#Àu}×ºÉ][‡SX¹¦0µn’šø	q804I=xùÏOúb/ş¡L•c›T^Ñ›üÊñ¿ğ¤¶$şD¬„{¿ÿ…èı/DîïµCõ™xoÊœ¹P8P‡J4Ç2tØf½à	X&³)%­™USrÆM;=°sñÆ˜êRÇïá_:ÒroW¾¿ó¶òI)f¢}ÓùÛw*øÏëû/|ğìr[ÍÊ’6ÿÄx½:Qg­YÓíŞÓvğ­ÏÊÊÿs^¿‡ÿ$ß29µlÙS¿|EĞ]è	ûæ×=ÌøF¯<!$-crhc(‘"Ã÷OÈ„²‰¢°¥¤¬c3VËr}ÎÊ¿,›³óÙö]úôé6¶Ôõ¯%/ìjÈl˜QçÏ·?Á_„ “¨J‹N-˜˜˜ìoúÎÉ‹{÷4ÔÔzZÖ×P©UmŞiÛúßĞk(q5£9+¾7BñB&–(ˆã®tœr$TkFCµÚh`Ş¸jØoQ•eß"o›¹õøíãÇ=æx’ÿl[Wkö–m`;ıR…ZJ}ô5ß‘!oRpƒ²Æ[òLìïø)©ê‘X*Ü¹ÁÚ7D¥ áÜXe@8¥;/ÇıîáP8UOôxòÍ·æÄiş77DT¿b3ÄSEGu 0~ß|R†½!¤Š~XGå„+ÅÆ	8Å´6,Ş$‘‚“è¬.ºîÜùù«Ÿ_úPÇäş-î	¯Å‘eÎŸçiorµYú‰×ıÛ+ªXm¢Kk·èbÓÚ|wÚÄÙY®GpŞ„ï‘êEdœˆ-W¼ß”8	‘ŠŞÚÙµàÏ}Ë÷¸k²ªã£B©Ñ'#©Q7ß¦wªvÑ™êªJ[Ãê¦‡vêT­A›˜Aı“ ]dføn.|‡‰´ 	®¢¨±ñ:‰¢6ıâÄ¡_şL©/Ù\
-Ó)¹ÉıÃèÔ½„\­7†#t²ï¶Í8>ã;P¨‰…HB6«ÍNX6>Î‘2%Ü¨3ÉË-®Š4UÇÂÙş‰9Ü“üÅÂ’Ez:T+E¬{L”¨²Ùó,½?yö	»î¼UëÍ'Ô,äçcb¾åø'‹õüÏN—ÏbÓM˜ZƒµK‡ï{ÑuYú·Wl#ª¸iÕ–7õ¿µtU¾cşîø5÷Fü¢"Âø%ŞOƒ­Ä‹µà”ê-†‚y¿Ål¨*a2|ßıoİW½ûM÷UC¿íß¡‡ôñµê\ÿÆÊü}<ã˜Kª¶ĞdTøş ÷(fÃN(ó¡L`öV>f%.Î´FBX	¶ºıÉÆñ5„ıºO“§cù;[‹­#’I‚¸{wÙD©ÜKyµ¥´Ù'c¦—dHÆ¦z•I3
-ªl¬_–•°à®³{ı„|€dÈ)½Ê¿ö¸Bn¥ù&ÇôÒqÒ‰+Ö‘kÎïØâŠˆP&i%#5ıæ§}WÔìå» ÿf¬²›¢?%Õëâoû½Â}ÿ¿ÿGjÛï—ğÖ°#QCß=#¸ÂŞ«áÜ}<­à¿Z£óÿ†d‡Õ>qà*ş±ôÂŸğÛaıÕÃŞ{¥MÀJ ÷C/x†;3d&ÒsTÃúk÷yïi}- >@Û™;Q2y'‘ÁÎ¾ÄL¾DÂ™ßI¾‚â©Mè$µ%Ã÷£¸oÇğ%vîğ%ŠCZ*ŒC»(ÿğ!¡J¾Ä_¢·¢İÂœ’}H!ÌE½
-óF"µiøMaa,­~_˜“|\åNÔB¯ƒq¿=ÏlAV<_ÛpÉ=O…gîC
-˜ã¼°Àßx´…eÚ…g„9ş/÷õ¿±8/-à»0ÀHªGÍ¨İŠºÑ2´mBÛÑ>tA'ĞSè9ô2z½…~‡>E_ ÿA<N—£ˆ"pyD)QM43‰¹DÑK¬"úˆ­Ä.b?qˆ8J<Aü”x‘øÉ’Id/yyŠ|‘Š¤*¨»¨©¯èzı2}™q0«™£Ì§l>{’ı’›ÉusÇ¹Ëéû"^Š¸,É–ì’¼,ÕJıÒ­Ò·djY³l»ìMÙ`did_äK‘ŸËãåµò^ùQê¨^l•èı£<Ö{½Ò˜O'µ#íN$ş|J€Ñ$âÀ«C4ùN©HÓH‰‚"Í ´J¤Y ûB4|Ä ­"MÀø"MÂü'DšZ¤i^iÆ¼+Ò,ÄßEšúo"À‡h	’:‘–"	aiŠ"2@r‚¦a/,1Ó,ĞQD	¦9 #‰É˜–àöY˜–	yÄt$³Ó
-Ü¾ÓJ ¥Ä^L«ğü÷c:ù¦ÕøÙÓ˜ÖbúLÇáµ~‰éDÜş¦ ¹‚øL¤…ö¿‹4’H
-Ó¹0FMEÖ"İ"MƒOLè¼_r@G
-ÿA.iè•"M#y;¦¥ÂZäîòàr_·ajÏ­K–ûz†Ú%~»!+7×™át8r¾ÎNCop~û’Å†ŞÀâ@ï²€ß^¬ò¦ôö4æ/íôõğ±a‚Áé°;ıY,rfg8r3œî¯s:í¿3…; ½liïâà²€¡¬§»;0oI°§{±Hü†ÚÀ’%ŞÅõ=†²v_÷ü@I¯onp¡<0/Øåë4Lé	v/™èöøM0¦§«ËWœï[²Än,Zì&	·L^(LÏ´”Ì›è^2Ê7-·Àì64ù‚˜Ç'u†ºŞ@G\÷¾ıo¢É¨ùÁ9º"zLzà³ùP'jD4-Êw]Ğü†‘=âÈ€ãO?8Ï­>ûÚ©13º~•14DgÑ5t%] Ÿ¹c{ØÇØ×X'kCv-›ÅVÁû5h«bËº¡¾ÇôJt’bI‚$_Rˆ’4IÄ!©w%´×I2%%'pß0¨FµälyiòT6­†ÕRÙ\ÖÆf-ò°ªØrİî0á×à	á¿.¾şú4º¸
-endstream
-endobj
-12 0 obj
-<<
-/Filter [ /FlateDecode ]
-/Length 844
->>
-stream
-xœmÖÍâFà=Oáe¢hU÷Ï–ZH€MÔ‹™Dé¼ Õ¤4 7½è<ıøÔ±&R2H ƒ}«üU-ny¹{ì/ç{³ü}¼ŸÊ½y>_Ncy»¾ÇÒ|-/çË"åæt>Şçõ÷øz¸-–Óà§·{y}¼<_ÍòéæÛ}üh~ÚÔÏ/¿–òÏašûÓêçÅò·ñTÆóååÇwŸŞo·¿Ëk¹Ü›Õb½nNåyzÄçÃíËáµ4Ëÿù·àÏ[irıŸ¨<^Oåív8–ñpy)‹‡Õjİ<tº^”Ëé?÷’vóõùø×aœkWÓg=å4åıĞî‘3ó€,5oYkŞÔl5÷µŞYß#GÍ]­iYß!w5	yÃëä-s‹¼ãØš{>W^¯y_ón;å´âs™ş†Dÿ†D±‰ş-Ì‰ş=l‰şÎéßÂ–è°?iö×yf?Ö’f?ö*Ñ¿…?Ñ¿¯õô÷µ†şÍnÊ™ûŸ1NÌ˜3gæŒ,Ì˜'+3Ö•æìÌÌØ“Ü2Ã“;f¬7o˜±Æ¼eÆ~æsµõÌØÏ<0ÃŸ÷ÌØC¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¡_àú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~¥_áWú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~£ßà7ú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwú~§ßáwúş ?àúş ?àúş ?àúş ?àúş ?àúş ?àúş ?àúş ?àúş–ısÀØ–ı³ÇØ–ıs[¯³µı³Ã[öÏs¶ìŸ;¬«eÿjfÿÜÕ9çş‰õ¶sÿ„­eÿì±Æ–ı³Ç~¶ìŸ=ö¡eÿjû'<ıÔwsÿÇ<ıÛÑ¿«×éß§z:Î§ ÎIœñßÏßãû8NGs}¨‡.Ûó¥|W¸]o…ï7GÜl
-endstream
-endobj
-13 0 obj
-<<
-/BaseFont /Symbol
-/Name /F4
-/Subtype /Type1
-/Type /Font
->>
-endobj
-14 0 obj
-<<
-/BaseFont /Courier
-/Encoding /WinAnsiEncoding
-/Name /F5
-/Subtype /Type1
-/Type /Font
->>
-endobj
-15 0 obj
-<<
-/Contents 16 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Resources <<
-/Font <<
-/F1 6 0 R
-/F1-0 7 0 R
-/F2 8 0 R
-/F3+0 9 0 R
-/F4 13 0 R
-/F5 14 0 R
->>
-/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Annots [ ]
-/Parent 2 0 R
->>
-endobj
-16 0 obj
-<<
-/Length 9372
->>
-stream
-q
-0.0 0.0 595.2756 841.8898 re
-W
-n
-1 0 0 1 0 0 cm
-BT
-/F1-0 12 Tf
-14.4 TL
-ET
-1 1 1 rg
-n
-0 0 595.2756 841.8898 re
-f*
-Q
-q
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-.839216 .878431 .898039 RG
-n 51.02362 39.68504 m 544.252 39.68504 l S
-BT /F1 7 Tf 8.4 TL ET
-.380392 .466667 .52549 rg
-BT 1 0 0 1 51.02362 25.51181 Tm (Time Tracker | Self-study pack | English + Arabic) Tj T* ET
-BT 1 0 0 1 522.069 25.51181 Tm (Page 2) Tj T* ET
-Q
-q
-1 0 0 1 57.02362 774.3701 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (3. Trace the function) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 632.3701 cm
-q
-.917647 .945098 .956863 rg
-n 0 136 464.8819 -18 re f*
-0 0 0 rg
-BT /F2 10 Tf 12 TL ET
-q
-1 0 0 1 5 122 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F2 7.6 Tf 10 TL (Step) Tj T* ET
-Q
-Q
-q
-1 0 0 1 126.8898 122 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F2 7.6 Tf 10 TL (Reasoning) Tj T* ET
-Q
-Q
-BT /F1 10 Tf 12 TL ET
-q
-1 0 0 1 5 104 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Month + while) Tj T* ET
-Q
-Q
-q
-1 0 0 1 126.8898 94 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 12.4 Tm /F1 7.6 Tf 10 TL (Unknown number of invalid attempts; ask again until length and calendar validity checks pass. The) Tj T* (body updates month.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 76 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (for each user) Tj T* ET
-Q
-Q
-q
-1 0 0 1 126.8898 76 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Process workers; continue skips managers.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 58 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (calculate_balance\(...\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 126.8898 58 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Pass entries, absences, user ID and month; expected result is a dictionary.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 40 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (result keys) Tj T* ET
-Q
-Q
-q
-1 0 0 1 126.8898 40 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Read required, approved and balance values. Add balance \(not approved hours\) to team_total.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 22 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (format helpers) Tj T* ET
-Q
-Q
-q
-1 0 0 1 126.8898 22 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Keep number and sign formatting consistent.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 4 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (> threshold) Tj T* ET
-Q
-Q
-q
-1 0 0 1 126.8898 4 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Strictly greater: exactly +30 does not trigger a > +30 condition.) Tj T* ET
-Q
-Q
-q
-1 J
-1 j
-.839216 .878431 .898039 RG
-.3 w
-n 0 136 m 464.8819 136 l S
-n 0 0 m 464.8819 0 l S
-n 0 0 m 0 136 l S
-n 464.8819 0 m 464.8819 136 l S
-n 0 118 m 464.8819 118 l S
-n 0 90 m 464.8819 90 l S
-n 0 72 m 464.8819 72 l S
-n 0 54 m 464.8819 54 l S
-n 0 36 m 464.8819 36 l S
-n 0 18 m 464.8819 18 l S
-n 121.8898 0 m 121.8898 136 l S
-Q
-Q
-Q
-q
-1 0 0 1 57.02362 604.3701 cm
-q
-.733333 .866667 .890196 RG
-.5 w
-.917647 .956863 .964706 rg
-n -7 -7 495.2283 38 re B*
-Q
-q
-BT 1 0 0 1 0 15.4 Tm 12 TL /F2 8.6 Tf .082353 .196078 .294118 rg (Loop trap: if a while body never changes the value used by its condition, it may become infinite. Here the next input) Tj T* (replaces month.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 575.3701 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (4. Lecture connections) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 415.3701 cm
-q
-.917647 .945098 .956863 rg
-n 0 154 464.8819 -18 re f*
-0 0 0 rg
-BT /F2 10 Tf 12 TL ET
-q
-1 0 0 1 5 140 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F2 7.6 Tf 10 TL (Lecture) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 140 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F2 7.6 Tf 10 TL (Applied concept) Tj T* ET
-Q
-Q
-BT /F1 10 Tf 12 TL ET
-q
-1 0 0 1 5 122 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (02 Requirements / IPO) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 122 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Criteria define output; function reads month and displays report.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 104 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (03 Functions / modules) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 104 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Reuse calculate_balance and formatters from imported module.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 86 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (04 Conditions) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 86 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Invalid condition combines bad length OR invalid month; threshold comparison tests >.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 68 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (05 Loops) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 68 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (while retries unknown attempts; for processes known user sequence.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 50 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (06 Dictionaries) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 50 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Returned result is accessed by keys such as required and balance.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 32 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (07 Testing) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 32 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (Test negative/positive balance, absence, retry, and below/equal/above threshold.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 5 14 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (08 Files/data) Tj T* ET
-Q
-Q
-q
-1 0 0 1 141.063 4 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 12.4 Tm /F1 7.6 Tf 10 TL (Stored records are supplied as arguments; this reporting function itself does not read or write) Tj T* (files.) Tj T* ET
-Q
-Q
-q
-1 J
-1 j
-.839216 .878431 .898039 RG
-.3 w
-n 0 154 m 464.8819 154 l S
-n 0 0 m 464.8819 0 l S
-n 0 0 m 0 154 l S
-n 464.8819 0 m 464.8819 154 l S
-n 0 136 m 464.8819 136 l S
-n 0 118 m 464.8819 118 l S
-n 0 100 m 464.8819 100 l S
-n 0 82 m 464.8819 82 l S
-n 0 64 m 464.8819 64 l S
-n 0 46 m 464.8819 46 l S
-n 0 28 m 464.8819 28 l S
-n 136.063 0 m 136.063 154 l S
-Q
-Q
-Q
-q
-1 0 0 1 57.02362 386.3701 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (5. Alternative design: extract month input) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 355.9701 cm
-q
-.141176 .215686 .27451 rg
-BT 1 0 0 1 0 15.6 Tm /F1 8.8 Tf 12.2 TL (Keep one shared calculation as the source of truth. A small prompt helper can remove duplicate month-validation code) Tj T* (without changing output.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 275.4701 cm
-%PreformattedPara
-.090196 .129412 .168627 rg
-BT 1 0 0 1 5 69.6 Tm /F5 6.9 Tf 8.5 TL (def ask_for_valid_month\(\):) Tj T* (    month = input\("Enter month \(YYYY-MM\): "\)) Tj T* (    while len\(month\) != 7 or not time_logic.is_valid_month\(month\):) Tj T* (        month = input\("Wrong format. Enter month \(YYYY-MM\): "\)) Tj T* (    return month) Tj T*  T* (# In show_overtime_summary:) Tj T* (month = ask_for_valid_month\(\)) Tj T* (# Keep calculate_balance, formatting, warning and output unchanged.) Tj T* ET
-Q
-q
-1 0 0 1 57.02362 259.4701 cm
-q
-.25098 .32549 .388235 rg
-BT 1 0 0 1 0 2.4 Tm /F1 7.6 Tf 10 TL (This is a refactoring idea, not a change required for the project.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 230.4701 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (6. Presentation + self-test) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 212.2701 cm
-q
-BT 1 0 0 1 0 3.4 Tm 12.2 TL /F1 8.8 Tf .141176 .215686 .27451 rg (\177) Tj (  ) Tj /F2 8.8 Tf (0\2262 min:) Tj /F1 8.8 Tf ( User problem and acceptance criteria.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 194.0701 cm
-q
-BT 1 0 0 1 0 3.4 Tm 12.2 TL /F1 8.8 Tf .141176 .215686 .27451 rg (\177) Tj (  ) Tj /F2 8.8 Tf (2\2265:) Tj /F1 8.8 Tf ( Month validation and why while is suitable.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 175.8701 cm
-q
-BT 1 0 0 1 0 3.4 Tm 12.2 TL /F1 8.8 Tf .141176 .215686 .27451 rg (\177) Tj (  ) Tj /F2 8.8 Tf (5\2269:) Tj /F1 8.8 Tf ( Trace one worker through the shared function and dictionary result.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 157.6701 cm
-q
-BT 1 0 0 1 0 3.4 Tm 12.2 TL /F1 8.8 Tf .141176 .215686 .27451 rg (\177) Tj (  ) Tj /F2 8.8 Tf (9\22612:) Tj /F1 8.8 Tf ( Calculate positive, negative and team balances; mention absences.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 139.4701 cm
-q
-BT 1 0 0 1 0 3.4 Tm 12.2 TL /F1 8.8 Tf .141176 .215686 .27451 rg (\177) Tj (  ) Tj /F2 8.8 Tf (12\22615:) Tj /F1 8.8 Tf ( Test the threshold boundary and explain reuse.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 109.0701 cm
-q
-BT 1 0 0 1 0 15.6 Tm 12.2 TL /F2 8.8 Tf .141176 .215686 .27451 rg (Speaker notes:) Tj /F1 8.8 Tf ( \223US6 asks for a valid month, calls the shared balance function for every worker, displays) Tj T* (required/approved/balance, adds team balance, and flags only balances above the threshold.\224) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 87.07008 cm
-q
-.090196 .419608 .529412 rg
-BT 1 0 0 1 0 5.5 Tm 180.616 0 Td /F3+0 10.5 Tf 16 TL (.\012\004\005\006 \012\022\202\033\005\006 \217\021\002\220\014\035 \002\031\012\221\017 \033\222\223\035 \033\035\037\004\014\005\006 .\001\205\030\206\207\005\006 \027\215\002\216 \012\207\014\210\207\005\006 \224\021\002\003\035 \012\022\202\033\005\006) Tj T* -180.616 0 Td ET
-Q
-Q
- 
-
-Q
-
-endstream
-endobj
-17 0 obj
-<<
-/Contents 18 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Resources <<
-/Font <<
-/F1 6 0 R
-/F1-0 7 0 R
-/F2 8 0 R
-/F3+0 9 0 R
-/F4 13 0 R
-/F5 14 0 R
->>
-/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Annots [ ]
-/Parent 2 0 R
->>
-endobj
-18 0 obj
-<<
-/Length 747
->>
-stream
-q
-0.0 0.0 595.2756 841.8898 re
-W
-n
-1 0 0 1 0 0 cm
-BT
-/F1-0 12 Tf
-14.4 TL
-ET
-1 1 1 rg
-n
-0 0 595.2756 841.8898 re
-f*
-Q
-q
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-.839216 .878431 .898039 RG
-n 51.02362 39.68504 m 544.252 39.68504 l S
-BT /F1 7 Tf 8.4 TL ET
-.380392 .466667 .52549 rg
-BT 1 0 0 1 51.02362 25.51181 Tm (Time Tracker | Self-study pack | English + Arabic) Tj T* ET
-BT 1 0 0 1 522.069 25.51181 Tm (Page 3) Tj T* ET
-Q
-q
-1 0 0 1 57.02362 768.9701 cm
-q
-BT 1 0 0 1 0 15.6 Tm 12.2 TL /F2 8.8 Tf .141176 .215686 .27451 rg (Answer without looking:) Tj /F1 8.8 Tf ( \(1\) Why while? \(2\) What dictionary keys are read? \(3\) 160 approved, 176 required: balance? \(4\)) Tj T* (Does +30 trigger > +30? \(5\) Why reuse calculation?) Tj T* ET
-Q
-Q
- 
-
-Q
-
-endstream
-endobj
-19 0 obj
-<<
-/Contents 20 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Resources <<
-/Font <<
-/F1 6 0 R
-/F1-0 7 0 R
-/F2 8 0 R
-/F3+0 9 0 R
-/F4 13 0 R
-/F5 14 0 R
->>
-/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Annots [ ]
-/Parent 2 0 R
->>
-endobj
-20 0 obj
-<<
-/Length 1272
->>
-stream
-q
-0.0 0.0 595.2756 841.8898 re
-W
-n
-1 0 0 1 0 0 cm
-BT
-/F1-0 12 Tf
-14.4 TL
-ET
-1 1 1 rg
-n
-0 0 595.2756 841.8898 re
-f*
-Q
-q
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-.839216 .878431 .898039 RG
-n 51.02362 39.68504 m 544.252 39.68504 l S
-BT /F1 7 Tf 8.4 TL ET
-.380392 .466667 .52549 rg
-BT 1 0 0 1 51.02362 25.51181 Tm (Time Tracker | Self-study pack | English + Arabic) Tj T* ET
-BT 1 0 0 1 522.069 25.51181 Tm (Page 4) Tj T* ET
-Q
-q
-1 0 0 1 57.02362 774.3701 cm
-q
-.082353 .196078 .294118 rg
-BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (US6 \227 Answer key) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 743.9701 cm
-q
-.141176 .215686 .27451 rg
-BT 1 0 0 1 0 15.6 Tm /F1 8.8 Tf 12.2 TL (1. Unknown attempts. 2. required, approved, balance. 3. ) Tj /F4 8.8 Tf 12.2 TL (-) Tj /F1 8.8 Tf 12.2 TL (16 h. 4. No, equality is not greater. 5. To keep US2/US6) Tj T* (consistent and avoid duplicated rules.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 57.02362 715.9701 cm
-q
-.733333 .866667 .890196 RG
-.5 w
-.917647 .956863 .964706 rg
-n -7 -7 495.2283 38 re B*
-Q
-q
-BT 1 0 0 1 0 15.4 Tm -0.034524 Tw 12 TL /F2 8.6 Tf .082353 .196078 .294118 rg (Scope: local files inspected do not include time_logic implementation. Guide explains the calls and rules documented) Tj T* 0 Tw (in Stories.md without inventing unseen code.) Tj T* ET
-Q
-Q
- 
-
-Q
-
-endstream
-endobj
-xref
-0 21
-0000000000 65535 f 
-0000000015 00000 n 
-0000000054 00000 n 
-0000000134 00000 n 
-0000000183 00000 n 
-0000000460 00000 n 
-0000006217 00000 n 
-0000006324 00000 n 
-0000006431 00000 n 
-0000006543 00000 n 
-0000008054 00000 n 
-0000008310 00000 n 
-0000014274 00000 n 
-0000015195 00000 n 
-0000015273 00000 n 
-0000015379 00000 n 
-0000015658 00000 n 
-0000025083 00000 n 
-0000025362 00000 n 
-0000026161 00000 n 
-0000026440 00000 n 
-trailer
-<<
-/Size 21
-/Root 3 0 R
-/Info 1 0 R
->>
-startxref
-27765
-%%EOF

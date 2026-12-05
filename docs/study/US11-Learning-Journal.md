@@ -8,7 +8,7 @@ I practised with US11, which Leroy Omokhuale originally implemented. I followed 
 
 ## 2. Reproduce two input failures
 
-The early practice script converted the input directly to an integer. `abc` caused a `ValueError`, and `99` tried to select a row outside the test list. When the practice script used the team review function, `abc` printed `no such entry` and the program asked again. The two examples showed that numeric conversion and a range check solve different problems. This applies **Session 5, Loops**, to retrying input and **Session 8, Files and Exceptions**, to handling conversion errors. [Practice record](US6-Work-Trail.pdf) · [Earlier validation changes](https://github.com/MatteoTrifone/Programming-Foundations-Project-1/commit/f1ab78e)
+The early practice script converted the input directly to an integer. `abc` caused a `ValueError`, and `99` tried to select a row outside the test list. When the practice script used the team review function, `abc` printed `no such entry` and the program asked again. The two examples showed that numeric conversion and a range check solve different problems. This applies **Session 5, Loops**, to retrying input and **Session 8, Files and Exceptions**, to handling conversion errors. [Earlier validation changes](https://github.com/MatteoTrifone/Programming-Foundations-Project-1/commit/f1ab78e)
 
 ## 3. Trace the fix-list changes
 
@@ -20,4 +20,4 @@ The review updates a dictionary in memory. After the review function returns, th
 
 ## 5. Verify both the saved decision and its effect on US3
 
-The final manager-menu checks confirmed that cancelling preserved the pending status, invalid entry numbers prompted again, and a whitespace-only reason was rejected. The test reopened a temporary CSV and verified the approved and rejected statuses and the saved reason. In a follow-up US3 run, Anna’s approved **8.00 h** appeared in the team total, while Ben’s rejected **4.00 h** stayed out. [US11 lecture guide](US11-Approve-or-Reject-Lecture-Guide.pdf) · [Team and AI contributions](README.md#contributions)
+The final manager-menu checks confirmed that cancelling preserved the pending status, invalid entry numbers prompted again, and a whitespace-only reason was rejected. The test reopened a temporary CSV and verified the approved and rejected statuses and the saved reason. In a follow-up US3 run, Anna’s approved **8.00 h** appeared in the team total, while Ben’s rejected **4.00 h** stayed out. [Team and AI contributions](README.md#contributions)

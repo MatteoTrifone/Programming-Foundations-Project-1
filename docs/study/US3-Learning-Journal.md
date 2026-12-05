@@ -20,4 +20,4 @@ The team version now calls `approved_hours()` for each worker. That helper also 
 
 ## 5. Verify the result
 
-The final manager-menu check confirmed the 23.50-hour total, rejected an invalid month, and displayed zero totals for a month with no approved entries. A long worker name checked that the heading and numbers still lined up. A separate US11 test approved an 8.00-hour entry and then ran US3 to confirm those hours appeared in the report. These checks apply the representative and edge-case testing examples from **Session 7, Testing and Debugging**. [Original practice record](US6-Work-Trail.pdf) · [US3 lecture guide](US3-Team-Overview-Lecture-Guide.pdf)
+The final manager-menu check confirmed the 23.50-hour total, rejected an invalid month, and displayed zero totals for a month with no approved entries. A long worker name checked that the heading and numbers still lined up. A separate US11 test approved an 8.00-hour entry and then ran US3 to confirm those hours appeared in the report. These checks apply the representative and edge-case testing examples from **Session 7, Testing and Debugging**. [Fix-list verification](README.md#fix-list-follow-up)
