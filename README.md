@@ -4,6 +4,8 @@ A console application in Python for small companies: workers record their workin
 
 Programming Foundations (BIT), FHNW, autumn semester 2026 – Basel PT, Team B.
 
+Ahmed Holiel’s [learning record for US3, US6, and US11](docs/study/README.md) includes practice exercises, test results, and links to the implementation.
+
 ## Team
 
 | Name | GitHub | Feature area | Own file | User stories |
