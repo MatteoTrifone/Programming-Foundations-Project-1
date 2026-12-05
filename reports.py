@@ -94,3 +94,38 @@ def record_absence(absences, entries, users):
             continue
 
         break
+
+
+    # 3. Check existing absence
+    for absence in absences:
+        if absence["user_id"] == user_id and absence["date"] == absence_date:
+            print("already recorded")
+            return
+
+    # 4. Check existing time entry
+    for entry in entries:
+        if entry["user_id"] == user_id and entry["date"] == absence_date:
+            print("hours were logged on that day")
+            return
+
+    # 5. Validate absence type
+    while True:
+        absence_type = input(
+            "Absence type (VACATION/SICK/HOLIDAY): "
+        ).strip().upper()
+
+        if absence_type in time_logic.ABSENCE_TYPES:
+            break
+
+        print("invalid type. Choose VACATION, SICK or HOLIDAY")
+
+    # 6. Create and save absence
+    new_absence = {
+        "user_id": user_id,
+        "date": absence_date,
+        "type": absence_type
+    }
+
+    absences.append(new_absence)
+
+    print("Absence successfully recorded!")
