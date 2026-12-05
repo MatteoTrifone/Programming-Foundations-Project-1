@@ -228,13 +228,13 @@ As a manager, I want to approve or reject a pending entry, with a reason when re
 
 Acceptance criteria
 
-- Choice `a` (approve) or `r` (reject) for a selected pending entry. Rejecting requires a non-empty reason.
+- Enter `0` at the entry prompt to return to the manager menu. Choose `a` or `A` to approve, or `r` or `R` to reject with a non-empty reason.
 - The new status and the reason are saved. Only APPROVED entries count in reports.
 
 Given-When-Then
 
-- Given pending entry no. 2, when Carla chooses `a`, then its status is APPROVED, the file is updated and the hours appear in the team overview.
-- Given pending entry no. 2, when Carla chooses `r` and types "break too short", then the status is REJECTED with that reason and Anna sees it under rejected entries.
+- Given pending entry no. 2, when Carla chooses `a`, the app displays `entry approved`, saves the APPROVED status, and counts the hours in the team overview.
+- Given pending entry no. 2, when Carla chooses `r` and types "break too short", the app displays `entry rejected`, saves the REJECTED status and reason, and shows the reason to Anna under rejected entries.
 - Given the manager enters an invalid entry number, the program displays "no such entry" and asks for a number again.
 - Edge cases: empty reason → asked again, the entry stays PENDING. Input other than a or r → asked again. An entry that is no longer pending → "entry is not pending".
 
@@ -247,7 +247,7 @@ As a manager, I want an overview of the approved hours per worker and for the wh
 Acceptance criteria
 
 - One row per worker with the approved hours, then a team total. Only APPROVED entries count.
-- A table with aligned columns and hours with two decimals.
+- The selected month appears above an aligned table with `Worker` and `Approved hours` columns. Hours use two decimal places.
 
 Given-When-Then
 

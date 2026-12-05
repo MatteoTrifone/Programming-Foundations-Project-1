@@ -86,6 +86,42 @@ def show_pending_entries(entries):
                 print(row[i].ljust(widths[i]), end= " | ")
 
 
+def choose_pending_entry(pending):
+    """Return the chosen entry, or None if the manager cancels."""
+    for number, entry in enumerate(pending, start=1):
+        print(number, entry["user_id"], entry["date"])
+
+    while True:
+        choice = input("Select entry number (0 = cancel): ").strip()
+        if choice == "0":
+            return None
+        if choice.isdecimal():
+            try:
+                number = int(choice)
+            except ValueError:
+                print("no such entry")
+                continue
+            if 1 <= number <= len(pending):
+                return pending[number - 1]
+        print("no such entry")
+
+
+def ask_decision():
+    """Read an approval or rejection decision."""
+    while True:
+        answer = input("Approve or reject (a/r): ").strip().lower()
+        if answer in ("a", "r"):
+            return answer
+
+
+def ask_reason():
+    """Read a non-empty rejection reason."""
+    while True:
+        reason = input("Reason: ").strip()
+        if reason:
+            return reason
+
+
 def approve_or_reject(entries):
     """Approve or reject a selected pending entry."""
     pending = pending_by_date(entries)
@@ -93,29 +129,18 @@ def approve_or_reject(entries):
         print("nothing to review")
         return
 
-    for number, entry in enumerate(pending, start=1):
-        print(number, entry["user_id"], entry["date"])
-
-    choice = input("Select entry number: ").strip()
-    while not choice.isdecimal() or not 1 <= int(choice) <= len(pending):
-        print("no such entry")
-        choice = input("Select entry number: ").strip()
-    selected_entry = pending[int(choice) - 1]
+    selected_entry = choose_pending_entry(pending)
+    if selected_entry is None:
+        return
 
     if selected_entry["status"] != "PENDING":
         print("entry is not pending")
         return
 
-    answer = input("Approve or reject (a/r): ")
-    while answer not in ("a", "r"):
-        answer = input("Approve or reject (a/r): ")
-
-    if answer == "a":
+    if ask_decision() == "a":
         selected_entry["status"] = "APPROVED"
-        return
-
-    reason = input("Reason: ").strip()
-    while not reason:
-        reason = input("Reason: ").strip()
-    selected_entry["status"] = "REJECTED"
-    selected_entry["reason"] = reason
+        print("entry approved")
+    else:
+        selected_entry["reason"] = ask_reason()
+        selected_entry["status"] = "REJECTED"
+        print("entry rejected")

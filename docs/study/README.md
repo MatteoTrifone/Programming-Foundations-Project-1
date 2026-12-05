@@ -12,4 +12,12 @@ The [work trail](US6-Work-Trail.pdf) records the practice session for all three 
 
 The work trail and study guides capture earlier versions. In the [current reports code](../../reports.py), US3 calls `approved_hours()` and US6 calls `calculate_balance()`. US6 also reuses [Robert Nemcsok’s `ask_month()`](../../overview.py). [US10 and US11](../../review.py) share the function that lists pending entries by date.
 
+## Fix-list follow-up
+
+- **US3:** The report now shows the selected month and labels both columns. The manager-menu check used a long worker name to verify that the headings and totals stayed aligned.
+- **US6:** The manager-menu check covered Enter for the current month, a different valid month, and a retry after `2026-13`. The existing shared prompt passed all three checks.
+- **US11:** The manager-menu check covered cancel with `0`, invalid entry numbers, uppercase `A` and `R`, and a blank rejection reason. The check also reopened a temporary CSV to verify that approval and rejection were saved with the expected status and reason.
+
+## Contributions
+
 US3 and US6 are part of my reports work. Leroy Omokhuale implemented the original US11, which I practised and contributed to. Robert restored the US2 month default and suggested using it for US6. Claude assisted with earlier input validation, and Codex assisted with the later refactor and verification.

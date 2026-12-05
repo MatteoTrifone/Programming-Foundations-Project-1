@@ -18,15 +18,18 @@ def show_team_overview(entries, users):
         print("use YYYY-MM")
         return
 
+    workers = [user for user in users if user["role"] == "WORKER"]
+    name_width = max(12, max((len(worker["name"]) for worker in workers), default=0))
+    print(f"Team overview for {month}")
+    print(f"{'Worker':<{name_width}} {'Approved hours':>14}")
+
     team_total = 0.0
-    for user in users:
-        if user["role"] != "WORKER":
-            continue
-        total = time_logic.approved_hours(entries, user["user_id"], month)
-        print(f"{user['name']:<12} {total:>8.2f}")
+    for worker in workers:
+        total = time_logic.approved_hours(entries, worker["user_id"], month)
+        print(f"{worker['name']:<{name_width}} {total:>14.2f}")
         team_total += total
 
-    print(f"{'Team total':<12} {team_total:>8.2f}")
+    print(f"{'Team total':<{name_width}} {team_total:>14.2f}")
     if team_total == 0:
         print("no approved hours in this month")
 
