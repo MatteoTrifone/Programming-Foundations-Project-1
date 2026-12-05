@@ -275,6 +275,8 @@ def edit_pending_entry(entries, current_user):
 def delete_pending_entry(entries, current_user):
     while True:
         single_user_entries = show_entries(entries,current_user)
+        if len(single_user_entries) == 0:
+            return
         chosen_entry = choose_single_user_entries(single_user_entries)
         if chosen_entry == 0:
             return
