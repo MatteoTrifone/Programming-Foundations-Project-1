@@ -86,7 +86,6 @@ def ask_comment(old_comment=""):
                 print(LINE_TIMESHEET)
                 return comment
             elif is_there_a_comment == "n" or is_there_a_comment == "":
-                print("Thank you and have a nice day")
                 return ""
             else: print("Please input either y or n.")
     else:
@@ -97,7 +96,6 @@ def ask_comment(old_comment=""):
                 print(LINE_TIMESHEET)
                 return comment
             elif is_there_a_comment == "n" or is_there_a_comment == "":
-                print("Thank you and have a nice day")
                 return old_comment
             else: print("Please input either y or n.")
     
@@ -130,6 +128,9 @@ def log_working_day(entries, current_user):
     worked_hours = time_logic.calculate_total_hours(start_time,end_time,break_length)
 
     entries.append({"entry_id": entry_id,"user_id":current_user["user_id"],"date":date,"start_time":start_time,"end_time":end_time,"break_minutes":break_length,"total_hours":worked_hours,"comment":comment,"status":status,"reason":reason})
+
+    print(f"Saved as {status}: {time_logic.format_hours(worked_hours)}")
+    print("Thank you and have a nice day")
 
 def show_entries(entries,current_user):
     """Creates a list with all the entries for one user, shows them and returns it."""
@@ -235,6 +236,7 @@ def edit_pending_entry(entries, current_user):
         if entry_change_confirmed == "y":
             chosen_entry.update(temporary_entry)
             print("Entry successfully updated.")
+            print("Thank you and have a nice day")
             return
         
         elif entry_change_confirmed == "n":

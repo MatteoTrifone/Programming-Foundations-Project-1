@@ -166,8 +166,10 @@ def check_full_entry(date,start_time,end_time,break_length,entries,user_id,skip_
         if user_id == entry["user_id"] and date == entry["date"] and str(skip_entry_id) != str(entry["entry_id"]):
             return(f"{LINE_TIMELOGIC}\n{"Please input one entry per date."}")
     
-    if required_break_minutes(worked_hours) > break_length:
-        return(f"{LINE_TIMELOGIC}\n{"Please input valid break length"}\n{"Break length too short."}")
+    required_break = required_break_minutes(worked_hours)
+    if required_break > break_length:
+        hours_text = format_hours(worked_hours)
+        return f"{LINE_TIMELOGIC}\n{hours_text} worked needs at least {required_break} min break"
     
     return ""
 
