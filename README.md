@@ -233,6 +233,7 @@ Given-When-Then
 
 - Given pending entry no. 2, when Carla chooses `a`, then its status is APPROVED, the file is updated and the hours appear in the team overview.
 - Given pending entry no. 2, when Carla chooses `r` and types "break too short", then the status is REJECTED with that reason and Anna sees it under rejected entries.
+- Given the manager enters an invalid entry number, the program displays "no such entry" and asks for a number again.
 - Edge cases: empty reason → asked again, the entry stays PENDING. Input other than a or r → asked again. An entry that is no longer pending → "entry is not pending".
 
 ### Reports and absences – Ahmed (`reports.py`)
@@ -258,14 +259,16 @@ As a manager, I want a monthly overtime summary per worker so that I see who is 
 
 Acceptance criteria
 
-- Per worker: required, approved and balance for the chosen month, then a team balance.
+- The summary lists each worker by name and shows their required hours, approved hours and balance for the chosen month, followed by the team balance. All hour values use two decimal places.
+- Pressing Enter at the month prompt uses the current month. Entering a valid `YYYY-MM` uses that month.
 - Workers above +30.00 h are flagged. The balance comes from the same function as in US2.
 
 Given-When-Then
 
 - Given for 2026-10 Anna has required 176.00 and approved 190.00 and Ben has required 176.00 and approved 160.00, when Carla opens the summary, then Anna +14.00, Ben −16.00 and team −2.00 are shown.
 - Given Ben's balance is +32.00, then his row is marked with "surplus above +30 h".
-- Edge cases: a worker with absence days has reduced required hours. A month without entries → every balance equals −required. Wrong month format → asked again.
+- Edge cases: a worker with absence days has reduced required hours. A month without entries → every balance equals −required.
+- Given the manager enters a month outside `01`–`12` or uses a different format, the program displays `use YYYY-MM` and asks again.
 
 #### US12 – Record absences
 

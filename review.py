@@ -27,17 +27,15 @@ def login(users):
 
 
 
+def pending_by_date(entries):
+    """Return pending entries from oldest to newest."""
+    pending = [entry for entry in entries if entry["status"] == "PENDING"]
+    return sorted(pending, key=lambda entry: entry["date"])
+
+
 def show_pending_entries(entries):
-
-    pending = []
-
-    for entry in entries:
-        if entry["status"] == "PENDING":
-            pending.append(entry)
-
-    pending.sort(key=lambda entry: entry["date"])
-
-    if len(pending) == 0:
+    pending = pending_by_date(entries)
+    if not pending:
         print("nothing to review")
         return
 
@@ -89,25 +87,17 @@ def show_pending_entries(entries):
 
 
 def approve_or_reject(entries):
-
-    pending = []
-
-    for entry in entries: 
-        if entry["status"] == "PENDING":
-            pending.append(entry)
-
-    if len(pending) == 0:
+    """Approve or reject a selected pending entry."""
+    pending = pending_by_date(entries)
+    if not pending:
         print("nothing to review")
         return
-
-    pending.sort(key=lambda entry: entry["date"])
 
     for number, entry in enumerate(pending, start=1):
         print(number, entry["user_id"], entry["date"])
 
     choice = input("Select entry number: ").strip()
-    while (not choice.isdecimal() or int(choice) < 1
-            or int(choice) > len(pending)):
+    while not choice.isdecimal() or not 1 <= int(choice) <= len(pending):
         print("no such entry")
         choice = input("Select entry number: ").strip()
     selected_entry = pending[int(choice) - 1]
@@ -116,18 +106,16 @@ def approve_or_reject(entries):
         print("entry is not pending")
         return
 
-    answer = ""
-    while answer != "a" and answer != "r":
+    answer = input("Approve or reject (a/r): ")
+    while answer not in ("a", "r"):
         answer = input("Approve or reject (a/r): ")
 
     if answer == "a":
         selected_entry["status"] = "APPROVED"
+        return
 
-    if answer == "r":
-        reason = ""
-        while reason == "":
-            reason = input("Reason: ").strip()
-        selected_entry["status"] = "REJECTED"
-        selected_entry["reason"] = reason
-
-    
+    reason = input("Reason: ").strip()
+    while not reason:
+        reason = input("Reason: ").strip()
+    selected_entry["status"] = "REJECTED"
+    selected_entry["reason"] = reason
