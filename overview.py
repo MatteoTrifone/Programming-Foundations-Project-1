@@ -11,6 +11,8 @@ Only the logged-in user's own entries are ever shown.
 Run "python overview.py" to run the tests at the bottom.
 """
 
+import datetime
+
 import time_logic
 import timesheet
 
@@ -130,10 +132,18 @@ def filter_timesheet(entries, current_user):
 # ---------- US2 - My monthly balance (worker menu 5) ----------
 # Flow: ask month -> calculate (Matteo) + pending hours -> print
 
+def current_month():
+    """Return this month as text, e.g. "2026-12"."""
+    today = datetime.date.today()
+    return today.strftime(time_logic.MONTH_FORMAT)
+
+
 def ask_month():
-    """Ask until the month is written like 2026-10."""
+    """Ask until the input is "" (this month) or a valid month."""
     while True:
-        month = input("Month (YYYY-MM): ").strip()
+        month = input("Month (YYYY-MM, Enter = this month): ").strip()
+        if month == "":
+            return current_month()
         # is_valid_month also accepts "2026-1", so check the length too
         if len(month) == 7 and time_logic.is_valid_month(month):
             return month
