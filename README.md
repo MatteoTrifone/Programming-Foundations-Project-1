@@ -76,7 +76,7 @@ Every value is a constant in `time_logic.py`. The balance is calculated by one f
 | Rule | Definition |
 |---|---|
 | Required hours | 8.00 h per working day (Monday to Friday), the same for every worker. Required hours of a month = working days of the month × 8.00 − 8.00 per recorded absence day of that worker (US12). |
-| Balance period | One calendar month (`YYYY-MM`). Default is the current month; the user can type another one. |
+| Balance period | One calendar month (`YYYY-MM`), always typed by the user, e.g. `2026-10`. *Cut from the plan:* a default of the current month (Enter = this month) was dropped to keep the code at beginner level, because it would need the `datetime` module, which is not part of the course. |
 | Approved hours | Sum of `total_hours` of the worker's APPROVED entries in that month. Pending and rejected entries never count. |
 | Balance | approved hours − required hours, shown with a sign and two decimals, e.g. `+3.50 h`. |
 | Daily maximum | At most 10.00 h worked per entry and one entry per worker and date. |
