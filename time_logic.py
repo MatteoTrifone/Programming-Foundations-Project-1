@@ -179,10 +179,118 @@ def check_full_entry(date,start_time,end_time,break_length,entries,user_id,skip_
     return ""
 
 
+# ---------- Tests: run "python time_logic.py" ----------
+
 if __name__ == "__main__":
-    # Quick checks: run `python time_logic.py`
-    print(calculate_total_hours("08:00", "17:00", 60))   # 8.0
-    print(required_break_minutes(8.0))                    # 30
-    print(working_days_in_month("2026-10"))               # 22
-    print(required_hours("2026-10", 2))                   # 160.0
-    print(format_balance(-6.0), format_balance(3.5))      # -6.00 h +3.50 h
+    # Test 1 - date: real dates pass, wrong form or impossible dates fail
+    assert is_valid_date("2026-10-08")
+    assert is_valid_date("2028-02-29")
+    assert not is_valid_date("2026-10- 8")  # space instead of the 0
+    assert not is_valid_date("2026-02-30")
+    assert not is_valid_date("14.10.2026")
+
+    # Test 2 - time: HH:MM from 00:00 to 23:59 only
+    assert is_valid_time("08:00")
+    assert is_valid_time("23:59")
+    assert not is_valid_time(" 8:00")
+    assert not is_valid_time("24:00")
+    assert not is_valid_time("8am")
+
+    # Test 3 - month: YYYY-MM only
+    assert is_valid_month("2026-10")
+    assert not is_valid_month("2026-9")
+    assert not is_valid_month("10/2026")
+
+    # Test 4 - hours: README example and a quarter hour
+    assert calculate_total_hours("08:00", "17:00", 60) == 8.0
+    assert calculate_total_hours("08:15", "17:00", 60) == 7.75
+    assert calculate_total_hours("08:00", "09:00", 120) == -1.0
+
+    # Test 5 - minimum break: the limits themselves need the lower break
+    assert required_break_minutes(5.5) == 0
+    assert required_break_minutes(5.75) == 15
+    assert required_break_minutes(7.0) == 15
+    assert required_break_minutes(8.0) == 30
+    assert required_break_minutes(9.0) == 30
+    assert required_break_minutes(9.5) == 60
+
+    # Test 6 - working days: Friday yes, Saturday no
+    assert is_working_day(date(2026, 10, 16))
+    assert not is_working_day(date(2026, 10, 17))
+
+    # Test 7 - working days in a month (February is the short one)
+    assert working_days_in_month("2026-10") == 22
+    assert working_days_in_month("2026-11") == 21
+    assert working_days_in_month("2026-02") == 20
+
+    # Test 8 - required hours: README example with 2 absence days
+    assert required_hours("2026-10", 0) == 176.0
+    assert required_hours("2026-10", 2) == 160.0
+
+    # Entries for tests 9 and 10: only Anna's APPROVED October entry
+    # counts (one is PENDING, one is in November, one is Ben's)
+    test_entries = [
+        {"user_id": "anna", "date": "2026-10-01", "status": "APPROVED",
+         "total_hours": "8.0"},
+        {"user_id": "anna", "date": "2026-10-08", "status": "PENDING",
+         "total_hours": "8.0"},
+        {"user_id": "anna", "date": "2026-11-02", "status": "APPROVED",
+         "total_hours": "7.5"},
+        {"user_id": "ben", "date": "2026-10-08", "status": "APPROVED",
+         "total_hours": "7.5"},
+    ]
+
+    # Test 9 - approved hours, and 0.0 for a user without entries
+    assert approved_hours(test_entries, "anna", "2026-10") == 8.0
+    assert approved_hours(test_entries, "carla", "2026-10") == 0.0
+
+    # Test 10 - balance: one absence of Anna (Ben's does not count)
+    test_absences = [{"user_id": "anna", "date": "2026-10-16"},
+                     {"user_id": "ben", "date": "2026-10-19"}]
+    result = calculate_balance(test_entries, test_absences, "anna",
+                               "2026-10")
+    assert result["required"] == 168.0
+    assert result["approved"] == 8.0
+    assert result["balance"] == -160.0
+    result = calculate_balance([], [], "anna", "2026-10")
+    assert result["balance"] == -176.0
+
+    # Test 11 - formats: two decimals, and a sign on the balance
+    assert format_hours(8.0) == "8.00 h"
+    assert format_hours(0.0) == "0.00 h"
+    assert format_balance(-6.0) == "-6.00 h"
+    assert format_balance(3.5) == "+3.50 h"
+
+    # Test 12 - entry checks: a valid entry gives "" (exactly 10 h too)
+    assert check_full_entry("2026-10-14", "08:00", "17:00", 60, [],
+                            "anna", 0) == ""
+    assert check_full_entry("2026-10-14", "06:00", "17:00", 60, [],
+                            "anna", 0) == ""
+
+    # Test 13 - entry checks: each broken rule gives its message
+    line = LINE_TIMELOGIC + "\n"
+    message = check_full_entry("2026-10-14", "17:00", "08:00", 60, [],
+                               "anna", 0)
+    assert message == line + "Start time must be before end time"
+    message = check_full_entry("2026-10-14", "08:00", "09:00", 120, [],
+                               "anna", 0)
+    assert message == line + "Error. Worked hours can't be 0 or less than 0."
+    message = check_full_entry("2026-10-14", "06:00", "18:00", 60, [],
+                               "anna", 0)
+    assert message == line + "Error. Worked hours can't be more than 10."
+    message = check_full_entry("2026-10-14", "08:00", "16:00", 15, [],
+                               "anna", 0)
+    assert message == line + "7.75 h worked needs at least 30 min break"
+
+    # Test 14 - one entry per date; the edited entry (id "2") is skipped
+    dated_entries = [{"entry_id": "2", "user_id": "anna",
+                      "date": "2026-10-08"}]
+    message = check_full_entry("2026-10-08", "08:00", "17:00", 60,
+                               dated_entries, "anna", 0)
+    assert message == line + "Please input one entry per date."
+    assert check_full_entry("2026-10-08", "08:00", "17:00", 60,
+                            dated_entries, "anna", "2") == ""
+    assert check_full_entry("2026-10-08", "08:00", "17:00", 60,
+                            dated_entries, "ben", 0) == ""
+
+    print("all 14 tests passed")
