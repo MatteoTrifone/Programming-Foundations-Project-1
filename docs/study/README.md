@@ -2,6 +2,14 @@
 
 FHNW BIT · Programming Foundations · Time Tracker, Team B · 5 December 2026
 
+## Step-by-step learning journals
+
+- [US3 · How I built and tested the team overview](US3-Learning-Journal.md)
+- [US6 · How I learned to calculate and test overtime balances](US6-Learning-Journal.md)
+- [US11 · How I practised reviewing entries and checking what was saved](US11-Learning-Journal.md)
+
+## Lecture guides and original work trail
+
 The latest lecture guides each include a **Work trail** page with the practice steps, bugs reproduced, code changes, test results, and links to the relevant commits. The [original joint work trail](US6-Work-Trail.pdf) records the earlier practice session. The results below come from rerunning the practice scripts and checking the team application through the manager menu.
 
 - [US3 · Team overview lecture guide and work trail](US3-Team-Overview-Lecture-Guide.pdf)
