@@ -56,27 +56,21 @@ def show_overtime_summary(entries, absences, users):
     print("Team:", time_logic.format_balance(team_total))
 
 
-def record_absence(absences, entries, users):
 
-    print("US12 - Record an absence")
-
-    # 1. Find worker
+def ask_absence_worker(users):
+    """Ask for a valid worker ID."""
     while True:
         user_id = input("Worker user ID: ").strip().lower()
 
-        worker_found = False
-
         for user in users:
             if user["user_id"].lower() == user_id and user["role"] == "WORKER":
-                worker_found = True
-                break
-
-        if worker_found:
-            break
+                return user["user_id"]
 
         print("unknown user")
 
-    # 2. Validate date
+
+def ask_absence_date():
+    """Ask for a valid working day."""
     while True:
         absence_date = input("Date (YYYY-MM-DD): ").strip()
 
@@ -92,33 +86,49 @@ def record_absence(absences, entries, users):
             print("absences only on working days")
             continue
 
-        break
+        return absence_date
 
 
-    # 3. Check existing absence
-    for absence in absences:
-        if absence["user_id"] == user_id and absence["date"] == absence_date:
-            print("already recorded")
-            return
-
-    # 4. Check existing time entry
-    for entry in entries:
-        if entry["user_id"] == user_id and entry["date"] == absence_date:
-            print("hours were logged on that day")
-            return
-
-    # 5. Validate absence type
+def ask_absence_type():
+    """Ask for VACATION, SICK or HOLIDAY."""
     while True:
         absence_type = input(
             "Absence type (VACATION/SICK/HOLIDAY): "
         ).strip().upper()
 
         if absence_type in time_logic.ABSENCE_TYPES:
-            break
+            return absence_type
 
         print("invalid type. Choose VACATION, SICK or HOLIDAY")
 
-    # 6. Create and save absence
+
+def check_absence(absences, entries, user_id, absence_date):
+    """Check for duplicate absences or existing time entries."""
+    for absence in absences:
+        if absence["user_id"] == user_id and absence["date"] == absence_date:
+            print("already recorded")
+            return False
+
+    for entry in entries:
+        if entry["user_id"] == user_id and entry["date"] == absence_date:
+            print("hours were logged on that day")
+            return False
+
+    return True
+
+
+def record_absence(absences, entries, users):
+    """US12 - Record an absence for a worker."""
+    print("US12 - Record an absence")
+
+    user_id = ask_absence_worker(users)
+    absence_date = ask_absence_date()
+
+    if not check_absence(absences, entries, user_id, absence_date):
+        return
+
+    absence_type = ask_absence_type()
+
     new_absence = {
         "user_id": user_id,
         "date": absence_date,
@@ -126,5 +136,4 @@ def record_absence(absences, entries, users):
     }
 
     absences.append(new_absence)
-
     print("Absence successfully recorded!")
