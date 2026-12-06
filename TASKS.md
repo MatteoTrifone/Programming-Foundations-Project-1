@@ -13,7 +13,7 @@ Who does what, and by when. Team B: Matteo, Robert, Leroy, Ahmed.
 | Leroy | `review.py` | US7 login, US10 pending entries, US11 approve or reject |
 | Ahmed | `reports.py` | US3 team overview, US6 overtime summary, US12 absences |
 
-Shared files: `main.py` and `time_logic.py` (Matteo maintains), `storage.py` (Ahmed maintains). Ask in the group chat before changing a shared file.
+Shared files: `main.py`, `time_logic.py` and `storage.py` (Matteo maintains). Ask in the group chat before changing a shared file.
 
 ## Deadlines at a glance
 
@@ -23,8 +23,8 @@ Shared files: `main.py` and `time_logic.py` (Matteo maintains), `storage.py` (Ah
 | Sun 11 Oct | User stories defined (CW 41): in the repo and uploaded to Moodle |
 | Wed 21 Oct | Program flow defined and core functions implemented (CW 43) |
 | Wed 2 Dec | Complete, working application (CW 49, project coaching in class) |
-| **Sun 6 Dec, 23:55** | **Hand in on Moodle.** Up to 72 hours late: grade capped at 4.0. Later: 1.0 |
-| Wed 9 or 16 Dec | Final presentation, 15 minutes plus Q&A (slot not announced yet) |
+| **Sun 6 Dec 2026, 23:55** | **Hand in on Moodle.** Up to 72 hours late: grade capped at 4.0. Later: 1.0 |
+| Wed 16 Dec 2026, 14:15-14:45 | Final presentation, 15 minutes plus Q&A |
 
 The dates in this table come from the semester programme and the project guidelines. Other dates below are our own targets to stay on track.
 
@@ -45,7 +45,7 @@ Program flow and shared functions are already in `main.py`, `time_logic.py` and 
 
 - [ ] **Team**: walk through the program flow in `main.py` together (login, menus, save) and fix what is unclear
 - [ ] **Team**: agree that the entry fields and status values in the README are final
-- [ ] **Matteo**: US1 log a working day works end to end (input, checks, PENDING, saved to CSV)
+- [x] **Matteo**: US1 log a working day works end to end (input, checks, PENDING, saved to CSV)
 - [ ] **Robert**: US4 filter my timesheet works (list the own entries by date range and status)
 - [ ] **Leroy**: US7 login works (password check, three attempts) and replaces the placeholder
 - [ ] **Ahmed**: US3 team overview works (approved hours per worker, team total)
@@ -54,7 +54,7 @@ Program flow and shared functions are already in `main.py`, `time_logic.py` and 
 
 No class in CW 45 (2 – 8 Nov). Each member implements their own 3 user stories in their own file and commits them under their own GitHub account. Target: Wed 2 Dec.
 
-- [ ] **Matteo**: US5 edit a pending entry and US9 delete a pending entry done
+- [x] **Matteo**: US5 edit a pending entry and US9 delete a pending entry done
 - [ ] **Robert**: US2 monthly balance and US8 fix rejected entries done
 - [ ] **Leroy**: US10 pending entries and US11 approve or reject done
 - [ ] **Ahmed**: US6 monthly overtime summary and US12 record absences done
@@ -68,7 +68,7 @@ No class in CW 45 (2 – 8 Nov). Each member implements their own 3 user stories
 - [ ] **Team**: check functionality against the assessment sheet (30 points): runs without errors, every promised feature works
 - [ ] **Team**: check the Python foundations against the assessment sheet (30 points): variables, data structures, if / for / while, functions
 
-### By Sun 6 Dec, 23:55
+### By Sun 6 Dec 2026, 23:55
 
 - [ ] **Team**: every section of the README.md template filled in (main functionality, project structure, how to run it)
 - [ ] **Team**: each member's contribution stated in the documentation
@@ -80,7 +80,7 @@ No class in CW 45 (2 – 8 Nov). Each member implements their own 3 user stories
 ## CW 50 – 51 (7 – 20 Dec): presentation
 
 - [ ] **Everyone**: be ready to explain every line of your code. The Q&A has individual questions on your own user stories
-- [ ] **Team**: final presentation, Wed 9 or 16 Dec
+- [ ] **Team**: final presentation, Wed 16 Dec 2026, 14:15-14:45
 
 ## Done
 

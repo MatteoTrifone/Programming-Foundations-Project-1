@@ -24,7 +24,7 @@ Each student implements their three user stories in their own file. The shared f
 | Console application only | `main.py` is a text menu; the tkinter window was removed. |
 | All documentation in one README, Markdown fixed | This file. `ideas.md` and `User Stories.md` were merged into it and deleted. |
 | One responsible student per story | [Team](#team), the story headings and [Responsibilities](#responsibilities). |
-| US4, US6, US12 were supporting functionality | Replaced: US4 filter the timesheet, US6 monthly overtime summary, US12 absences. Validation, saving and loading are shared work. |
+| US4, US6, US12 were supporting functionality | Replaced: US4 filter the timesheet, US6 monthly overtime summary, US12 absences. Validation (`time_logic.py`) and saving and loading (`storage.py`) are shared files: Matteo maintains them, and `main.py` loads and saves the data for every story. |
 | Given-When-Then with invalid inputs, benefit of US7 | Every story in [User stories](#user-stories). |
 | Required hours, balance period, maximum hours, no duplicated warnings | [Working-time rules](#working-time-rules), calculated once in `time_logic.py`. |
 | Scope: simple rules, no Excel/PDF export | Excel and PDF export dropped, CSV only. The password login (US7) is kept deliberately small: a user file with a plain-text password, no password change, three attempts. |
@@ -54,7 +54,7 @@ Anna works for a small company. On Tuesday evening she starts the Time Tracker, 
 | Requirement | How the app meets it |
 |---|---|
 | Interactive app (user input via the console) | Text menus in `main.py`. After the login a worker menu or a manager menu is shown; every action asks for its values with `input()` and prints the result. |
-| Data validation | One set of check functions in `time_logic.py`: date and time format, end after start, break is a whole number that is not longer than the elapsed time, minimum break, daily maximum, one entry per date, known user and password, allowed status and absence type, non-empty rejection reason. Invalid input is never saved and is asked again with a message. |
+| Data validation | The date, time and month formats and the entry rules are checked in `time_logic.py`: end after start, worked hours above 0 (the break must be shorter than the elapsed time), daily maximum, one entry per date, minimum break. US1, US5 and US8 use the same checks. That the break is a whole number is checked in `timesheet.py`. The other checks are in the feature files: login and review checks in `review.py`, absence checks in `reports.py`, the status filter in `overview.py`. Invalid input is never saved. In US1 and US5 a wrong format is asked again with a message; a broken rule is shown and nothing is saved. |
 | File processing | `data/users.csv` is read at start. `data/timesheet.csv` and `data/absences.csv` are read at start and written after every change. A missing timesheet or absence file means an empty start, not an error. |
 
 ## Data model and files
@@ -99,16 +99,16 @@ As a worker, I want to enter my working day (date, start time, end time, break) 
 
 Acceptance criteria
 
-- The worker enters date, start time, end time, break in minutes and an optional comment.
-- `total_hours` = end − start − break, shown with two decimals.
-- A valid entry is saved as PENDING. An invalid entry is not saved and the message says which input or rule has to be fixed.
+- The worker enters date, start time, end time and break in whole minutes. A comment is optional: "Would you like to add a comment? (y/n)".
+- `total_hours` = end − start − break, shown with two decimals after saving.
+- A valid entry is saved as PENDING. A wrong date or time format is asked again at once. An entry that breaks a rule is not saved, the message names the rule and the worker is back in the menu.
 
 Given-When-Then
 
-- Given Anna enters 2026-10-14, 08:00, 17:00 and break 60, when she saves, then the entry shows 8.00 h, has status PENDING and is written to `timesheet.csv`.
-- Given start 17:00 and end 08:00, when she saves, then nothing is saved and "end time must be after start time" is shown.
-- Given 08:00 to 16:00 and break 15, when she saves, then nothing is saved and "8.00 h worked needs at least 30 min break" is shown.
-- Edge cases: date `14.10.2026` or time `8am` → "wrong format", asked again. Break longer than the elapsed time → not saved. More than 10.00 h worked → not saved. A second entry for the same date → "one entry per day, use edit".
+- Given Anna enters 2026-10-14, 08:00, 17:00 and break 60, when she has answered all questions, then "Saved as PENDING: 8.00 h" and "Thank you and have a nice day" are shown and the entry is written to `timesheet.csv` with status PENDING.
+- Given start 17:00 and end 08:00, then nothing is saved and "Start time must be before end time" is shown.
+- Given 08:00 to 16:00 and break 15, then nothing is saved and "7.75 h worked needs at least 30 min break" is shown.
+- Edge cases: date `14.10.2026` or `2026-10- 8` → "Please input a valid date format.", time `8am` → "Please input a valid time format.", asked again. A break that is not a whole number → "e.g. 30", asked again. Break as long as or longer than the elapsed time → "Error. Worked hours can't be 0 or less than 0.", not saved. More than 10.00 h worked → "Error. Worked hours can't be more than 10.", not saved. A second entry for the same date → "Please input one entry per date.", not saved (the existing entry can be changed with US5).
 
 #### US5 – Edit a pending entry
 
@@ -116,14 +116,15 @@ As a worker, I want to edit one of my pending entries so that I can correct a mi
 
 Acceptance criteria
 
-- Only the worker's own PENDING entries can be selected. Date, start, end, break and comment can be changed.
-- The edited entry passes the same checks as a new entry, the hours are calculated again and the status stays PENDING.
+- The worker sees a numbered list of all her own entries and types a number (0 = cancel). Only a PENDING entry can be edited: an APPROVED or REJECTED entry is refused with a message and the list is shown again.
+- Date, start, end and break can be changed; pressing Enter keeps the old value. The comment is changed with a y/n question: "Would you like to change the comment? (y/n)", or "Would you like to add a comment? (y/n)" when the entry has none.
+- The edited entry passes the same checks as a new entry and the hours are calculated again. The old and the new entry are shown and "Would you like to save changes? (y/n)" is asked: `y` → "Entry successfully updated." and "Thank you and have a nice day", the status stays PENDING; `n` → "New entry was not saved."
 
 Given-When-Then
 
-- Given Anna's pending entry 2026-10-14 08:00–17:00 with break 60, when she changes the end to 18:00, then the entry shows 9.00 h, is still PENDING and the file is updated.
-- Given an APPROVED entry, when she tries to edit it, then "approved entries cannot be changed" is shown and nothing changes.
-- Edge cases: the new values break a rule (for example break too short) → the old values are kept and the rule is shown. An entry number that is not in her list → "no such entry". Pressing Enter without typing keeps the old value of that field.
+- Given Anna's pending entry 2026-10-14 08:00–17:00 with break 60, when she changes the end to 18:00 and answers `y`, then the new entry shows 9.00 h and PENDING, "Entry successfully updated." is shown and the file is updated.
+- Given an APPROVED entry, when she chooses it, then "Error, approved entries cannot be changed." is shown and nothing changes. For a REJECTED entry "Error, rejected entries can be changed under option 6 in the main menu." is shown.
+- Edge cases: the new values break a rule (for example break too short) → the rule is shown and the old values are kept. An entry number that is not in her list → "No such entry found.", text instead of a number → "Please input a valid number". No entries at all → "Error, no entries found." and back to the menu.
 
 #### US9 – Delete a pending entry
 
@@ -131,14 +132,14 @@ As a worker, I want to remove an incorrect pending entry so that my timesheet st
 
 Acceptance criteria
 
-- Only the worker's own PENDING entries can be deleted, after a confirmation.
+- The worker sees a numbered list of all her own entries and types a number (0 = cancel). Only a PENDING entry can be deleted, after a y/n confirmation.
 - The entry is removed from the list and from the file.
 
 Given-When-Then
 
-- Given Anna's pending entry no. 3, when she chooses delete and confirms with `y`, then the entry is gone from her timesheet and from `timesheet.csv`.
-- Given the same entry, when she answers `n`, then nothing is removed.
-- Edge cases: an APPROVED or REJECTED entry → "only pending entries can be deleted". Entry number not in her list → "no such entry". Any answer other than y or n → asked again.
+- Given Anna's pending entry no. 2, when she chooses delete and confirms with `y`, then "Deleted" is shown and the entry is gone from her timesheet and from `timesheet.csv`.
+- Given the same entry, when she answers `n`, then "Nothing has been deleted." is shown and nothing is removed.
+- Edge cases: an APPROVED or REJECTED entry → "Please choose a PENDING entry." and the list is shown again. Entry number not in her list → "No such entry found." Any answer other than y or n → "Please input either y or n." and asked again. No entries at all → "Error, no entries found." and back to the menu.
 
 ### Worker overview – Robert (`overview.py`)
 
@@ -305,7 +306,7 @@ Shared files are used by everyone and are not counted as user stories. Each has 
 |---|---|---|
 | `main.py` | Matteo | Start, menus, calls the functions of the four feature files |
 | `time_logic.py` | Matteo | Constants, worked-hours calculation, entry checks, required hours and balance |
-| `storage.py` | Ahmed | Reading and writing the three CSV files |
+| `storage.py` | Matteo | Reading and writing the three CSV files |
 | `README.md`, `TASKS.md` | everyone | Documentation and task board |
 
 Definition of done for a user story: acceptance criteria met, runs without errors, the owner can explain every line, integrated in `main.py`, tested by one teammate, committed with a meaningful message.
