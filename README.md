@@ -73,7 +73,7 @@ Formats: date `YYYY-MM-DD`, time `HH:MM` (24 h), break in whole minutes, hours s
 
 ## Working-time rules
 
-Every value is a constant in `time_logic.py`. The balance is calculated by one function that US2 and US6 both call; the entry checks are one set of functions that US1, US5 and US8 call. The surplus warning is shown only in the balance views (US2, US6), never when logging time.
+Every rule and limit is defined in one place, `time_logic.py`. The balance is calculated by one function that US2 and US6 both call; the entry checks are one set of functions that US1, US5 and US8 call. The surplus warning is shown only in the balance views (US2, US6), never when logging time.
 
 | Rule | Definition |
 |---|---|
@@ -84,6 +84,8 @@ Every value is a constant in `time_logic.py`. The balance is calculated by one f
 | Daily maximum | At most 10.00 h worked per entry and one entry per worker and date. |
 | Minimum break | More than 5.5 h worked: 15 min. More than 7 h: 30 min. More than 9 h: 60 min (Swiss Labour Act, Art. 15). A shorter break is rejected and the required break is shown. |
 | Surplus warning | A monthly balance above +30.00 h prints one warning line. |
+
+Known limit: the app refuses an absence on a day that already has a time entry ("hours were logged on that day"), but it does not stop a worker from logging hours on a day that is already recorded as an absence; the manager sees such an entry in the pending list and can reject it.
 
 Out of scope: Excel or PDF export, a holiday calendar (public holidays are recorded as absences), password changes or password hashing, night and Sunday work rules.
 
@@ -120,9 +122,9 @@ Acceptance criteria
 - Date, start, end and break can be changed; pressing Enter keeps the old value. The comment is changed with a y/n question: "Would you like to change the comment? (y/n)", or "Would you like to add a comment? (y/n)" when the entry has none.
 - The edited entry passes the same checks as a new entry and the hours are calculated again. The old and the new entry are shown and "Would you like to save changes? (y/n)" is asked: `y` → "Entry successfully updated." and "Thank you and have a nice day", the status stays PENDING; `n` → "New entry was not saved."
 
-Given-When-Then
+Given-When-Then (with the demo data in `data/`)
 
-- Given Anna's pending entry 2026-10-14 08:00–17:00 with break 60, when she changes the end to 18:00 and answers `y`, then the new entry shows 9.00 h and PENDING, "Entry successfully updated." is shown and the file is updated.
+- Given Anna's pending entry no. 34 (2026-12-14, 08:00–17:00, break 60, comment "team meeting"), when she changes the end to 18:00, keeps the comment (`n`) and answers `y`, then the new entry shows 9.00 h and PENDING, "Entry successfully updated." is shown and the file is updated.
 - Given an APPROVED entry, when she chooses it, then "Error, approved entries cannot be changed." is shown and nothing changes. For a REJECTED entry "Error, rejected entries can be changed under option 6 in the main menu." is shown.
 - Edge cases: the new values break a rule (for example break too short) → the rule is shown and the old values are kept. An entry number that is not in her list → "No such entry found.", text instead of a number → "Please input a valid number". No entries at all → "Error, no entries found." and back to the menu.
 
@@ -135,9 +137,9 @@ Acceptance criteria
 - The worker sees a numbered list of all her own entries and types a number (0 = cancel). Only a PENDING entry can be deleted, after a y/n confirmation.
 - The entry is removed from the list and from the file.
 
-Given-When-Then
+Given-When-Then (with the demo data in `data/`)
 
-- Given Anna's pending entry no. 2, when she chooses delete and confirms with `y`, then "Deleted" is shown and the entry is gone from her timesheet and from `timesheet.csv`.
+- Given Anna's pending entry no. 35 (2026-12-15), when she chooses delete and confirms with `y`, then "Deleted" is shown and the entry is gone from her timesheet and from `timesheet.csv`.
 - Given the same entry, when she answers `n`, then "Nothing has been deleted." is shown and nothing is removed.
 - Edge cases: an APPROVED or REJECTED entry → "Please choose a PENDING entry." and the list is shown again. Entry number not in her list → "No such entry found." Any answer other than y or n → "Please input either y or n." and asked again. No entries at all → "Error, no entries found." and back to the menu.
 
@@ -182,7 +184,7 @@ Acceptance criteria
 
 - A numbered list of the worker's REJECTED entries, sorted by date, each with the reason, e.g. `1  2026-10-13  09:00-17:00  break 15 min  reason: break too short`.
 - `Which entry do you want to fix? (1-n, 0 = cancel):` – `0` prints `nothing changed`; any other wrong answer prints `please type a number from 0 to n`.
-- The new values are asked with the questions of US1/US5 (Enter keeps the old value). The corrected entry has to pass the same entry checks as US1; then it goes back to PENDING, the reason is cleared, the hours are recalculated and it appears in the manager's pending list again (`entry corrected and sent again, status: PENDING`).
+- Date, start, end and break are asked again with the questions of US1/US5 (Enter keeps the old value); the comment is kept. The corrected entry has to pass the same entry checks as US1; then it goes back to PENDING, the reason is cleared, the hours are recalculated and it appears in the manager's pending list again (`entry corrected and sent again, status: PENDING`).
 
 Given-When-Then (with the demo data in `data/`)
 
@@ -353,7 +355,7 @@ Test users in `data/users.csv`: `anna` and `ben` (workers), `carla` (manager); t
 
 - Always start the app **from the project folder** (`cd Programming-Foundations-Project-1`): `storage.py` looks for `data/` in the current folder.
 - Run `git restore data/` before and after a test run, because the app saves every change to the CSV files.
-- The Given-When-Then numbers of US2, US4 and US8 match this data. Other examples in this README are illustrative and can use other numbers.
+- The first Given-When-Then example of US1 and the Given-When-Then numbers of US2, US4, US5, US8 and US9 match this data. Other examples in this README are illustrative and can use other numbers.
 
 ## Testing
 
