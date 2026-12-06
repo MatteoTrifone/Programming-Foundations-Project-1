@@ -71,7 +71,7 @@ No class in CW 45 (2 – 8 Nov). Each member implements their own 3 user stories
 ### By Sun 6 Dec 2026, 23:55
 
 - [x] **Team**: every section of the README.md template filled in (main functionality, project structure, how to run it)
-- [ ] **Team**: each member's contribution stated in the documentation
+- [x] **Team**: each member's contribution stated in the documentation
 - [x] **Team**: slides for the 15-minute presentation (why this topic, goals and features, project management, live demo)
 - [x] **Team**: repository set to public (test the link in a private browser window)
 - [x] **Team**: slides exported as PDF with the link to this repository in them
