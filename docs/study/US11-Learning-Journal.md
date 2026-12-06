@@ -21,3 +21,7 @@ The review updates a dictionary in memory. After the review function returns, th
 ## 5. Verify both the saved decision and its effect on US3
 
 The final manager-menu checks confirmed that cancelling preserved the pending status, invalid entry numbers prompted again, and a whitespace-only reason was rejected. The test reopened a temporary CSV and verified the approved and rejected statuses and the saved reason. In a follow-up US3 run, Anna’s approved **8.00 h** appeared in the team total, while Ben’s rejected **4.00 h** stayed out. [Team and AI contributions](README.md#contributions)
+
+## How one approval affects both reports
+
+When the manager approves Anna’s 8-hour entry in US11, the app changes its status from `PENDING` to `APPROVED` and saves it. The confirmation tells the manager what happened, and US3 checks the entry’s status when it adds up her hours. If Anna already had 160 approved hours, US3 now shows 168. With 168 required hours, her US6 balance goes from −8 hours to zero.
