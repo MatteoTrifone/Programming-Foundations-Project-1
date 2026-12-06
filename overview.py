@@ -68,14 +68,14 @@ def filter_entries(entries, user_id, from_date, to_date, status):
         if status != "ALL" and entry["status"] != status:
             keep = False
 
-        if keep == True:
+        if keep:
             found.append(entry)
     return found
 
 
 def sort_by_date(entries):
     """Return the entries in a new list, oldest date first."""
-    # sorted() can sort the date texts, but not the dictionaries.
+    # sorted() sorts the date texts; the entries are put in that order by hand.
     # So: 1. collect the dates, 2. sort them, 3. pick the entries.
     dates = []
     for entry in entries:
@@ -144,7 +144,7 @@ def ask_month():
         month = input("Month (YYYY-MM, Enter = this month): ").strip()
         if month == "":
             return current_month()
-        # is_valid_month also accepts "2026-1", so check the length too
+        # second check for short inputs like "2026-1"
         if len(month) == 7 and time_logic.is_valid_month(month):
             return month
         print("use YYYY-MM")
@@ -160,9 +160,9 @@ def pending_hours(entries, user_id, month):
         if entry["status"] != "PENDING":
             keep = False
         # "2026-10-08" starts with "2026-10", so it is in that month
-        if entry["date"].startswith(month) == False:
+        if not entry["date"].startswith(month):
             keep = False
-        if keep == True:
+        if keep:
             hours = float(entry["total_hours"])
             total = total + hours
     return total
