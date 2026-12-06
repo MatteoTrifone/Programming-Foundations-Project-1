@@ -367,6 +367,13 @@ Test users in `data/users.csv`: `anna` and `ben` (workers), `carla` (manager); t
 | All 12 user stories | the live demo script [docs/demo-script.md](docs/demo-script.md), typed into `python main.py` with the demo data | every step as expected |
 | US3, US6, US11 | manual tests, documented in Ahmed's [learning record](docs/study/README.md) | see there |
 
+## Use of AI
+
+- We used AI assistants (Claude; Ahmed also used Codex, as his [learning record](docs/study/README.md) says).
+- We used them for drafting this README, the first code skeleton of 14 October, reviewing the code against the acceptance criteria, some fixes and the final consistency check.
+- Commits made with such help carry a `Co-Authored-By` line in the git history.
+- Every team member has read, tested and can explain the code of their own user stories.
+
 ## Task board
 
 Who does what and by when: [TASKS.md](TASKS.md).
