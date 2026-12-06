@@ -240,7 +240,7 @@ Given-When-Then
 - Given pending entry no. 2, when Carla chooses `a`, the app displays `entry approved`, saves the APPROVED status, and counts the hours in the team overview.
 - Given pending entry no. 2, when Carla chooses `r` and types "break too short", the app displays `entry rejected`, saves the REJECTED status and reason, and shows the reason to Anna under rejected entries.
 - Given the manager enters an invalid entry number, the program displays "no such entry" and asks for a number again.
-- Edge cases: empty reason → asked again, the entry stays PENDING. Input other than a or r → asked again. An entry that is no longer pending → "entry is not pending".
+- Edge cases: empty reason → asked again, the entry stays PENDING. Input other than a or r → asked again.
 
 ### Reports and absences (`reports.py`)
 
