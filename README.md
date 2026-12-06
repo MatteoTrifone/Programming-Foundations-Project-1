@@ -284,6 +284,7 @@ Acceptance criteria
 
 - Inputs: worker, date, type (VACATION, SICK, HOLIDAY). Stored in `absences.csv`.
 - Each absence day reduces that worker's required hours of its month by 8.00.
+- `0` cancels at each of the three questions: the program prints `absence cancelled` and nothing is saved.
 
 Given-When-Then
 
