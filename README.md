@@ -148,15 +148,15 @@ As a worker, I want to see my required hours, approved hours and plus/minus bala
 
 Acceptance criteria
 
-- Required and approved hours follow the working-time rules; the balance is approved − required.
-- Pending hours are listed separately as "not yet counted". A balance above +30.00 h prints a warning line.
+- The prompt is `Month (YYYY-MM, Enter = this month):`. Enter uses the current month; a wrong format prints `use YYYY-MM` and asks again (also `2026-1`, which would otherwise match October to December).
+- The app prints `Balance for <month>`, then `Required:`, `Approved:` and `Balance:` with two decimals (balance with a sign), and `Pending: … (not yet counted)`. Required and approved hours follow the working-time rules; the balance is approved − required.
+- A balance above +30.00 h prints `Warning: surplus above +30 h`.
 
-Given-When-Then
+Given-When-Then (with the demo data in `data/`)
 
-- Given October 2026 has 22 working days and Anna has 170.00 approved hours, when she opens her balance for 2026-10, then required 176.00, approved 170.00 and balance −6.00 are shown.
-- Given Anna also has 2 absence days in October, then required is 160.00 and the balance is +10.00.
-- Given a balance of +31.50, then the line "Warning: surplus above +30 h" is printed.
-- Edge cases: no approved entries → approved 0.00, balance = −required. Month typed as `10/2026` → "use YYYY-MM". A month in the future → required hours are shown, approved 0.00.
+- Given November 2026 has 21 working days and Ben has 199.50 approved hours, when he opens 2026-11, then `Required: 168.00 h`, `Approved: 199.50 h`, `Balance:  +31.50 h` and `Warning: surplus above +30 h` are shown.
+- Given Anna has one VACATION day on 2026-11-27 and 164.00 approved hours, when she opens 2026-11, then required is 160.00 and the balance is +4.00.
+- Edge cases: no approved entries → `Approved: 0.00 h`, balance = −required. Month typed as `10/2026` → `use YYYY-MM`. A month in the future → required hours are shown, approved 0.00.
 
 #### US4 – Filter my timesheet
 
@@ -164,14 +164,14 @@ As a worker, I want to filter my timesheet by date range and status so that I ca
 
 Acceptance criteria
 
-- Filters: from date, to date (both optional) and status (ALL, PENDING, APPROVED, REJECTED).
-- Only the worker's own entries are shown, sorted by date, one row per entry with date, start, end, break, hours and status.
+- The app prints `Dates as YYYY-MM-DD, press Enter for no limit.`, then asks `From date:` and `To date:` (both optional) and `Status (ALL, PENDING, APPROVED, REJECTED):` (small letters are accepted).
+- Only the worker's own entries are shown, sorted by date, one row per entry, e.g. `2026-10-08  08:00-16:30  break 30 min  8.00 h  APPROVED`.
 
-Given-When-Then
+Given-When-Then (with the demo data in `data/`)
 
-- Given Anna has entries on 2026-10-01, 2026-10-08 and 2026-10-15, when she filters from 2026-10-05 to 2026-10-10, then only the entry of 2026-10-08 is listed.
+- Given Anna has entries on 2026-10-01, 2026-10-08 and 2026-10-15, when she filters from 2026-10-05 to 2026-10-10 with `ALL`, then only the entry of 2026-10-08 is listed.
 - Given the status filter APPROVED, when she applies it, then only approved entries are listed.
-- Edge cases: "from" after "to" → "from date must not be after to date". No matching entry → "no entries found". Unknown status → the four allowed values are listed and asked again. Empty from or to → no limit on that side.
+- Edge cases: a wrong date such as `14.10.2026` → `wrong format, use YYYY-MM-DD`. "From" after "to" → `from date must not be after to date`, both dates are asked again. No matching entry → `no entries found`. Unknown status → `unknown status, use ALL, PENDING, APPROVED or REJECTED`, asked again. Empty from or to → no limit on that side.
 
 #### US8 – Fix rejected entries
 
@@ -179,14 +179,15 @@ As a worker, I want to see my rejected entries with the manager's reason so that
 
 Acceptance criteria
 
-- A list of the worker's REJECTED entries, each with the reason.
-- A corrected entry has to pass the entry checks, then goes back to PENDING, the reason is cleared and it appears in the manager's pending list again.
+- A numbered list of the worker's REJECTED entries, sorted by date, each with the reason, e.g. `1  2026-10-13  09:00-17:00  break 15 min  reason: break too short`.
+- `Which entry do you want to fix? (1-n, 0 = cancel):` – `0` prints `nothing changed`; any other wrong answer prints `please type a number from 0 to n`.
+- The new values are asked with the questions of US1/US5 (Enter keeps the old value). The corrected entry has to pass the same entry checks as US1; then it goes back to PENDING, the reason is cleared, the hours are recalculated and it appears in the manager's pending list again (`entry corrected and sent again, status: PENDING`).
 
-Given-When-Then
+Given-When-Then (with the demo data in `data/`)
 
 - Given Anna's entry of 2026-10-13 was rejected with "break too short", when she opens rejected entries, then the entry and the reason are shown; when she sets the break to 30 and resubmits, then the status is PENDING and Carla sees it under pending entries.
-- Given Anna has no rejected entries, then "no rejected entries" is shown.
-- Edge cases: the corrected entry still breaks a rule → it stays REJECTED and the rule is shown.
+- Given Anna has no rejected entries, then `no rejected entries` is shown.
+- Edge cases: the corrected entry still breaks a rule → the rule is shown (e.g. `Break length too short.`), then `the entry stays REJECTED`, and nothing is changed.
 
 ### Login and review – Leroy (`review.py`)
 
@@ -324,6 +325,7 @@ Programming-Foundations-Project-1/
 |   |-- users.csv
 |   |-- timesheet.csv
 |   `-- absences.csv
+|-- docs/            demo script, study notes
 |-- README.md
 `-- TASKS.md
 ```
@@ -337,6 +339,29 @@ python main.py
 ```
 
 Test users in `data/users.csv`: `anna` and `ben` (workers), `carla` (manager); the passwords are in the file.
+
+## Demo data and live demo
+
+`data/` contains demo data for the presentation: 69 entries from October to December 2026. The step-by-step live demo with the exact inputs and outputs is in [docs/demo-script.md](docs/demo-script.md).
+
+| Month | What it shows |
+|---|---|
+| October 2026 | Pilot phase with a few entries; Anna's 2026-10-13 is REJECTED ("break too short") |
+| November 2026 | A full month, all approved: Anna +4.00 h (one VACATION day), Ben +31.50 h (surplus warning) |
+| December 2026 | The current month: approved until 11 Dec, PENDING on 14 and 15 Dec, one more REJECTED entry; 16 Dec is free for logging a new day |
+
+- Always start the app **from the project folder** (`cd Programming-Foundations-Project-1`): `storage.py` looks for `data/` in the current folder.
+- Run `git restore data/` before and after a test run, because the app saves every change to the CSV files.
+- The Given-When-Then numbers of US2, US4 and US8 match this data. Other examples in this README are illustrative and can use other numbers.
+
+## Testing
+
+| What | How | Result (6 Dec 2026) |
+|---|---|---|
+| `overview.py` (US2, US4, US8) | `python overview.py` runs 6 tests with 11 `assert` statements, based on the README examples (filter, sorting, pending hours, balance −6.00, the US8 entry check and resubmitting) | `all 6 tests passed` |
+| `time_logic.py` | `python time_logic.py` prints quick checks, each with the expected value as a comment | values as expected |
+| All 12 user stories | the live demo script [docs/demo-script.md](docs/demo-script.md), typed into `python main.py` with the demo data | every step as expected |
+| US3, US6, US11 | manual tests, documented in Ahmed's [learning record](docs/study/README.md) | see there |
 
 ## Task board
 
