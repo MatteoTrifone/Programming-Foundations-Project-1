@@ -370,8 +370,8 @@ Test users in `data/users.csv`: `anna` and `ben` (workers), `carla` (manager); t
 ## Use of AI
 
 - We used AI assistants (Claude; Ahmed also used Codex, as his [learning record](docs/study/README.md) says).
-- We used them for drafting this README, the first code skeleton of 14 October, reviewing the code against the acceptance criteria, some fixes and the final consistency check.
-- Commits made with such help carry a `Co-Authored-By` line in the git history.
+- We used them for drafting this README, the console code skeleton of 14 October, reviewing the code against the acceptance criteria, some fixes and the final consistency check.
+- Many commits made with Claude's help carry a `Co-Authored-By` line in the git history; Codex does not add one.
 - Every team member has read, tested and can explain the code of their own user stories.
 
 ## Task board

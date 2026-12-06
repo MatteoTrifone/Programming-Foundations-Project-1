@@ -38,7 +38,7 @@ python main.py
 
 | # | Story (who) | Type | You see |
 |---|---|---|---|
-| 12 | login | `carla`, `carla123` | manager menu |
+| 12 | login | start `python main.py` again, then `carla`, `carla123` | manager menu |
 | 13 | US10 pending list (Leroy) | `1` | table with 5 rows; no. 1 is Anna's fixed 2026-12-09 entry (9.00 h) |
 | 14 | US11 approve (Ahmed) | `2`, `1`, `a` | `entry approved` |
 | 15 | US11 reject | `2`, `1`, `r`, `please split the day into two entries` | `entry rejected` (Ben's 9.50 h day, 2026-12-14) |
@@ -51,7 +51,7 @@ python main.py
 
 | # | Story | Type | You see |
 |---|---|---|---|
-| 20 | login | `ben`, `ben123` | worker menu |
+| 20 | login | start `python main.py` again, then `ben`, `ben123` | worker menu |
 | 21 | US2 | `5`, `2026-11` | `Balance:  +31.50 h`, `Warning: surplus above +30 h` |
 | 22 | US8 | `6` | `1  2026-12-14 … reason: please split the day into two entries`; then `0` → `nothing changed` |
 | 23 | | `0` | `Bye!` |
