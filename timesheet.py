@@ -174,11 +174,14 @@ def show_entries(entries, current_user):
         end = entry["end_time"]
         break_minutes = entry["break_minutes"]
         hours = float(entry["total_hours"])
-        comment = entry["comment"]
+        # the comment is only shown when the entry has one
+        comment_part = ""
+        if entry["comment"] != "":
+            comment_part = f"comment: {entry['comment']}  "
         status = entry["status"]
         print(f"{entry_number}  {date}  {start}-{end}  "
               f"break {break_minutes} min  {hours:.2f} h  "
-              f"comment  {comment}  {status}")
+              f"{comment_part}{status}")
     return single_user_entries
 
 
@@ -214,10 +217,13 @@ def show_single_entry(entry):
     end = entry["end_time"]
     break_minutes = entry["break_minutes"]
     hours = float(entry["total_hours"])
-    comment = entry["comment"]
+    # the comment is only shown when the entry has one
+    comment_part = ""
+    if entry["comment"] != "":
+        comment_part = f"comment: {entry['comment']}  "
     status = entry["status"]
     print(f"{date}  {start}-{end}  break {break_minutes} min  "
-          f"{hours:.2f} h  comment  {comment}  {status}")
+          f"{hours:.2f} h  {comment_part}{status}")
 
 
 def choose_pending_entry(entries, current_user):

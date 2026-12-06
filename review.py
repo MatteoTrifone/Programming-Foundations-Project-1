@@ -17,9 +17,8 @@ def login(users):
         for user in users:
             same_user = user["user_id"].lower() == user_id
             correct_password = user["password"] == password
-
-        if same_user and correct_password:
-            return user
+            if same_user and correct_password:
+                return user
 
         print("login failed")
         attempts += 1
