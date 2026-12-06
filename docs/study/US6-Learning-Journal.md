@@ -8,7 +8,7 @@ I started with the train study sheet. For October 2026, I used 22 weekdays at ei
 
 ## 2. Follow the result through the functions
 
-I traced how `calculate_balance()` counts absences, gets the worker’s approved hours, and returns a dictionary with `required`, `approved`, and `balance`. The report reads those keys for display and adds the numeric balance to the team total. This applies **Session 6, Dictionaries**, to passing related results by name, and **Session 7, Functions**, to sharing the same calculation between the US2 worker view and the US6 manager view. [Balance calculation](../../time_logic.py#L120) · [US6 report](../../reports.py#L37)
+I traced how `calculate_balance()` counts absences, gets the worker’s approved hours, and returns a dictionary with `required`, `approved`, and `balance`. The report reads those keys for display and adds the numeric balance to the team total. This applies **Session 6, Dictionaries**, to passing related results by name, and **Session 7, Functions**, to sharing the same calculation between the US2 worker view and the US6 manager view. [Balance calculation](../../time_logic.py#L127) · [US6 report](../../reports.py#L37)
 
 ## 3. Compare the month prompts
 

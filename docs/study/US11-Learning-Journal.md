@@ -12,7 +12,7 @@ The early practice script converted the input directly to an integer. `abc` caus
 
 ## 3. Trace the fix-list changes
 
-The review now accepts `0` at the entry prompt to return to the manager menu. It trims and lowercases the decision, so uppercase `A` and `R` work. A separate helper keeps asking when the rejection reason contains only spaces. Approval prints `entry approved`, and rejection prints `entry rejected`. With separate input helpers, I can trace what each function returns before the review code updates the entry. [Selection and review code](../../review.py#L89) · [Fix-list commit](https://github.com/MatteoTrifone/Programming-Foundations-Project-1/commit/bfa7a26)
+The review accepts `0` to cancel. It trims and lowercases the decision, so uppercase `A` and `R` work. A separate helper keeps asking when the rejection reason contains only spaces. Approval prints `entry approved`, and rejection prints `entry rejected`. The entry prompt now uses `isdecimal()` to reject `²` and catches `ValueError` if `int()` still fails, for example when someone pastes a very long number. Both cases print `no such entry` and ask again. [Selection and review code](../../review.py#L111) · [Earlier fix-list commit](https://github.com/MatteoTrifone/Programming-Foundations-Project-1/commit/bfa7a26)
 
 ## 4. Follow the change from memory to CSV
 

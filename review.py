@@ -107,17 +107,22 @@ def show_pending_entries(entries):
     for row in rows:
         print_table_row(row, widths)
 
+
 def choose_pending_entry(pending):
     """Select a pending entry or cancel with 0."""
 
     while True:
         choice = input("Select entry number (0 to cancel): ").strip()
 
-        if not choice.isdigit():
+        if not choice.isdecimal():
             print("no such entry")
             continue
 
-        number = int(choice)
+        try:
+            number = int(choice)
+        except ValueError:
+            print("no such entry")
+            continue
 
         if number == 0:
             return None
@@ -139,7 +144,8 @@ def ask_decision():
     """Ask the manager to approve, reject or cancel."""
 
     while True:
-        decision = input("Approve (a), reject (r), cancel (0): ").strip().lower()
+        decision = input("Approve (a), reject (r), cancel (0): ")
+        decision = decision.strip().lower()
 
         if decision == "a" or decision == "r" or decision == "0":
             return decision
@@ -160,7 +166,6 @@ def ask_reason():
             return reason
 
         print("reason cannot be empty")
-
 
 
 def approve_or_reject(entries):
