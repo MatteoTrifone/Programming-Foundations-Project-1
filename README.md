@@ -240,7 +240,7 @@ Given-When-Then
 - Given pending entry no. 2, when Carla chooses `a`, the app displays `entry approved`, saves the APPROVED status, and counts the hours in the team overview.
 - Given pending entry no. 2, when Carla chooses `r` and types "break too short", the app displays `entry rejected`, saves the REJECTED status and reason, and shows the reason to Anna under rejected entries.
 - Given the manager enters an invalid entry number, the program displays "no such entry" and asks for a number again.
-- Edge cases: empty reason → asked again, the entry stays PENDING. Input other than a or r → asked again. An entry that is no longer pending → "entry is not pending".
+- Edge cases: empty reason → asked again, the entry stays PENDING. Input other than a or r → asked again.
 
 ### Reports and absences (`reports.py`)
 
@@ -284,6 +284,7 @@ Acceptance criteria
 
 - Inputs: worker, date, type (VACATION, SICK, HOLIDAY). Stored in `absences.csv`.
 - Each absence day reduces that worker's required hours of its month by 8.00.
+- `0` cancels at each of the three questions: the program prints `absence cancelled` and nothing is saved.
 
 Given-When-Then
 
@@ -365,6 +366,13 @@ Test users in `data/users.csv`: `anna` and `ben` (workers), `carla` (manager); t
 | `time_logic.py` (shared rules) | `python time_logic.py` runs 14 tests with 48 `assert` statements: date, time and month formats, hours, minimum break, working days, required hours, balance, and every entry check | `all 14 tests passed` |
 | All 12 user stories | the live demo script [docs/demo-script.md](docs/demo-script.md), typed into `python main.py` with the demo data | every step as expected |
 | US3, US6, US11 | manual tests, documented in Ahmed's [learning record](docs/study/README.md) | see there |
+
+## Use of AI
+
+- We used AI assistants (Claude; Ahmed also used Codex, as his [learning record](docs/study/README.md) says).
+- We used them for drafting this README, the console code skeleton of 14 October, reviewing the code against the acceptance criteria, some fixes and the final consistency check.
+- Many commits made with Claude's help carry a `Co-Authored-By` line in the git history; Codex does not add one.
+- Every team member has read, tested and can explain the code of their own user stories.
 
 ## Task board
 

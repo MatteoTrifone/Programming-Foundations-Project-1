@@ -58,9 +58,12 @@ def show_overtime_summary(entries, absences, users):
 
 
 def ask_absence_worker(users):
-    """Ask for a valid worker ID."""
+    """Ask for a valid worker ID; return None if the input is 0."""
     while True:
         user_id = input("Worker user ID: ").strip().lower()
+
+        if user_id == "0":
+            return None
 
         for user in users:
             if user["user_id"].lower() == user_id and user["role"] == "WORKER":
@@ -70,9 +73,12 @@ def ask_absence_worker(users):
 
 
 def ask_absence_date():
-    """Ask for a valid working day."""
+    """Ask for a valid working day; return None if the input is 0."""
     while True:
         absence_date = input("Date (YYYY-MM-DD): ").strip()
+
+        if absence_date == "0":
+            return None
 
         if not time_logic.is_valid_date(absence_date):
             print("wrong date format. Use YYYY-MM-DD")
@@ -90,11 +96,14 @@ def ask_absence_date():
 
 
 def ask_absence_type():
-    """Ask for VACATION, SICK or HOLIDAY."""
+    """Ask for VACATION, SICK or HOLIDAY; return None if the input is 0."""
     while True:
         absence_type = input(
             "Absence type (VACATION/SICK/HOLIDAY): "
         ).strip().upper()
+
+        if absence_type == "0":
+            return None
 
         if absence_type in time_logic.ABSENCE_TYPES:
             return absence_type
@@ -118,16 +127,26 @@ def check_absence(absences, entries, user_id, absence_date):
 
 
 def record_absence(absences, entries, users):
-    """US12 - Record an absence for a worker."""
-    print("US12 - Record an absence")
+    """US12 - Record an absence for a worker, 0 cancels at each question."""
+    print("US12 - Record an absence (0 = cancel)")
 
     user_id = ask_absence_worker(users)
+    if user_id is None:
+        print("absence cancelled")
+        return
+
     absence_date = ask_absence_date()
+    if absence_date is None:
+        print("absence cancelled")
+        return
 
     if not check_absence(absences, entries, user_id, absence_date):
         return
 
     absence_type = ask_absence_type()
+    if absence_type is None:
+        print("absence cancelled")
+        return
 
     new_absence = {
         "user_id": user_id,
