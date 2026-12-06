@@ -28,7 +28,7 @@ python main.py
 | 4 | US5 edit (Matteo) | `2`, `35`, Enter, Enter, `17:00`, Enter, `n`, `y` | `New entry: 2026-12-15  08:00-17:00 … 8.50 h`, `Entry successfully updated.` |
 | 5 | US9 delete (Matteo) | `3`, `34`, `y` | `Deleted` (the 2026-12-14 "team meeting" entry) |
 | 6 | US4 filter (Robert) | `4`, `2026-12-01`, Enter, `pending` | two rows: 2026-12-15 (8.50 h) and 2026-12-16 (8.00 h), PENDING |
-| 7 | US2 balance (Robert) | `5`, Enter | `Balance for 2026-12`, `Required: 176.00 h`, `Approved: 64.00 h`, `Balance: -112.00 h`, `Pending: 16.50 h (not yet counted)` |
+| 7 | US2 balance (Robert) | `5`, Enter | `Balance for 2026-12`, `Required: 176.00 h`, `Approved: 64.00 h`, `Balance:  -112.00 h`, `Pending:  16.50 h (not yet counted)` |
 | 8 | US8 fix rejected (Robert) | `6` | `1  2026-10-13 … reason: break too short`, `2  2026-12-09 … reason: more than 10 hours` |
 | 9 | | `2`, Enter, Enter, `18:00`, Enter | `9.50 h worked needs at least 60 min break`, `the entry stays REJECTED` |
 | 10 | | `6`, `2`, Enter, Enter, `18:00`, `60` | `entry corrected and sent again, status: PENDING` |
@@ -52,7 +52,7 @@ python main.py
 | # | Story | Type | You see |
 |---|---|---|---|
 | 20 | login | `ben`, `ben123` | worker menu |
-| 21 | US2 | `5`, `2026-11` | `Balance: +31.50 h`, `Warning: surplus above +30 h` |
+| 21 | US2 | `5`, `2026-11` | `Balance:  +31.50 h`, `Warning: surplus above +30 h` |
 | 22 | US8 | `6` | `1  2026-12-14 … reason: please split the day into two entries`; then `0` → `nothing changed` |
 | 23 | | `0` | `Bye!` |
 
