@@ -73,7 +73,7 @@ Formats: date `YYYY-MM-DD`, time `HH:MM` (24 h), break in whole minutes, hours s
 
 ## Working-time rules
 
-Every rule and limit is defined in one place, `time_logic.py`. The balance is calculated by one function that US2 and US6 both call; the entry checks are one set of functions that US1, US5 and US8 call. The surplus warning is shown only in the balance views (US2, US6), never when logging time.
+Every working-time limit and calculation is defined in one place, `time_logic.py`. The balance is calculated by one function that US2 and US6 both call; the entry checks are one set of functions that US1, US5 and US8 call. The surplus warning is shown only in the balance views (US2, US6), never when logging time.
 
 | Rule | Definition |
 |---|---|
