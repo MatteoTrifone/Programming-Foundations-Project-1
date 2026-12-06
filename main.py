@@ -12,7 +12,7 @@ import overview    # Robert  US2 US4 US8
 import review      # Leroy   US7 US10 US11
 import reports     # Ahmed   US3 US6 US12
 
-LINE = "=" * 34
+LINE = "=" * 34  # separator line (timesheet.py, time_logic.py use the same)
 
 
 def print_menu(title, options):
@@ -26,6 +26,7 @@ def print_menu(title, options):
 
 
 def worker_menu(entries, absences, user):
+    """Worker menu: run the chosen story, save, until 0 = Exit."""
     options = [
         ("1", "Log a working day"),
         ("2", "Edit a pending entry"),
@@ -58,6 +59,7 @@ def worker_menu(entries, absences, user):
 
 
 def manager_menu(entries, absences, users, user):
+    """Manager menu: run the chosen story, save, until 0 = Exit."""
     options = [
         ("1", "Pending entries"),
         ("2", "Approve or reject an entry"),
@@ -88,6 +90,7 @@ def manager_menu(entries, absences, users, user):
 
 
 def main():
+    """Load the CSV files, log in and open the menu for the role."""
     users = storage.load_users()
     if len(users) == 0:
         print("data/users.csv is missing or empty - cannot start")
