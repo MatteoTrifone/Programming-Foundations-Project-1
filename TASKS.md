@@ -4,14 +4,14 @@ Who does what, and by when. Team B: Matteo, Robert, Leroy, Ahmed.
 
 **How to tick a box:** open this file on GitHub, click the pencil (Edit), change `[ ]` to `[x]` on your line, then click "Commit changes". In VS Code: pull, edit the same way, commit, push. Tick only your own lines, and the **Team** lines once the whole team agrees they are done.
 
-**Who owns what** (details in [README.md](README.md)): everyone works in their own file.
+**Who owns what** (details in [README.md](README.md)): one file per feature area, one owner per story. Leroy and Ahmed swapped US11 and US12 during the project; the code stayed in its file.
 
-| Owner | File | User stories |
+| Owner | Files | User stories |
 |---|---|---|
 | Matteo | `timesheet.py` | US1 log a working day, US5 edit, US9 delete |
 | Robert | `overview.py` | US2 monthly balance, US4 filter, US8 fix rejected entries |
-| Leroy | `review.py` | US7 login, US10 pending entries, US11 approve or reject |
-| Ahmed | `reports.py` | US3 team overview, US6 overtime summary, US12 absences |
+| Leroy | `review.py`, `reports.py` | US7 login, US10 pending entries, US12 absences |
+| Ahmed | `reports.py`, `review.py` | US3 team overview, US6 overtime summary, US11 approve or reject |
 
 Shared files: `main.py`, `time_logic.py` and `storage.py` (Matteo maintains). Ask in the group chat before changing a shared file.
 
@@ -34,14 +34,14 @@ Phillip reviewed the repo on 13 Oct and did not approve it yet. The README was r
 
 - [x] **Matteo**: read your three stories (US1, US5, US9) in the README and correct what you would build differently
 - [x] **Robert**: read your three stories (US2, US4, US8) in the README and correct what you would build differently
-- [x] **Leroy**: read your three stories (US7, US10, US11) in the README and correct what you would build differently
-- [x] **Ahmed**: read your three stories (US3, US6, US12) in the README and correct what you would build differently
+- [x] **Leroy**: read your three stories (US7, US10, US12) in the README and correct what you would build differently
+- [x] **Ahmed**: read your three stories (US3, US6, US11) in the README and correct what you would build differently
 - [ ] **Robert**: reply to Phillip with the repo link once everyone has checked their stories (target Fri 17 Oct)
 - [ ] **Team**: split every user story into tasks, each with an owner
 
 ## CW 43 (19 – 25 Oct): milestone on Wed 21 Oct
 
-Program flow and shared functions are already in `main.py`, `time_logic.py` and `storage.py`. Each owner now fills the functions in their own file.
+Program flow and shared functions are already in `main.py`, `time_logic.py` and `storage.py`. Each owner now fills the functions of their stories.
 
 - [ ] **Team**: walk through the program flow in `main.py` together (login, menus, save) and fix what is unclear
 - [ ] **Team**: agree that the entry fields and status values in the README are final
@@ -52,12 +52,12 @@ Program flow and shared functions are already in `main.py`, `time_logic.py` and 
 
 ## CW 44 – 48 (26 Oct – 29 Nov): build
 
-No class in CW 45 (2 – 8 Nov). Each member implements their own 3 user stories in their own file and commits them under their own GitHub account. Target: Wed 2 Dec.
+No class in CW 45 (2 – 8 Nov). Each member implements their own 3 user stories and commits them under their own GitHub account. Target: Wed 2 Dec.
 
 - [x] **Matteo**: US5 edit a pending entry and US9 delete a pending entry done
 - [ ] **Robert**: US2 monthly balance and US8 fix rejected entries done
-- [ ] **Leroy**: US10 pending entries and US11 approve or reject done
-- [ ] **Ahmed**: US6 monthly overtime summary and US12 record absences done
+- [ ] **Leroy**: US10 pending entries and US12 record absences done
+- [ ] **Ahmed**: US6 monthly overtime summary and US11 approve or reject done
 - [ ] **Everyone**: one teammate has tested each of your stories against the Given-When-Then examples
 
 ## CW 49 (30 Nov – 6 Dec): finish and hand in
