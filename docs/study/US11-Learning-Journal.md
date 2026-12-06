@@ -12,7 +12,7 @@ The early practice script converted the input directly to an integer. `abc` caus
 
 ## 3. Trace the fix-list changes
 
-The review now accepts `0` at the entry prompt to return to the manager menu. It trims and lowercases the decision, so uppercase `A` and `R` work. A separate helper keeps asking when the rejection reason contains only spaces. Approval prints `entry approved`, and rejection prints `entry rejected`. With separate input helpers, I can trace what each function returns before the review code updates the entry. [Selection and review code](../../review.py#L89) · [Fix-list commit](https://github.com/MatteoTrifone/Programming-Foundations-Project-1/commit/bfa7a26)
+The review accepts `0` to cancel. It trims and lowercases the decision, so uppercase `A` and `R` work. A separate helper keeps asking when the rejection reason contains only spaces. Approval prints `entry approved`, and rejection prints `entry rejected`. The entry prompt now uses `isdecimal()` to reject `²` and catches `ValueError` if `int()` still fails, for example when someone pastes a very long number. Both cases print `no such entry` and ask again. [Selection and review code](../../review.py#L111) · [Earlier fix-list commit](https://github.com/MatteoTrifone/Programming-Foundations-Project-1/commit/bfa7a26)
 
 ## 4. Follow the change from memory to CSV
 
@@ -21,3 +21,7 @@ The review updates a dictionary in memory. After the review function returns, th
 ## 5. Verify both the saved decision and its effect on US3
 
 The final manager-menu checks confirmed that cancelling preserved the pending status, invalid entry numbers prompted again, and a whitespace-only reason was rejected. The test reopened a temporary CSV and verified the approved and rejected statuses and the saved reason. In a follow-up US3 run, Anna’s approved **8.00 h** appeared in the team total, while Ben’s rejected **4.00 h** stayed out. [Team and AI contributions](README.md#contributions)
+
+## How one approval affects both reports
+
+When the manager approves Anna’s 8-hour entry in US11, the app changes its status from `PENDING` to `APPROVED` and saves it. The confirmation tells the manager what happened, and US3 checks the entry’s status when it adds up her hours. If Anna already had 160 approved hours, US3 now shows 168. With 168 required hours, her US6 balance goes from −8 hours to zero.

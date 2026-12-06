@@ -1,9 +1,9 @@
-"""Login and review - Leroy: US7 login, US10 pending entries, US11 approve/reject.
+"""Login and review.
+
+Leroy: US7 login, US10 pending entries. Ahmed: US11 approve/reject.
 
 See README for the acceptance criteria and Given-When-Then examples.
 """
-
-import time_logic
 
 
 def login(users):
@@ -15,12 +15,15 @@ def login(users):
         password = input("User Password: ")
 
         for user in users:
-            if user["user_id"].lower() == user_id and user["password"] == password:
-                return user
+            same_user = user["user_id"].lower() == user_id
+            correct_password = user["password"] == password
+
+        if same_user and correct_password:
+            return user
 
         print("login failed")
         attempts += 1
-        if attempts >= 3: 
+        if attempts >= 3:
             print("Too many attempts")
             return None
 
@@ -104,17 +107,22 @@ def show_pending_entries(entries):
     for row in rows:
         print_table_row(row, widths)
 
+
 def choose_pending_entry(pending):
     """Select a pending entry or cancel with 0."""
 
     while True:
         choice = input("Select entry number (0 to cancel): ").strip()
 
-        if not choice.isdigit():
+        if not choice.isdecimal():
             print("no such entry")
             continue
 
-        number = int(choice)
+        try:
+            number = int(choice)
+        except ValueError:
+            print("no such entry")
+            continue
 
         if number == 0:
             return None
@@ -136,7 +144,8 @@ def ask_decision():
     """Ask the manager to approve, reject or cancel."""
 
     while True:
-        decision = input("Approve (a), reject (r), cancel (0): ").strip().lower()
+        decision = input("Approve (a), reject (r), cancel (0): ")
+        decision = decision.strip().lower()
 
         if decision == "a" or decision == "r" or decision == "0":
             return decision
@@ -157,7 +166,6 @@ def ask_reason():
             return reason
 
         print("reason cannot be empty")
-
 
 
 def approve_or_reject(entries):
@@ -195,8 +203,3 @@ def approve_or_reject(entries):
     selected_entry["status"] = "REJECTED"
     selected_entry["reason"] = reason
     print("entry rejected")
-
-
-
-
-

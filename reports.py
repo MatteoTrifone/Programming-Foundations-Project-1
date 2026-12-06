@@ -1,7 +1,9 @@
-"""Reports and absences - Ahmed: US3 team overview, US6 overtime summary, US12 absences.
+"""Reports and absences.
 
-US3 and US6 only count APPROVED entries. US6 uses time_logic.calculate_balance(),
-the same function as US2. US12 changes the absences list in place; main.py saves it.
+Ahmed: US3 team overview, US6 overtime summary. Leroy: US12 absences.
+US3 and US6 only count APPROVED entries. US6 uses
+time_logic.calculate_balance(), the same function as US2. US12 changes
+the absences list in place; main.py saves it.
 See README for the acceptance criteria and Given-When-Then examples.
 """
 
@@ -13,13 +15,11 @@ from overview import ask_month
 
 def show_team_overview(entries, users):
     """US3 - approved hours per worker and team total for a month."""
-    month = input("Month (YYYY-MM): ")
-    if len(month) != 7 or not time_logic.is_valid_month(month):
-        print("use YYYY-MM")
-        return
+    month = ask_month()
 
     workers = [user for user in users if user["role"] == "WORKER"]
-    name_width = max(12, max((len(worker["name"]) for worker in workers), default=0))
+    longest_name = max((len(worker["name"]) for worker in workers), default=0)
+    name_width = max(12, longest_name)
     print(f"Team overview for {month}")
     print(f"{'Worker':<{name_width}} {'Approved hours':>14}")
 
@@ -35,7 +35,7 @@ def show_team_overview(entries, users):
 
 
 def show_overtime_summary(entries, absences, users):
-    """US6 - required, approved, balance per worker for a month; flag > +30 h."""
+    """US6 - Show monthly balances and flag surpluses above 30 hours."""
     month = ask_month()
 
     team_total = 0.0
@@ -49,12 +49,12 @@ def show_overtime_summary(entries, absences, users):
         team_total += balance
         required = time_logic.format_hours(result["required"])
         approved = time_logic.format_hours(result["approved"])
+        balance_text = time_logic.format_balance(balance)
         print(f"{user['name']:<12} required {required}  "
-              f"approved {approved}  balance {time_logic.format_balance(balance)}")
+              f"approved {approved}  balance {balance_text}")
         if balance > time_logic.SURPLUS_WARNING:
             print("  surplus above +30 h")
     print("Team:", time_logic.format_balance(team_total))
-
 
 
 def ask_absence_worker(users):
