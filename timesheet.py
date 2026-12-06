@@ -338,7 +338,7 @@ def delete_pending_entry(entries, current_user):
     while True:
         # the y/n answer, not True/False
         deletion_confirmed = input(
-            f"{LINE_TIMESHEET} \nWould like to delete this entry? (y/n)"
+            f"{LINE_TIMESHEET} \nWould you like to delete this entry? (y/n) "
         ).strip().lower()
         if deletion_confirmed == "y":
             entries.remove(chosen_entry)
