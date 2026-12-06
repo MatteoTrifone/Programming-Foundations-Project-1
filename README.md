@@ -69,7 +69,7 @@ All files are CSV files with a header row in the `data` folder.
 
 Status values of an entry: `PENDING` (saved, not reviewed), `APPROVED` (counted in reports), `REJECTED` (not counted, `reason` holds the manager's reason).
 
-Formats: date `YYYY-MM-DD`, time `HH:MM` (24 h), break in whole minutes, hours with two decimals, month `YYYY-MM`.
+Formats: date `YYYY-MM-DD`, time `HH:MM` (24 h), break in whole minutes, hours shown with two decimals, month `YYYY-MM`.
 
 ## Working-time rules
 
@@ -188,7 +188,7 @@ Given-When-Then (with the demo data in `data/`)
 
 - Given Anna's entry of 2026-10-13 was rejected with "break too short", when she opens rejected entries, then the entry and the reason are shown; when she sets the break to 30 and resubmits, then the status is PENDING and Carla sees it under pending entries.
 - Given Anna has no rejected entries, then `no rejected entries` is shown.
-- Edge cases: the corrected entry still breaks a rule → the rule is shown (e.g. `Break length too short.`), then `the entry stays REJECTED`, and nothing is changed.
+- Edge cases: the corrected entry still breaks a rule → the rule is shown (e.g. `9.50 h worked needs at least 60 min break`), then `the entry stays REJECTED`, and nothing is changed.
 
 ### Login and review – Leroy (`review.py`)
 
@@ -207,7 +207,7 @@ Given-When-Then
 - Given `users.csv` contains anna (WORKER) and carla (MANAGER), when anna enters her correct password, then the worker menu is shown and all lists contain only Anna's entries.
 - Given carla enters her correct password, then the manager menu is shown.
 - Given a wrong user ID or a wrong password, when the login is checked, then "login failed" is shown without saying which of the two was wrong, and the login is asked again.
-- Edge cases: third failed attempt → "too many attempts", the program ends. Empty input → asked again. Missing `users.csv` → a clear error message instead of a crash.
+- Edge cases: third failed attempt → "Too many attempts", the program ends. Empty input counts as a failed attempt ("login failed"). Missing `users.csv` → a clear error message instead of a crash.
 
 #### US10 – View pending entries
 
@@ -270,7 +270,7 @@ Acceptance criteria
 Given-When-Then
 
 - Given for 2026-10 Anna has required 176.00 and approved 190.00 and Ben has required 176.00 and approved 160.00, when Carla opens the summary, then Anna +14.00, Ben −16.00 and team −2.00 are shown.
-- Given Ben's balance is +32.00, then his row is marked with "surplus above +30 h".
+- Given Ben's balance is +32.00, then the line "surplus above +30 h" is printed under his row.
 - Edge cases: a worker with absence days has reduced required hours. A month without entries → every balance equals −required.
 - Given the manager enters a month outside `01`–`12` or uses a different format, the program displays `use YYYY-MM` and asks again.
 
@@ -360,7 +360,7 @@ Test users in `data/users.csv`: `anna` and `ben` (workers), `carla` (manager); t
 | What | How | Result (6 Dec 2026) |
 |---|---|---|
 | `overview.py` (US2, US4, US8) | `python overview.py` runs 6 tests with 11 `assert` statements, based on the README examples (filter, sorting, pending hours, balance −6.00, the US8 entry check and resubmitting) | `all 6 tests passed` |
-| `time_logic.py` | `python time_logic.py` prints quick checks, each with the expected value as a comment | values as expected |
+| `time_logic.py` (shared rules) | `python time_logic.py` runs 14 tests with 48 `assert` statements: date, time and month formats, hours, minimum break, working days, required hours, balance, and every entry check | `all 14 tests passed` |
 | All 12 user stories | the live demo script [docs/demo-script.md](docs/demo-script.md), typed into `python main.py` with the demo data | every step as expected |
 | US3, US6, US11 | manual tests, documented in Ahmed's [learning record](docs/study/README.md) | see there |
 
