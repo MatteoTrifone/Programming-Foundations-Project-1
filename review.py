@@ -1,9 +1,9 @@
-"""Login and review - Leroy: US7 login, US10 pending entries, US11 approve/reject.
+"""Login and review.
+
+Leroy: US7 login, US10 pending entries. Ahmed: US11 approve/reject.
 
 See README for the acceptance criteria and Given-When-Then examples.
 """
-
-import time_logic
 
 
 def login(users):
@@ -15,12 +15,15 @@ def login(users):
         password = input("User Password: ")
 
         for user in users:
-            if user["user_id"].lower() == user_id and user["password"] == password:
-                return user
+            same_user = user["user_id"].lower() == user_id
+            correct_password = user["password"] == password
+
+        if same_user and correct_password:
+            return user
 
         print("login failed")
         attempts += 1
-        if attempts >= 3: 
+        if attempts >= 3:
             print("Too many attempts")
             return None
 
@@ -195,8 +198,3 @@ def approve_or_reject(entries):
     selected_entry["status"] = "REJECTED"
     selected_entry["reason"] = reason
     print("entry rejected")
-
-
-
-
-

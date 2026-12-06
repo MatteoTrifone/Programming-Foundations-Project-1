@@ -56,7 +56,6 @@ def show_overtime_summary(entries, absences, users):
     print("Team:", time_logic.format_balance(team_total))
 
 
-
 def ask_absence_worker(users):
     """Ask for a valid worker ID."""
     while True:
